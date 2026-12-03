@@ -53,8 +53,11 @@ with sync_playwright() as p:
     def baseline():
         expect(page.locator('.product-card')).to_have_count(12);expect(page.locator('#environment')).not_to_be_visible();shot(page,'01-catalog-desktop')
         page.locator('#nextPage').click();ready(page);expect(page.locator('#pageLabel')).to_have_text('2');page.locator('#previousPage').click();ready(page)
-        query(page,'TZ-ATLAS-16-512');expect(page.locator('.product-card').first).to_have_attribute('data-variant-id','3001')
-        assert 'Tổng chưa xác định' in page.locator('#resultMeta').inner_text()
+        with page.expect_response(lambda r:r.url.startswith(BASE+'/api/products?')) as search_result:
+            query(page,'TZ-ATLAS-16-512')
+        expect(page.locator('.product-card').first).to_have_attribute('data-variant-id','3001')
+        assert search_result.value.json()['total'] is None
+        expect(page.locator('#resultMeta')).to_have_count(0)
         page.locator('#ramMin').fill('32 GB');page.locator('#filterForm').evaluate('(f)=>f.requestSubmit()');ready(page);assert page.locator('[data-variant-id="3001"]').count()==0
         page.locator('#clearFilters').click();ready(page);page.locator('#sort').select_option('price_asc');ready(page)
         page.locator('#sort').select_option('relevance');ready(page)
@@ -63,14 +66,15 @@ with sync_playwright() as p:
     if not resume_outages:check('UC01 text/filter/sort/pagination',baseline)
     def details_compare():
         query(page,'Atlas');page.locator('[data-variant-id="3001"]').get_by_role('button',name='Xem chi tiết').click();expect(page.locator('#detailVariant')).to_be_visible()
-        expect(page.locator('#productModalBody')).to_contain_text('Intel Core Ultra 5');expect(page.locator('#productModalBody .verification.unverified')).to_have_count(1);expect(page.locator('#productModalBody .verification.verified')).to_have_count(2)
+        expect(page.locator('#productModalBody')).to_contain_text('Intel Core Ultra 5');expect(page.locator('#productModalBody .verification, #productModalBody .spec-source')).to_have_count(0)
+        for banned in ('Đã xác minh', 'Có thông tin', 'Thế Giới Di Động', 'Nguồn dữ liệu', 'Thu thập:'):expect(page.locator('#productModalBody')).not_to_contain_text(banned)
         expect(page.locator('#productModalBody')).to_contain_text('Còn ');expect(page.locator('#productModalBody')).to_contain_text('Bảo hành 24 tháng');shot(page,'02-product-detail')
         close_detail(page)
         for vid in (3001,3002):page.locator(f'[data-variant-id="{vid}"] [data-compare-id]').check()
         page.locator('#compareButton').click();expect(page.locator('#comparisonContent .compare-table')).to_be_visible()
-        expect(page.locator('#comparisonContent')).to_contain_text('Chưa rõ');expect(page.locator('#comparisonContent')).to_contain_text('Có thông tin');expect(page.locator('#comparisonContent')).to_contain_text('Đã xác minh');shot(page,'03-comparison')
+        expect(page.locator('#comparisonContent')).to_contain_text('Chưa rõ');expect(page.locator('#comparisonContent')).not_to_contain_text('Có thông tin');expect(page.locator('#comparisonContent')).not_to_contain_text('Đã xác minh');expect(page.locator('#comparisonContent .spec-source, #comparisonContent .verification')).to_have_count(0);shot(page,'03-comparison')
         page.get_by_role('button',name='Đóng so sánh',exact=True).click();expect(page.locator('#compareModal')).not_to_be_visible()
-        return 'A11: known/unverified CPU, unknown blank CPU, verified RAM/STORAGE and aligned source/unit rows rendered from API.'
+        return 'A11: CPU value, single unknown label for blank CPU, verified RAM/STORAGE and aligned units; repeated metadata omitted.'
     if not resume_outages:check('A11 detail and compare verification',details_compare)
     def voice():
         page.locator('#category').select_option('Computer');page.locator('#voiceMode').click();before=len([r for r in requests if r['path'].startswith('/api/products?')])
@@ -169,7 +173,12 @@ with sync_playwright() as p:
         stop_port(18092);page.locator('#voiceMode').click();page.locator('#audioFile').set_input_files(str(ROOT/'docs/evaluation/voice-audio-v1/S07.wav'));expect(page.locator('#voiceStatus')).to_contain_text('Không thể nhận dạng',timeout=65000)
         page.locator('#voicePanel .back-text').click();ready(page);query(page,'Atlas');assert page.locator('.product-card').count()>0
         stop_port(18093);page.locator('#imageMode').click();page.locator('#imageFile').set_input_files(str(ROOT/'docs/evaluation/image-assets-v1/T_PX8.jpg'));page.locator('#searchImage').click();ready(page);expect(page.locator('#status')).to_contain_text('Không thể tìm sản phẩm');shot(page,'10-image-unavailable')
-        page.locator('#imagePanel .back-text').click();ready(page);stop_port(18091);query(page,'TZ-ATLAS-16-512');expect(page.locator('.product-card')).to_have_count(1);expect(page.locator('#resultMeta')).not_to_contain_text('Tổng chưa xác định')
+        page.locator('#imagePanel .back-text').click();ready(page);stop_port(18091)
+        with page.expect_response(lambda r:r.url.startswith(BASE+'/api/products?')) as fallback_result:
+            query(page,'TZ-ATLAS-16-512')
+        expect(page.locator('.product-card')).to_have_count(1)
+        assert fallback_result.value.json()['total'] is not None
+        expect(page.locator('#resultMeta')).to_have_count(0)
         return 'Whisper offline503, SigLIP offline503 distinct from no-match, both return-to-text; E5 offline falls back to keyword exact SKU.'
     check('Real AI adapter outages and keyword fallback',outages)
     def denied_microphone():

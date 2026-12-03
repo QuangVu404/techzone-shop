@@ -56,7 +56,7 @@ async function search(reset=false) {
   if(reset)state.page=0;
   if(state.retrieval==='image' && !state.image) {notice('Chọn ảnh trước khi tìm.',true);return;}
   const seq=++state.searchSeq;searchAbort?.abort();searchAbort=new AbortController();
-  $('#catalog').replaceChildren();show($('#pagination'),false);$('#resultMeta').textContent='';
+  $('#catalog').replaceChildren();show($('#pagination'),false);
   $('#resultsTitle').textContent=state.retrieval==='image'?'Sản phẩm tương tự':'Khám phá thiết bị';
   box($('#status'),'Đang tìm sản phẩm…','Đang đọc danh mục hiện hành.',false,true);
   $('#catalog').setAttribute('aria-busy','true');
@@ -82,7 +82,6 @@ async function search(reset=false) {
         details.get(id).then(d=>{if(seq===state.searchSeq && card.isConnected)hydrateCard(card,variant,d);}).catch(()=>{if(card.isConnected)card.querySelector('.availability').textContent='Tồn: chưa đọc được';});
       }
     }
-    $('#resultMeta').textContent=data.total==null?`Trang ${state.page+1} · ${data.items.length} ${state.retrieval==='image'?'nhóm sản phẩm':'SKU'} · Tổng chưa xác định`:`${data.total} SKU · Trang ${state.page+1}`;
     $('#pageLabel').textContent=`${state.page+1}`;
     $('#previousPage').disabled=state.page===0;
     $('#nextPage').disabled=data.total==null?data.items.length<state.size:(state.page+1)*state.size>=data.total;
