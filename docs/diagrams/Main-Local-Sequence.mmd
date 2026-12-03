@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor User
+    participant UI as Bootstrap
+    participant IdP as Keycloak (local)
+    participant API as Presentation
+    participant App as Application
+    participant DB as PostgreSQL main
+    participant Pay as VNPay
+    participant Job as SD09 / Notification dispatcher
+    participant Email as Resend
+    User->>UI: Login / register
+    UI->>IdP: Authorization Code + PKCE S256
+    IdP-->>UI: Access token (sub, email, audience)
+    UI->>API: POST account/bootstrap (Bearer)
+    API->>API: Validate signature / issuer / expiry / sub / audience
+    API->>App: registerVerifiedSubject (verified principal)
+    App->>DB: Short transaction + advisory lock; create CUSTOMER if absent
+    DB-->>UI: Stable identity; no role/profile history rewrite
+    User->>UI: Checkout (confirmed fields)
+    UI->>API: POST checkout + same Idempotency-Key on replay
+    API->>App: Existing UC04
+    App->>DB: Check replay first; gate, stock, compatibility, recipient
+    App->>App: Pure provider config/method/amount validation
+    App->>DB: Commit PENDING_PAYMENT + saved attempt + hold + shipping
+    App->>Pay: Signed hosted URL from committed attempt (outside DB transaction)
+    Pay-->>UI: User continues payment if action still live
+    Note over UI,Pay: Browser return is not payment evidence
+    Job->>Pay: Signed read-only querydr for saved key
+    Pay-->>Job: Signed status/evidence (or unknown)
+    Job->>DB: Lock all rows, recheck time/attempt/ownership; transition once
+    Note over Job,DB: CONFIRMED and notification outbox commit atomically
+    Job->>DB: Read committed outbox snapshot
+    Job->>Email: Stable Idempotency-Key, within conservative23h window
+    Email-->>Job: Accepted / transient failure / permanent failure
+    Job->>DB: SENT / PENDING retry / FAILED manual recovery

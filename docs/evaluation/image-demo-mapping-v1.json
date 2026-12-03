@@ -1,0 +1,58 @@
+{
+  "environment": "DEMO",
+  "database": "image_demo",
+  "stableIdentity": "sku; numeric IDs are local to this run",
+  "configurationEvidence": false,
+  "bindings": [
+    {
+      "productId": 3761,
+      "sku": "DEMO-PHOTO-IP15-A",
+      "variantId": 3762
+    },
+    {
+      "productId": 3761,
+      "sku": "DEMO-PHOTO-IP15-B",
+      "variantId": 3767
+    },
+    {
+      "productId": 3772,
+      "sku": "DEMO-PHOTO-MBA-A",
+      "variantId": 3773
+    },
+    {
+      "productId": 3772,
+      "sku": "DEMO-PHOTO-MBA-B",
+      "variantId": 3778
+    },
+    {
+      "productId": 3783,
+      "sku": "DEMO-PHOTO-PX8-A",
+      "variantId": 3784
+    },
+    {
+      "productId": 3783,
+      "sku": "DEMO-PHOTO-PX8-B",
+      "variantId": 3789
+    },
+    {
+      "productId": 3794,
+      "sku": "DEMO-PHOTO-S24-A",
+      "variantId": 3795
+    },
+    {
+      "productId": 3794,
+      "sku": "DEMO-PHOTO-S24-B",
+      "variantId": 3800
+    },
+    {
+      "productId": 3805,
+      "sku": "DEMO-PHOTO-TP14-A",
+      "variantId": 3806
+    },
+    {
+      "productId": 3805,
+      "sku": "DEMO-PHOTO-TP14-B",
+      "variantId": 3811
+    }
+  ]
+}

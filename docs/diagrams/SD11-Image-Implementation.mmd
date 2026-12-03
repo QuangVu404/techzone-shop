@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor User
+    participant Client as Client (full UI: prompt 12)
+    participant API as ImageSearchController
+    participant App as ImageSearchUseCase
+    participant Store as QueryImageStore
+    participant Index as ImageVectorIndex / LocalImageVectorIndex
+    participant Model as ImageEncoder / local SigLIP
+    participant DB as ImageCatalogSnapshot / CatalogSearchReader
+    User->>Client: Select image and current filters
+    Client->>API: POST multipart image + UC01 filters/sort/page
+    API->>API: Shared CatalogRequestParser validation
+    API->>App: execute(stream, SearchRequest)
+    App->>Store: Actual bytes, PNG/JPEG decode, pixel limits
+    App->>Index: nearest(staged Path, bounded product limit)
+    Index->>DB: Current licensed catalog / environment snapshot
+    Index->>Index: Verify file/checksum/model/TTL/mapping
+    Index->>Model: Encode pixels (same recipe as catalog), outside DB transaction
+    Model->>Model: EXIF orientation, white alpha, RGB, bicubic224, L2
+    Model-->>Index: Pinned fingerprint + 768-dimensional vector
+    Index->>DB: Recheck current snapshot after encode
+    Index->>Index: Cosine threshold, max per Product, unique variant associations
+    Index-->>App: Bounded candidate Product groups + matched image credit
+    App->>DB: Read current variants, active/commercial gate and all hard filters
+    App->>App: Keep eligible SKU options, stable sort, then paginate
+    App->>Store: Delete staged image on success and every failure
+    App-->>API: Visually similar Products / valid empty / unavailable
+    API-->>Client: 200 total:null or 400/413/415/422/503
+    Client-->>User: Similar products, select eligible SKU; offer text search on error
+    Note over App,Model: Pixels never attest RAM/STORAGE/CPU or compatibility. No query image persistence/logging.

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "TECHZONE_FIXTURE_V1",
+  "collectedAt": "2026-11-26T09:00:00Z",
+  "items": [
+    {
+      "sourceItemKey": "atlas-14-32-1tb",
+      "brand": "TechZone",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "IMP-ATLAS-32-1TB",
+      "category": "peripheral",
+      "variantName": "Invalid category change",
+      "description": "A source category change must be reviewed instead of mutating the shared product.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/category-change",
+      "imageUrls": ["/catalog/import/atlas-14-side.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "32", "unit": "GB"},
+        {"key": "STORAGE", "value": "1", "unit": "TB"},
+        {"key": "CPU", "value": "Invalid category fixture"}
+      ]
+    }
+  ]
+}

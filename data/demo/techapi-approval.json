@@ -1,0 +1,3207 @@
+{
+    "purpose": "SYNTHETIC_TEST",
+    "sourceKey":  "TECHAPI_CC_BY_SA_V1",
+    "contentHash":  "b04c1fdbcb61587871d290ae32aef7b917580115ae17c1dc020aca525fd7f72f",
+    "approvals":  [
+                      {
+                          "sourceItemKey":  "techapi-laptop-228fb7ab0740ed8f29b5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-228FB7AB07",
+                          "price":  19700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-a7416af7a96d891b1834",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-A7416AF7A9",
+                          "price":  16700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f399ac3702775724828e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F399AC3702",
+                          "price":  16100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-2dccacacce0067bdbc6c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-2DCCACACCE",
+                          "price":  17400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-bfb6a8e9847fdcc943f1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-BFB6A8E984",
+                          "price":  17800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e5ea0c58b5aaad50d483",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E5EA0C58B5",
+                          "price":  15800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-8f7aec03326d474ee2ef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-8F7AEC0332",
+                          "price":  18000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-440df41b385f0375a58a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-440DF41B38",
+                          "price":  17100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-2f3e8c83bac445c1f001",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-2F3E8C83BA",
+                          "price":  19400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e0285203c28aed2faa9a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E0285203C2",
+                          "price":  18400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-69a7d0eda50892882519",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-69A7D0EDA5",
+                          "price":  19700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-017d6f16053ee9303a1a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-017D6F1605",
+                          "price":  18100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-4f5fc59798e2aa05f13c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-4F5FC59798",
+                          "price":  16900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-5af0924263b8ae9b95ee",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-5AF0924263",
+                          "price":  18000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-16adf911845f108df7ee",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-16ADF91184",
+                          "price":  15500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-89771b127dc4d44d7028",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-89771B127D",
+                          "price":  19100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-9079b2582d60f010ba93",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-9079B2582D",
+                          "price":  18500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-bb32066dc0381333f233",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-BB32066DC0",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-9ea3c2aaf99fde22497c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-9EA3C2AAF9",
+                          "price":  16100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-3e8ad018dcff4ebf3bd6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-3E8AD018DC",
+                          "price":  16000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-ef2bb9228196a76c4b29",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-EF2BB92281",
+                          "price":  17700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-b3799a788aba533dbab8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-B3799A788A",
+                          "price":  19500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-709e29f2b9461328c2b8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-709E29F2B9",
+                          "price":  18000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-8aca8b3fbffb1c5e7e3b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-8ACA8B3FBF",
+                          "price":  18000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-be2d9a7dc2090a92162e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-BE2D9A7DC2",
+                          "price":  18500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-d5474187a0690e516fc1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-D5474187A0",
+                          "price":  19900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e8ba4526add82d84ce90",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E8BA4526AD",
+                          "price":  17800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-ebd4eb2dfaf8f76d0c33",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-EBD4EB2DFA",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f60c2df53808491414f0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F60C2DF538",
+                          "price":  18800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-fb56867df31301b95800",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-FB56867DF3",
+                          "price":  19200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-299236b6b1b29ef3829a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-299236B6B1",
+                          "price":  19200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-01d8a3872ef8f38b52fc",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-01D8A3872E",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-914d954c6d3cdf0ccf30",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-914D954C6D",
+                          "price":  19700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-ec8f1a251b0dcf57194e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-EC8F1A251B",
+                          "price":  15900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-fa4708364f3b7e35022f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-FA4708364F",
+                          "price":  17100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-d5dc1312170a69b646bf",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-D5DC131217",
+                          "price":  19800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f5345e6ee7e5c6ee2851",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F5345E6EE7",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-4f27fac919fd3974bd58",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-4F27FAC919",
+                          "price":  16300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-9329e45bc37077617599",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-9329E45BC3",
+                          "price":  17300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-4e0e4a8c6c04973e2525",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-4E0E4A8C6C",
+                          "price":  18200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-5448244ccf19d792b042",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-5448244CCF",
+                          "price":  17600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-16dcd752511bb04d76e3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-16DCD75251",
+                          "price":  15200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-60dc1796349dc938c757",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-60DC179634",
+                          "price":  19600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-cf47b674ec0fa65ee133",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-CF47B674EC",
+                          "price":  16300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-411be72f964d0636cf9a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-411BE72F96",
+                          "price":  16700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-edc37498bef0f7244ede",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-EDC37498BE",
+                          "price":  16700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-0bcebe27fe64cb08559c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-0BCEBE27FE",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f91cc230767642bf86f8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F91CC23076",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-844aba706d8f1989f410",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-844ABA706D",
+                          "price":  16600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-b5484d0cf8b4cd575902",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-B5484D0CF8",
+                          "price":  15800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-ada37a2125a1f6468c3a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-ADA37A2125",
+                          "price":  15100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-2ac499030e9e2e7a33ff",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-2AC499030E",
+                          "price":  19800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-843eafcd2fee328a5326",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-843EAFCD2F",
+                          "price":  15400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-975f0abed986f9c6111e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-975F0ABED9",
+                          "price":  15100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-33af6120a0bf5e919548",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-33AF6120A0",
+                          "price":  18100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-46b268be4c0b8c0ca7e8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-46B268BE4C",
+                          "price":  19800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-050d69e419a8d6748d0e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-050D69E419",
+                          "price":  19300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e4149bbe7bd076202f94",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E4149BBE7B",
+                          "price":  18800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-8183d862523c50a8813f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-8183D86252",
+                          "price":  15500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-6eed1a54ba8ffc3c038a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-6EED1A54BA",
+                          "price":  19700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-1ac453822b0bd3495fef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-1AC453822B",
+                          "price":  15200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-b57168912fe430ef8520",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-B57168912F",
+                          "price":  19900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-106876e012dd6a80d8e2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-106876E012",
+                          "price":  15000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-efbc08c98e46c17b331f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-EFBC08C98E",
+                          "price":  17200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-87559e01f1af221892f2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-87559E01F1",
+                          "price":  19500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-bcbe5b0cb4dca0020169",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-BCBE5B0CB4",
+                          "price":  16800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-c6a6ea61c1f3d07f971f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-C6A6EA61C1",
+                          "price":  15400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-aa7adac764176ae940c5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-AA7ADAC764",
+                          "price":  19200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-862f0c9466ce768cdfe0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-862F0C9466",
+                          "price":  15100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-33067a9ff5fd411c1dc9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-33067A9FF5",
+                          "price":  16200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-445c054e4349b4686b45",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-445C054E43",
+                          "price":  15000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-48f541a37d7b3f2b19a7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-48F541A37D",
+                          "price":  17700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-d4973dfd00c24471631f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-D4973DFD00",
+                          "price":  17300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-106287d3d4c306e63121",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-106287D3D4",
+                          "price":  19400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-4de13fc0646f4be67166",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-4DE13FC064",
+                          "price":  18700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-344c0d82aaac84b2eb1b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-344C0D82AA",
+                          "price":  18800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-b9a92dcd6f820054cc6a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-B9A92DCD6F",
+                          "price":  17900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e272c1edf0f6f95181e6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E272C1EDF0",
+                          "price":  17000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-6ef68f9a35666ef403e9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-6EF68F9A35",
+                          "price":  15600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-6954a9ac2d5a386ce08c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-6954A9AC2D",
+                          "price":  16400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-1753bc5763bc3ed9b9f2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-1753BC5763",
+                          "price":  17100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-0a187062be7bc44086a6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-0A187062BE",
+                          "price":  18400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-ae3755642729890ce890",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-AE37556427",
+                          "price":  19900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-96f7100eca7ba97ac90d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-96F7100ECA",
+                          "price":  19700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-b091abea74ba0645a87d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-B091ABEA74",
+                          "price":  15100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f437a6aa352006817d36",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F437A6AA35",
+                          "price":  16900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-80e7e8d8972a8690cdc3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-80E7E8D897",
+                          "price":  19900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-6a0a1792e9d5a1682ab9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-6A0A1792E9",
+                          "price":  19600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-e641b7003bd47f61efe9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-E641B7003B",
+                          "price":  19500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-2b3d8f3040185c60c5e4",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-2B3D8F3040",
+                          "price":  16900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-98cb613b3e249deb21c9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-98CB613B3E",
+                          "price":  16500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-d857a40b5923dbad3fc2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-D857A40B59",
+                          "price":  18300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-bb394190d685945216f1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-BB394190D6",
+                          "price":  17900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-35bb33677849e4ef331e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-35BB336778",
+                          "price":  15500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-2d362058dc36aa1f2c80",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-2D362058DC",
+                          "price":  17400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-d96f17e2059b4807dd02",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-D96F17E205",
+                          "price":  16300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-1f4ecab170de4dae42ce",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-1F4ECAB170",
+                          "price":  16400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-f2fc341211fb813dcb9c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-F2FC341211",
+                          "price":  15400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-1efff5ee0c64ce300317",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-1EFFF5EE0C",
+                          "price":  18500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-laptop-15ef049871bf1d11629c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-CMP-15EF049871",
+                          "price":  16500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-49bba18ac26e2a902cd5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-49BBA18AC2",
+                          "price":  9500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-95573ffba6ced10be8c4",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-95573FFBA6",
+                          "price":  10100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-0e21942f991d77c28c36",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-0E21942F99",
+                          "price":  8700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-4198386d2d7bc3c7bbed",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-4198386D2D",
+                          "price":  11200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-574453800951057ad7ec",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-5744538009",
+                          "price":  11000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-eafa684b463314e5c9df",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-EAFA684B46",
+                          "price":  7400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-addac94e1358187422a8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-ADDAC94E13",
+                          "price":  7600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-96ff30f55990b998d7e1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-96FF30F559",
+                          "price":  7500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-1145d84ad883b8faf442",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-1145D84AD8",
+                          "price":  9100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-3a626cdf9791a32a0dee",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-3A626CDF97",
+                          "price":  11600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-407c6757261e0188f268",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-407C675726",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-9191aa98b2fb0775b382",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-9191AA98B2",
+                          "price":  8500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-a7225fae11c52b85b725",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-A7225FAE11",
+                          "price":  10600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-d4ce2b75cfa159a99a6e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-D4CE2B75CF",
+                          "price":  9800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-c31cd48a7cdb7f89e198",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-C31CD48A7C",
+                          "price":  11800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2e01b9aedb8387cbf885",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2E01B9AEDB",
+                          "price":  9700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-52b029c67de5db3d9e6d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-52B029C67D",
+                          "price":  8800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-f1b610a2c748aa261eea",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-F1B610A2C7",
+                          "price":  9800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-61b5517f13677b5adf76",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-61B5517F13",
+                          "price":  8300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-599070d3a32172860d56",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-599070D3A3",
+                          "price":  9800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-3230628f9b9c943de79c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-3230628F9B",
+                          "price":  11800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-c0a93279c860c645ed35",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-C0A93279C8",
+                          "price":  9100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-f4e3be5174fefc562878",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-F4E3BE5174",
+                          "price":  11100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-24e58f45016957cc48b8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-24E58F4501",
+                          "price":  11500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-19686c546eb27b8866a5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-19686C546E",
+                          "price":  7400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-1ec3422e43ef37b6fa44",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-1EC3422E43",
+                          "price":  9500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-b4d3425523ed1d52b32e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-B4D3425523",
+                          "price":  11100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-3504bb488fd25c64c4ed",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-3504BB488F",
+                          "price":  9200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2cb1b19af7e7934798f5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2CB1B19AF7",
+                          "price":  11100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-755c550f90734baf4184",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-755C550F90",
+                          "price":  11400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-08c4313dedc836067451",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-08C4313DED",
+                          "price":  11400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-d94ff2ce0a7a0fed13bb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-D94FF2CE0A",
+                          "price":  10100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-fd0527af4d265c086ddc",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-FD0527AF4D",
+                          "price":  9300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-17ec5f38a78535ff9540",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-17EC5F38A7",
+                          "price":  9400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-cdc67e8b7afaedd6e49b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-CDC67E8B7A",
+                          "price":  9800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-51d21356b15302a62645",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-51D21356B1",
+                          "price":  11600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-7f97dd5182c71c96f98f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-7F97DD5182",
+                          "price":  8300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-a862e08c33d739cb7a60",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-A862E08C33",
+                          "price":  7600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-4116108a90f1cd5c205a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-4116108A90",
+                          "price":  8200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-6a53a156b790faaba5a3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-6A53A156B7",
+                          "price":  8900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-e1a2d1f0e73cbbf47b26",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-E1A2D1F0E7",
+                          "price":  8200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2f056f8fdec6d66bc889",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2F056F8FDE",
+                          "price":  10700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-ac00c173da7066375c80",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-AC00C173DA",
+                          "price":  10200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-805a8b8742dd9beef91b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-805A8B8742",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-df4cb711d0243d390ed3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-DF4CB711D0",
+                          "price":  8400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-8aa5d01cd39749827b1d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-8AA5D01CD3",
+                          "price":  11300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-c3c00276cc1c06482272",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-C3C00276CC",
+                          "price":  8200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-70ef013466e53e431c9b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-70EF013466",
+                          "price":  8100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-8eb8638ab1cbf98975a7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-8EB8638AB1",
+                          "price":  10600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-715a55dd682ba1312f12",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-715A55DD68",
+                          "price":  8800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-136ee4fddaa41da0b9c6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-136EE4FDDA",
+                          "price":  9400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-47523468d8329cc760f7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-47523468D8",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-33721e14b8dac0170a7b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-33721E14B8",
+                          "price":  9000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-dc8ef323c4da909aee2d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-DC8EF323C4",
+                          "price":  8200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-8eb0f81e1cc137d67b48",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-8EB0F81E1C",
+                          "price":  9800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-68878777ed0c24874645",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-68878777ED",
+                          "price":  7900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-150be5c2d61e560e8dd8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-150BE5C2D6",
+                          "price":  10700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-a4db0770736aa8a271da",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-A4DB077073",
+                          "price":  7300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-09dac9f428e223e78c58",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-09DAC9F428",
+                          "price":  9200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-104508d8da7a3985151a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-104508D8DA",
+                          "price":  8500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-b6c7474b4d17898b9193",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-B6C7474B4D",
+                          "price":  11100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-c6a313b6db3dc4d64c5a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-C6A313B6DB",
+                          "price":  7100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-156a70c71db333dacd03",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-156A70C71D",
+                          "price":  10200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-f3a410b22b0f059f492b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-F3A410B22B",
+                          "price":  9200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-d4a9cb998be807eecfe1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-D4A9CB998B",
+                          "price":  11100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-ec89aedbdaa4891f7495",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-EC89AEDBDA",
+                          "price":  7300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-899ffd48145a25b9eda0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-899FFD4814",
+                          "price":  10100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-926bf629666d71160089",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-926BF62966",
+                          "price":  10300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-4513c56a006f692c5615",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-4513C56A00",
+                          "price":  10300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-e19ee461e757a2a526cd",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-E19EE461E7",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-31654344bb019c18d22c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-31654344BB",
+                          "price":  11500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-34efceba8f49f79a46e7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-34EFCEBA8F",
+                          "price":  7100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-0c3964ce55f3c0ec2675",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-0C3964CE55",
+                          "price":  9900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-c3aa4e3a093a6c6af709",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-C3AA4E3A09",
+                          "price":  11000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-428e5c5aee3ad9b9a383",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-428E5C5AEE",
+                          "price":  10800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-9a86be6be81c5d965b64",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-9A86BE6BE8",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-6e2ac0d8dd8ba6b7b3a7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-6E2AC0D8DD",
+                          "price":  7200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-63c7bf0781d05bc99aaa",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-63C7BF0781",
+                          "price":  11300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-7a160538c7b40cd1fdd9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-7A160538C7",
+                          "price":  7400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-acc5b1d5e5be84102600",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-ACC5B1D5E5",
+                          "price":  9900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-719bdcd24b7315b49d76",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-719BDCD24B",
+                          "price":  10300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-cdf6c154a22b1eb3fea5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-CDF6C154A2",
+                          "price":  9600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-eb847dedaffe27e229f8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-EB847DEDAF",
+                          "price":  11200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-63bc14683798540a8a6a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-63BC146837",
+                          "price":  10200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-d10487a6b154bd55d2aa",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-D10487A6B1",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-ff3cfbce2d79846519a7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-FF3CFBCE2D",
+                          "price":  11000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-1a1397e84c897a12a000",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-1A1397E84C",
+                          "price":  9500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2ea4e061a9a8dc53382a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2EA4E061A9",
+                          "price":  11000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-6a8249945fcdc678c86e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-6A8249945F",
+                          "price":  8600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-97d5fc20e3ba7231268b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-97D5FC20E3",
+                          "price":  8900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-9414d0d95b1480dff64e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-9414D0D95B",
+                          "price":  7800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2902239880ea9b3e4ed8",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2902239880",
+                          "price":  11800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-2f94b36edb767ce4bccc",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-2F94B36EDB",
+                          "price":  10000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-10414bebe232ae209f13",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-10414BEBE2",
+                          "price":  8100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-4ecd6616cdbc8b659807",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-4ECD6616CD",
+                          "price":  9300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-e81bbf55849c4b502e2b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-E81BBF5584",
+                          "price":  8900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-4f88ac5f574f3c2f8e89",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-4F88AC5F57",
+                          "price":  8000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-d24b681bdf4734a01407",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-D24B681BDF",
+                          "price":  10500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-dda9023c504b611f7861",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-DDA9023C50",
+                          "price":  11500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-smartphone-ff9aa6fabc6661b98ff9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PHO-FF9AA6FABC",
+                          "price":  10400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ab1a5e9b8ab565481cd6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-AB1A5E9B8A",
+                          "price":  3200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-72598730ed63e5c3d8f7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-72598730ED",
+                          "price":  5300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-83ab8cfc1fcdbfda7b4e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-83AB8CFC1F",
+                          "price":  3700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-602724ec70b7182c3572",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-602724EC70",
+                          "price":  4500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-150b498889c874721d1d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-150B498889",
+                          "price":  6700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-98b22972bf7be6b9cf96",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-98B22972BF",
+                          "price":  7000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-67df16a7f689f0428a47",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-67DF16A7F6",
+                          "price":  7100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-dca69724b4e2d971611f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-DCA69724B4",
+                          "price":  6600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-7af65c9ed098b1b642ef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-7AF65C9ED0",
+                          "price":  5800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-78624026bf6f766d3ee5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-78624026BF",
+                          "price":  4800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b79660caa64d598609ea",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B79660CAA6",
+                          "price":  7800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-2f746d79fe216238c96b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-2F746D79FE",
+                          "price":  7800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-c0c397e130053a90956a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-C0C397E130",
+                          "price":  7700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-68a3cb04cdcc9d3afaaf",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-68A3CB04CD",
+                          "price":  6700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-e4ee9b029e8e687b0f2d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-E4EE9B029E",
+                          "price":  3600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6d7f0b8e96625211118f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6D7F0B8E96",
+                          "price":  6100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-5bec3906e9768ecae9bd",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-5BEC3906E9",
+                          "price":  6200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-147773b3ea0ea034504c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-147773B3EA",
+                          "price":  6900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-284033b04d58c0741886",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-284033B04D",
+                          "price":  3400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6932f45fa2cfdfc4d904",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6932F45FA2",
+                          "price":  6000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6cd1e4f92c09880b2ddc",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6CD1E4F92C",
+                          "price":  3700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ab92476f83ebd2b42b31",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-AB92476F83",
+                          "price":  5200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-81011fdc31752e73701f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-81011FDC31",
+                          "price":  5500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-482bcb7fad2a7a84c61a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-482BCB7FAD",
+                          "price":  5500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-64205a999a0dd9d80fc9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-64205A999A",
+                          "price":  6200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-74f6085316a73fcc78ef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-74F6085316",
+                          "price":  7200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b33a5058f369a9252aa4",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B33A5058F3",
+                          "price":  6200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-2f5bf0c9f01c189dcf6b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-2F5BF0C9F0",
+                          "price":  5300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-8997993b9ea2e0d1c6ca",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-8997993B9E",
+                          "price":  5300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-d3ba81d8a3527e04503f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-D3BA81D8A3",
+                          "price":  3200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ce3300761e3ac1d19e5e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-CE3300761E",
+                          "price":  6700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-091b002373bd2a131286",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-091B002373",
+                          "price":  6100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b061df0e2deae0c4cafb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B061DF0E2D",
+                          "price":  3300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-d251f200ae76bcae9cfc",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-D251F200AE",
+                          "price":  7100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-c36397271a80e86a67b6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-C36397271A",
+                          "price":  4900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-468815024e4722aabf8e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-468815024E",
+                          "price":  3600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-e7f0cba09c7c02dafd0e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-E7F0CBA09C",
+                          "price":  5600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b2b699f0e5f6e6225cef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B2B699F0E5",
+                          "price":  3000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-69b1e61fccc32c2032ef",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-69B1E61FCC",
+                          "price":  3700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-9e66f87496acaffc776d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-9E66F87496",
+                          "price":  3000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-98098b7bda36c6caa4a3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-98098B7BDA",
+                          "price":  5100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-d28bc92b4dbcef2dc929",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-D28BC92B4D",
+                          "price":  7900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-afbf0bbb914e49bb1fa5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-AFBF0BBB91",
+                          "price":  7100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-5fb0e1efac03d84d388b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-5FB0E1EFAC",
+                          "price":  7600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-116d96aa6d2f1e49692e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-116D96AA6D",
+                          "price":  4100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-22841bdef58c5499c1c1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-22841BDEF5",
+                          "price":  6600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ae6d18ac41a56e3912d9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-AE6D18AC41",
+                          "price":  3300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-862d3cfc28d959125b52",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-862D3CFC28",
+                          "price":  7900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-dec6c37e21efc0fdc42c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-DEC6C37E21",
+                          "price":  6000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-5adc618284fe3f0e77f6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-5ADC618284",
+                          "price":  4000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ffc1d3d7290597833698",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-FFC1D3D729",
+                          "price":  5300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-60774d2eb3153ffa7eb2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-60774D2EB3",
+                          "price":  7500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-497d81801c75f217cea3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-497D81801C",
+                          "price":  4300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-a82e8adf7b3e361b619c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-A82E8ADF7B",
+                          "price":  3400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-fe73418793ec61dfec18",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-FE73418793",
+                          "price":  6900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-5a09d21da962475d76b5",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-5A09D21DA9",
+                          "price":  7900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ea68409c22c0860a93f2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-EA68409C22",
+                          "price":  3800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-a7566d72e5503ae88441",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-A7566D72E5",
+                          "price":  6800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-7ca9ee1e456a63b69576",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-7CA9EE1E45",
+                          "price":  4300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-9a65d4595acdcda648ac",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-9A65D4595A",
+                          "price":  5500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-013373e4be07a18de8f4",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-013373E4BE",
+                          "price":  3700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-2cd36a4725c67fd0b245",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-2CD36A4725",
+                          "price":  5500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-7ffadae95d36426ceb8f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-7FFADAE95D",
+                          "price":  4200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-826c80385a7916206a62",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-826C80385A",
+                          "price":  6800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b73a73a23ac3852ac54b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B73A73A23A",
+                          "price":  3600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6edee276f0912d16edb7",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6EDEE276F0",
+                          "price":  6200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-941c7618983218f9b2d6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-941C761898",
+                          "price":  4600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-633eb75ccd21e84be5f1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-633EB75CCD",
+                          "price":  3600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-f82e50d2406245d77e9d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-F82E50D240",
+                          "price":  6400000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-48e9a3f159eb69d66d43",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-48E9A3F159",
+                          "price":  4500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-fbe0a31968a6a69607f3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-FBE0A31968",
+                          "price":  6000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-b1a1f3b37371a40f5aba",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-B1A1F3B373",
+                          "price":  5300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-8a7fa220a2835a885dee",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-8A7FA220A2",
+                          "price":  3500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-3a9455c3b72947125b92",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-3A9455C3B7",
+                          "price":  7600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-e368142bc2574bf12115",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-E368142BC2",
+                          "price":  4600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6feb525198735e754998",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6FEB525198",
+                          "price":  3100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-0c7daad2819510352b68",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-0C7DAAD281",
+                          "price":  7700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-3e8f4471326b8d175a8f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-3E8F447132",
+                          "price":  4500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-d605c6d7b1d987c09c60",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-D605C6D7B1",
+                          "price":  6900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-1248b024909ac6d698af",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-1248B02490",
+                          "price":  6000000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-fd771f3d535fe14a1e7d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-FD771F3D53",
+                          "price":  6700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-dcc5066c8c60e48632c3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-DCC5066C8C",
+                          "price":  4700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-49e05490779f1d825720",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-49E0549077",
+                          "price":  4200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-62226f7fae5c1d567fce",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-62226F7FAE",
+                          "price":  5200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-2a97f3ca985567176daf",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-2A97F3CA98",
+                          "price":  3300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-4922f2cf3b9f3e306296",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-4922F2CF3B",
+                          "price":  5200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-15bf964b3ec1b2c1e697",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-15BF964B3E",
+                          "price":  4700000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6ef6b53e57d8b4145941",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6EF6B53E57",
+                          "price":  3600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-4f22aacfed9ce64b3827",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-4F22AACFED",
+                          "price":  3800000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-592fe2bd58833b059e2f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-592FE2BD58",
+                          "price":  6100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-a623ae5502a808672f22",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-A623AE5502",
+                          "price":  6100000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-16be6f00577a45f1a6d3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-16BE6F0057",
+                          "price":  5200000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-ba6e45b2b29f36c35e9f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-BA6E45B2B2",
+                          "price":  5600000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-cf0173e708c08849e104",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-CF0173E708",
+                          "price":  7300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-d7fda1addaf301efc5d2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-D7FDA1ADDA",
+                          "price":  7300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-3a913b2580be6b32f767",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-3A913B2580",
+                          "price":  7300000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-c44fe4ade23d519da731",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-C44FE4ADE2",
+                          "price":  3500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-6d83583d06faacf814a3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-6D83583D06",
+                          "price":  6500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-77a1d999743727b4f54f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-77A1D99974",
+                          "price":  5500000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-monitor-c70f2d55a559b9d276e0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-PER-C70F2D55A5",
+                          "price":  3900000,
+                          "warrantyMonths":  24,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-3986a378506cbfbeac68",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-3986A37850",
+                          "price":  4600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-93a7545a63d6535d611a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-93A7545A63",
+                          "price":  6900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0f58db67d5c862001041",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0F58DB67D5",
+                          "price":  4800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-aa87556d65cd83931768",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-AA87556D65",
+                          "price":  2500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-53f193bf7d26cf2bc850",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-53F193BF7D",
+                          "price":  5900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-e13bcef2f65c44e43b8a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-E13BCEF2F6",
+                          "price":  2900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0ced050f58fd043af1e9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0CED050F58",
+                          "price":  2900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fadc8574693da63132c2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FADC857469",
+                          "price":  4000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-ef5d205fa9669a0261a1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-EF5D205FA9",
+                          "price":  4700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-489efa5ae24f99d47bcf",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-489EFA5AE2",
+                          "price":  6000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-392f4a37d52cbd3ee71e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-392F4A37D5",
+                          "price":  5900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-a32771e3732934fece0f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-A32771E373",
+                          "price":  3700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0bde6c06b96e28d904b3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0BDE6C06B9",
+                          "price":  5800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-74e9c108cd7cb6492914",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-74E9C108CD",
+                          "price":  4900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-472ab7ed5640a0699f8c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-472AB7ED56",
+                          "price":  3800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-976e6c420b5bfeb2e287",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-976E6C420B",
+                          "price":  3600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-2076c9cffd16be7c9696",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-2076C9CFFD",
+                          "price":  3000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-99e54f98f1f3b411f555",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-99E54F98F1",
+                          "price":  6700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-2c5257580109fc409d83",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-2C52575801",
+                          "price":  6600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-3c8e1cd92e127c160956",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-3C8E1CD92E",
+                          "price":  2200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-bb65787e9adebd9bad46",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-BB65787E9A",
+                          "price":  4300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-be5e2572006b3565e188",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-BE5E257200",
+                          "price":  5400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-035e7b7392902f726e8e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-035E7B7392",
+                          "price":  3200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-d174d988f33bfdb5c99a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-D174D988F3",
+                          "price":  4000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fd95be8769a63c5bafde",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FD95BE8769",
+                          "price":  3700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-48f7fd5603d453cbd84c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-48F7FD5603",
+                          "price":  4900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-1446b7641a92729b5cdb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-1446B7641A",
+                          "price":  6000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0d362d95d7ff43d1e49e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0D362D95D7",
+                          "price":  5200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-c1e43e16dd80cd137131",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-C1E43E16DD",
+                          "price":  5600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-f6000bfeeaba93906dff",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-F6000BFEEA",
+                          "price":  4600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-115d32f068315b1abc41",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-115D32F068",
+                          "price":  6500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-e6cdc98893b3dcd41a6b",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-E6CDC98893",
+                          "price":  5500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-8a788ef2c15d8353ab32",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-8A788EF2C1",
+                          "price":  6800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-cce2d1793870c7c3c370",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-CCE2D17938",
+                          "price":  2000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0c76a3aa8daadb664f5c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0C76A3AA8D",
+                          "price":  6000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-5a1f7fa5b558ae578ff1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-5A1F7FA5B5",
+                          "price":  4100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-58b2fd1f6629c106afb9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-58B2FD1F66",
+                          "price":  2600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-2b40c6716eb5a411419a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-2B40C6716E",
+                          "price":  4200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-793708a6e910b831dd07",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-793708A6E9",
+                          "price":  5100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-c1add52d6445f1f5855a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-C1ADD52D64",
+                          "price":  5100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-5fe9d1e9e1a78f70a503",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-5FE9D1E9E1",
+                          "price":  2300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-a2c2ba87828bfe0ea575",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-A2C2BA8782",
+                          "price":  3600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-45b31aa79a5ebea2d518",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-45B31AA79A",
+                          "price":  6300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9b83081e6b1618c715d0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9B83081E6B",
+                          "price":  3100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-13a74e2234dfda5a00ad",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-13A74E2234",
+                          "price":  5100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-42ba45745a197d4dde22",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-42BA45745A",
+                          "price":  5200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-e6dfbde9d3d2589d26e6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-E6DFBDE9D3",
+                          "price":  2300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fea973ed0279ac29fc1f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FEA973ED02",
+                          "price":  6300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-77a2c634bd914836b66d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-77A2C634BD",
+                          "price":  4600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-92a30d5765907e7c0862",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-92A30D5765",
+                          "price":  5900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-1e449f9b281600a3c251",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-1E449F9B28",
+                          "price":  6800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-60d8482b7a7af1ee82cb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-60D8482B7A",
+                          "price":  6200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9f8c84fb1f396e7ceef0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9F8C84FB1F",
+                          "price":  6400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9b0884f501014b23d462",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9B0884F501",
+                          "price":  5800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-931f83aa4af35fb59d28",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-931F83AA4A",
+                          "price":  3300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-86572691554eaa803fba",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-8657269155",
+                          "price":  6100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-f23d396bdf2271b2b894",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-F23D396BDF",
+                          "price":  3300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-b63dcd3e4fb53ff9a1bb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-B63DCD3E4F",
+                          "price":  2300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-cffa2065854bb9df257e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-CFFA206585",
+                          "price":  6200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-85c8b36e1dbcf686932f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-85C8B36E1D",
+                          "price":  6800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9bc1ce08939ad24c2989",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9BC1CE0893",
+                          "price":  4300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-44a7098ba21c0a27ec40",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-44A7098BA2",
+                          "price":  4500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-e4090511d1d0d79a1f85",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-E4090511D1",
+                          "price":  4700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-d4e9a20288e97df5fce1",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-D4E9A20288",
+                          "price":  2500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-a0454d27155aee48ee2c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-A0454D2715",
+                          "price":  4900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-a97b02c9921a19e093fb",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-A97B02C992",
+                          "price":  5700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-55d6e2509a59424a612f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-55D6E2509A",
+                          "price":  4400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9e37e7f3cc2972e292b6",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9E37E7F3CC",
+                          "price":  2300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-8f0c13befe80d5ca92a4",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-8F0C13BEFE",
+                          "price":  4000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-274248cbbee74207e11f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-274248CBBE",
+                          "price":  2000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-c8ed63d987539b16903f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-C8ED63D987",
+                          "price":  5700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-dd2c5d0ad2cfed21f39f",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-DD2C5D0AD2",
+                          "price":  4000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fc50ab878ca368d3f1f3",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FC50AB878C",
+                          "price":  6200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-72ff15c20ac81274d901",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-72FF15C20A",
+                          "price":  5900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-cd80f09c06c530cc2fe9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-CD80F09C06",
+                          "price":  2800000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-55cd401a657263bafc78",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-55CD401A65",
+                          "price":  3500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-75a7701608e45a7e4f81",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-75A7701608",
+                          "price":  3900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-75b5ebe1d65e9625afdf",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-75B5EBE1D6",
+                          "price":  5300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-5a27ac1ab33793fb2c95",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-5A27AC1AB3",
+                          "price":  4900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-99814c8af7f951fb4b2e",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-99814C8AF7",
+                          "price":  6700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-098932dc59262e69d1a0",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-098932DC59",
+                          "price":  6100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-b13cc2cdd66498d90866",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-B13CC2CDD6",
+                          "price":  4200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-b54c5267f96aeba7c66d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-B54C5267F9",
+                          "price":  3200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-4143b9d097a847b14dad",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-4143B9D097",
+                          "price":  2700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-88fa8466fe628bc08944",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-88FA8466FE",
+                          "price":  3600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-631759e6b690e06bcd5c",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-631759E6B6",
+                          "price":  3700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-4d62ff457b500a5ddb00",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-4D62FF457B",
+                          "price":  3000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-9ac322c1e3d6885defe9",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-9AC322C1E3",
+                          "price":  3900000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-c9243d4d7750d7d25604",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-C9243D4D77",
+                          "price":  6200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-14ec82f4f4842defe408",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-14EC82F4F4",
+                          "price":  2600000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-ca0ae5e8f86f4b094283",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-CA0AE5E8F8",
+                          "price":  4200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fcbd6a3a9a3ed1a58c94",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FCBD6A3A9A",
+                          "price":  2100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-25f066c6a34113b91951",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-25F066C6A3",
+                          "price":  3200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-ab627eaf90d2c847154d",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-AB627EAF90",
+                          "price":  4400000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-07ad6e715281af07f057",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-07AD6E7152",
+                          "price":  3500000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-2d82fbdfbacb2a9d2138",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-2D82FBDFBA",
+                          "price":  2000000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-fa179764babd357b1967",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-FA179764BA",
+                          "price":  4300000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-564be3f749d0f175fb62",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-564BE3F749",
+                          "price":  6100000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-6542f8f212c5a958748a",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-6542F8F212",
+                          "price":  4200000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      },
+                      {
+                          "sourceItemKey":  "techapi-watch-0197fffc0f808faa0ca2",
+                          "approved":  true,
+                          "assignedSku":  "TZ-TA-ACC-0197FFFC0F",
+                          "price":  2700000,
+                          "warrantyMonths":  12,
+                          "active":  true
+                      }
+                  ]
+}

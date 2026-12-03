@@ -1,0 +1,191 @@
+{
+  "policy": "Deterministically derived from the frozen model-query labels and frozen demo feed; both simulated SKU options belong to the labelled model. No hardware configuration is recognized from pixels. Metrics are Product-level.",
+  "definitionSha256": "d0675f4caadb5a74a6b14083d5e0ddc7a6784640d778139ea6ef2505125468a4",
+  "feedSha256": "894a67a4ab554765ce59d46682d275f0a7686061e29cfa36352a7ea1c3524e0a",
+  "queries": [
+    {
+      "id": "D_S24",
+      "split": "calibration",
+      "productModelJudgments": {
+        "S24": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-S24-A",
+        "DEMO-PHOTO-S24-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_PX8",
+      "split": "calibration",
+      "productModelJudgments": {
+        "PX8": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-PX8-A",
+        "DEMO-PHOTO-PX8-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_MBA",
+      "split": "calibration",
+      "productModelJudgments": {
+        "MBA": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-MBA-A",
+        "DEMO-PHOTO-MBA-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_BANANA",
+      "split": "calibration",
+      "productModelJudgments": {},
+      "variantOptionLabels": [],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_FLOWER",
+      "split": "calibration",
+      "productModelJudgments": {},
+      "variantOptionLabels": [],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_IP15",
+      "split": "test",
+      "productModelJudgments": {
+        "IP15": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-IP15-A",
+        "DEMO-PHOTO-IP15-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_S24",
+      "split": "test",
+      "productModelJudgments": {
+        "S24": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-S24-A",
+        "DEMO-PHOTO-S24-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_PX8",
+      "split": "test",
+      "productModelJudgments": {
+        "PX8": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-PX8-A",
+        "DEMO-PHOTO-PX8-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_MBA_FRONT",
+      "split": "test",
+      "productModelJudgments": {
+        "MBA": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-MBA-A",
+        "DEMO-PHOTO-MBA-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_MBA_REAR",
+      "split": "test",
+      "productModelJudgments": {
+        "MBA": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-MBA-A",
+        "DEMO-PHOTO-MBA-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_LANDSCAPE",
+      "split": "test",
+      "productModelJudgments": {},
+      "variantOptionLabels": [],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_APPLE_FRUIT",
+      "split": "test",
+      "productModelJudgments": {},
+      "variantOptionLabels": [],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_IP15_DARK",
+      "split": "calibration",
+      "productModelJudgments": {
+        "IP15": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-IP15-A",
+        "DEMO-PHOTO-IP15-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "D_TP14_CROP",
+      "split": "calibration",
+      "productModelJudgments": {
+        "TP14": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-TP14-A",
+        "DEMO-PHOTO-TP14-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_TP14_ROTATED",
+      "split": "test",
+      "productModelJudgments": {
+        "TP14": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-TP14-A",
+        "DEMO-PHOTO-TP14-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_IP15_BACKGROUND",
+      "split": "test",
+      "productModelJudgments": {
+        "IP15": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-IP15-A",
+        "DEMO-PHOTO-IP15-B"
+      ],
+      "configurationEvidence": false
+    },
+    {
+      "id": "T_PX8_DARK",
+      "split": "test",
+      "productModelJudgments": {
+        "PX8": 2
+      },
+      "variantOptionLabels": [
+        "DEMO-PHOTO-PX8-A",
+        "DEMO-PHOTO-PX8-B"
+      ],
+      "configurationEvidence": false
+    }
+  ]
+}

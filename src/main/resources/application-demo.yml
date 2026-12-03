@@ -1,0 +1,46 @@
+# One local academic installation. Real local AI/JWT; explicitly simulated commerce.
+spring:
+  datasource:
+    hikari:
+      initialization-fail-timeout: 60000
+techzone:
+  security:
+    mode: jwt
+    jwt:
+      issuer-uri: ${TECHZONE_JWT_ISSUER_URI:http://localhost:8081/realms/techzone}
+      jwk-set-uri: ${TECHZONE_JWT_JWK_SET_URI:http://keycloak:8080/realms/techzone/protocol/openid-connect/certs}
+      audience: techzone-api
+    oidc:
+      url: ${TECHZONE_OIDC_URL:http://localhost:8081}
+      realm: techzone
+      client-id: techzone-storefront
+  payment:
+    provider: demo
+  notification:
+    provider: demo
+  reconciliation:
+    delay-ms: 1000
+    initial-delay-ms: 1000
+  catalog:
+    index:
+      output-dir: ${TECHZONE_CATALOG_INDEX_DIR:/data/catalog-index}
+    images:
+      root-dir: ${TECHZONE_CATALOG_IMAGE_DIR:/data/catalog-images}
+  search:
+    semantic:
+      enabled: true
+    embedding:
+      endpoint: ${TECHZONE_TEXT_EMBEDDING_URL:http://text:8091}
+    vector:
+      path: ${TECHZONE_TEXT_VECTOR_PATH:/data/catalog-index/text-vectors.json}
+  voice:
+    enabled: true
+    endpoint: ${TECHZONE_VOICE_ASR_URL:http://voice:8092}
+    temp-dir: ${TECHZONE_VOICE_TEMP_DIR:/data/audio-temp}
+  image:
+    enabled: true
+    temp-dir: ${TECHZONE_IMAGE_QUERY_TEMP_DIR:/data/image-temp}
+    encoder:
+      endpoint: ${TECHZONE_IMAGE_ENCODER_URL:http://image:8093}
+    vector:
+      path: ${TECHZONE_IMAGE_VECTOR_PATH:/data/catalog-index/image-vectors.json}

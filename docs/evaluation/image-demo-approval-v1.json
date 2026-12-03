@@ -1,0 +1,99 @@
+{
+  "sourceKey": "TECHZONE_FIXTURE_V1",
+  "contentHash": "894a67a4ab554765ce59d46682d275f0a7686061e29cfa36352a7ea1c3524e0a",
+  "purpose": "SYNTHETIC_TEST",
+  "reviewedBy": null,
+  "reviewedAt": null,
+  "approvals": [
+    {
+      "sourceItemKey": "demo-photo-ip15-a",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-IP15-A",
+      "price": 10000000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-ip15-b",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-IP15-B",
+      "price": 10100000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-s24-a",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-S24-A",
+      "price": 10200000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-s24-b",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-S24-B",
+      "price": 10300000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-px8-a",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-PX8-A",
+      "price": 10400000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-px8-b",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-PX8-B",
+      "price": 10500000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-mba-a",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-MBA-A",
+      "price": 10600000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-mba-b",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-MBA-B",
+      "price": 10700000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-tp14-a",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-TP14-A",
+      "price": 10800000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "demo-photo-tp14-b",
+      "approved": true,
+      "assignedSku": "DEMO-PHOTO-TP14-B",
+      "price": 10900000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    }
+  ]
+}

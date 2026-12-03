@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "TECHZONE_FIXTURE_V1",
+  "collectedAt": "2026-11-25T13:50:15.171950+00:00",
+  "items": [
+    {
+      "sourceItemKey": "demo-photo-ip15-a",
+      "brand": "Apple",
+      "productName": "Apple iPhone 15",
+      "model": "iPhone 15",
+      "sku": "DEMO-PHOTO-IP15-A",
+      "category": "Smartphone",
+      "variantName": "SIMULATED A",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "8",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "256",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-ip15-b",
+      "brand": "Apple",
+      "productName": "Apple iPhone 15",
+      "model": "iPhone 15",
+      "sku": "DEMO-PHOTO-IP15-B",
+      "category": "Smartphone",
+      "variantName": "SIMULATED B",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "16",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "512",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-s24-a",
+      "brand": "Samsung",
+      "productName": "Samsung Galaxy S24 Ultra",
+      "model": "Galaxy S24 Ultra",
+      "sku": "DEMO-PHOTO-S24-A",
+      "category": "Smartphone",
+      "variantName": "SIMULATED A",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "8",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "256",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-s24-b",
+      "brand": "Samsung",
+      "productName": "Samsung Galaxy S24 Ultra",
+      "model": "Galaxy S24 Ultra",
+      "sku": "DEMO-PHOTO-S24-B",
+      "category": "Smartphone",
+      "variantName": "SIMULATED B",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "16",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "512",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-px8-a",
+      "brand": "Google",
+      "productName": "Google Pixel 8",
+      "model": "Pixel 8",
+      "sku": "DEMO-PHOTO-PX8-A",
+      "category": "Smartphone",
+      "variantName": "SIMULATED A",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "8",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "256",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-px8-b",
+      "brand": "Google",
+      "productName": "Google Pixel 8",
+      "model": "Pixel 8",
+      "sku": "DEMO-PHOTO-PX8-B",
+      "category": "Smartphone",
+      "variantName": "SIMULATED B",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "16",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "512",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-mba-a",
+      "brand": "Apple",
+      "productName": "Apple MacBook Air M2 13-inch 2022",
+      "model": "MacBook Air M2 13-inch 2022",
+      "sku": "DEMO-PHOTO-MBA-A",
+      "category": "Computer",
+      "variantName": "SIMULATED A",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "8",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "256",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-mba-b",
+      "brand": "Apple",
+      "productName": "Apple MacBook Air M2 13-inch 2022",
+      "model": "MacBook Air M2 13-inch 2022",
+      "sku": "DEMO-PHOTO-MBA-B",
+      "category": "Computer",
+      "variantName": "SIMULATED B",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "16",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "512",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-tp14-a",
+      "brand": "Lenovo",
+      "productName": "Lenovo ThinkPad T14 Gen 2",
+      "model": "ThinkPad T14 Gen 2",
+      "sku": "DEMO-PHOTO-TP14-A",
+      "category": "Computer",
+      "variantName": "SIMULATED A",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "8",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "256",
+          "unit": "GB"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "demo-photo-tp14-b",
+      "brand": "Lenovo",
+      "productName": "Lenovo ThinkPad T14 Gen 2",
+      "model": "ThinkPad T14 Gen 2",
+      "sku": "DEMO-PHOTO-TP14-B",
+      "category": "Computer",
+      "variantName": "SIMULATED B",
+      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "sourceUrl": "https://commons.wikimedia.org/",
+      "imageUrls": [],
+      "specifications": [
+        {
+          "key": "RAM",
+          "value": "16",
+          "unit": "GB"
+        },
+        {
+          "key": "STORAGE",
+          "value": "512",
+          "unit": "GB"
+        }
+      ]
+    }
+  ]
+}

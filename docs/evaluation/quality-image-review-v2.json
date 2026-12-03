@@ -1,0 +1,11 @@
+{
+  "reviewedBeforeEmbedding": true,
+  "method": "Contact sheet visually reviewed alongside Commons titles/captions/licenses before any vector scoring.",
+  "excludedFromPrimary": ["QI13"],
+  "exclusionReason": {"QI13": "Looks like a rendered/illustrated phone rather than an independently photographed device; retain licensed asset, exclude from primary photo metrics."},
+  "multipleDeviceQueries": ["QI01", "QI02", "QI03", "QI16"],
+  "multipleDevicePolicy": "QI01-03 contain the labelled iPhone15 plus another model; presence-level query relevance only, never a single-model catalog binding. QI16 has multiple unseen S23-family devices.",
+  "nearDeviceNegativePolicy": "Strict same-model no-match evaluation only; visually similar TP14/S24 results for unseen T470/S23 can still be consistent with the API's similar-product meaning. Report separately from off-domain non-device rejection.",
+  "independenceLimits": "Several files share photographer/device/acquisition; same explicit new acquisition group stays together. Pixel photo shares the catalog photographer/device family. Counts are not independent-user sample sizes.",
+  "productionQualityClaim": false
+}

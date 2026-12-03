@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-label="TechZone Atlas Import 14 fixture side view">
+  <rect width="640" height="480" fill="#f5f7fa"/>
+  <path d="M80 300h480l-35 38H115z" fill="#52677f"/>
+  <rect x="150" y="120" width="330" height="175" rx="8" fill="#26364a"/>
+  <text x="315" y="215" text-anchor="middle" font-family="sans-serif" font-size="24" fill="white">Fixture side view</text>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "COMMONS_TECHAPI_DETAILS_V1",
+  "collectedAt": "2026-12-02T15:57:35.189939+00:00",
+  "purpose": "SYNTHETIC_TEST",
+  "reviewedBy": "image-demo-rights-reviewer",
+  "reviewedAt": "2026-12-02T16:01:35.395766+00:00",
+  "images": [
+    {
+      "sourceItemKey": "DELL_E2210",
+      "resourceLocation": "file:/catalog/demo/catalog-images/DELL_E2210.jpg",
+      "expectedSha256": "0e2cea92f190e1b4b73914b0a675d81bf8d4c4f895b7ad983440f31c4083e5b1",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dell_E2210f-2127.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Raimond Spekking; File:Dell E2210f-2127.jpg; CC BY-SA 4.0",
+      "rightsEvidence": "Commons own work/CC BY-SA 4.0, revision 1199898477. Dell E2210 User's Guide confirms regulatory model E2210f matches Dell E2210 22-inch 1680x1050 monitor; aftermarket VESA stand in photo is not package configuration evidence. Thumbnail bytes retained unchanged. See DELL_E2210.receipt.json.",
+      "bindings": [
+        {
+          "targetSku": "TZ-TA-PER-AFBF0BBB91",
+          "scope": "PRODUCT"
+        }
+      ]
+    }
+  ]
+}

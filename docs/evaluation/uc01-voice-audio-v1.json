@@ -1,0 +1,227 @@
+{
+  "version": "UC01_VOICE_V1",
+  "queryDefinitionSha256": "f5270e1bafa4fb25f8c91a7e39de1b2f3fa3e5698075c637968209c5eb3586c5",
+  "attribution": "FLEURS: Google et al., CC-BY-4.0, read speech. Piper: Michael Hansen/Rhasspy; VAIS-1000; Hi-Fi TTS reader92 Cori Samuel (CC-BY-4.0).",
+  "piperVersion": "1.8.0",
+  "piperRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+  "piperModelSha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+  "seed": 20261125,
+  "clips": [
+    {
+      "id": "S01",
+      "reference": "Tìm laptop Acer",
+      "entities": [
+        "Acer"
+      ],
+      "filters": {
+        "category": "Computer"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S01.wav",
+      "sha256": "03b2137e082f982e3cdf90051c32f3533640477e853c2ac45665e0e1eb246ebd",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 0.6617687074829932
+    },
+    {
+      "id": "S02",
+      "reference": "Tìm Lenovo ThinkPad T14",
+      "entities": [
+        "Lenovo",
+        "ThinkPad T14"
+      ],
+      "filters": {
+        "category": "Computer"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S02.wav",
+      "sha256": "db5ffdddd86d654f40499a69b6bc1be83c2fa27787f391bc02146390c0209575",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 1.4512471655328796
+    },
+    {
+      "id": "S03",
+      "reference": "Tìm Samsung Galaxy S24 Ultra",
+      "entities": [
+        "Samsung",
+        "Galaxy S24 Ultra"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S03.wav",
+      "sha256": "793d77a7c226b3482c6f416cc8d7da3187641d8b913ec6362ad8e1b4381dc12a",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 2.205895691609977
+    },
+    {
+      "id": "S04",
+      "reference": "Máy tính RAM mười sáu ghi ga, ổ cứng năm trăm mười hai ghi ga",
+      "entities": [],
+      "filters": {
+        "category": "Computer",
+        "ramMin": "16GB",
+        "storageMin": "512GB"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S04.wav",
+      "sha256": "01710adaff6b461a693a4b456076188d0d2b9aa2b532d29d3683802e07ab90d7",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 3.6571428571428584
+    },
+    {
+      "id": "S05",
+      "reference": "Tìm laptop dưới hai mươi triệu đồng",
+      "entities": [],
+      "filters": {
+        "category": "Computer",
+        "maxPrice": "20000000"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S05.wav",
+      "sha256": "b9bbda3aad75df14e0012ad5c090a744505334149a41da74fefa112d63e0dda6",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 1.4512471655328796
+    },
+    {
+      "id": "S06",
+      "reference": "Máy tính cho học tập và làm việc văn phòng",
+      "entities": [],
+      "filters": {
+        "category": "Computer"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S06.wav",
+      "sha256": "a287a58a6404f38ab331f9abde3afc6a3ad74fa54595ec7ecc2c07e439debb73",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 1.9272562358276637
+    },
+    {
+      "id": "S07",
+      "reference": "Màn hình chơi game tần số quét cao",
+      "entities": [],
+      "filters": {
+        "category": "Peripheral"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S07.wav",
+      "sha256": "08d82503b288a4b7edb2b11bd43ee83bee12791f126ba5901eb22483a3e9c273",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 1.7647165532879812
+    },
+    {
+      "id": "S08",
+      "reference": "TZ-TA-CMP-017D6F1605",
+      "entities": [
+        "TZ-TA-CMP-017D6F1605"
+      ],
+      "filters": {
+        "category": "Computer"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S08.wav",
+      "sha256": "3927e409108700f825e46978918ac9dda46ac19431eba2085cf5cd941cd98d37",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 3.134693877551021
+    },
+    {
+      "id": "S09",
+      "reference": "Tìm chuột Logitech",
+      "entities": [
+        "Logitech"
+      ],
+      "filters": {
+        "category": "Peripheral"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S09.wav",
+      "sha256": "c3c14342ea1c8c9f28584ac9c411dd6e007276bb05f9b14462a61c9fe095a266",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 0.8243083900226758
+    },
+    {
+      "id": "S10",
+      "reference": "Tìm điện thoại Apple iPhone 15",
+      "entities": [
+        "Apple",
+        "iPhone 15"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/voice-audio-v1/S10.wav",
+      "sha256": "708b7a93bc0ad7694793bb18579ce5a0e5840c66d4e63ae886451f0c37eb8e09",
+      "source": "Piper vi_VN-vais1000-medium",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "Dataset and hifi_tts_92 base: CC-BY-4.0; evaluation use; no voice-weight redistribution",
+      "durationSeconds": 1.671836734693877
+    },
+    {
+      "id": "H01",
+      "kind": "human",
+      "reference": "Văn hóa và bộ lạc cổ xưa đã bắt đầu giữ những con vật này để dễ lấy sữa, tóc, thịt, và da.",
+      "entities": [],
+      "filters": {},
+      "audio": "docs/evaluation/voice-audio-v1/H01.wav",
+      "sha256": "33318a8f837de6c2953248729f658292c31520b57aa36ee0fe55c234d55c4b54",
+      "source": "Google FLEURS vi_vn test",
+      "sourceRevision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "sourceFile": "10057024225045006889.wav",
+      "sentenceId": "1886",
+      "speakerGender": "MALE",
+      "license": "CC-BY-4.0",
+      "durationSeconds": 11.340000000000009
+    },
+    {
+      "id": "H02",
+      "kind": "human",
+      "reference": "Đối với Springboks, trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền.",
+      "entities": [],
+      "filters": {},
+      "audio": "docs/evaluation/voice-audio-v1/H02.wav",
+      "sha256": "3211626fb751053176762108ee6825501ddd4400aff42ce9633f83c71b07d1de",
+      "source": "Google FLEURS vi_vn test",
+      "sourceRevision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "sourceFile": "10072308967409148015.wav",
+      "sentenceId": "1978",
+      "speakerGender": "MALE",
+      "license": "CC-BY-4.0",
+      "durationSeconds": 7.260000000000005
+    },
+    {
+      "id": "H03",
+      "kind": "human",
+      "reference": "Nó cũng tấn công mọi thứ trong nước; ngay cả khủng long khổng lồ như T. rex cũng không phải là đối thủ với nó.",
+      "entities": [],
+      "filters": {},
+      "audio": "docs/evaluation/voice-audio-v1/H03.wav",
+      "sha256": "43febdf828f97a7efc3a45180a99d76747d3c45bf9143fbf8bf62d7c0adedc26",
+      "source": "Google FLEURS vi_vn test",
+      "sourceRevision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "sourceFile": "10078277432407694754.wav",
+      "sentenceId": "1738",
+      "speakerGender": "MALE",
+      "license": "CC-BY-4.0",
+      "durationSeconds": 10.020000000000007
+    }
+  ]
+}

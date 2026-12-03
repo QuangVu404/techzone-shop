@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "TECHZONE_FIXTURE_V1",
+  "collectedAt": "2026-11-22T09:00:00Z",
+  "items": [
+    {
+      "sourceItemKey": "atlas-14-16-512",
+      "brand": " tech zone ",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "imp-atlas-16-512",
+      "category": "laptop",
+      "variantName": "16 GB / 512 GB",
+      "description": "Approved internal fixture laptop used to verify the catalog import pipeline.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/16-512",
+      "imageUrls": ["/catalog/import/atlas-14.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "16", "unit": "GB"},
+        {"key": "STORAGE", "value": "512", "unit": "GB"},
+        {"key": "CPU", "value": "Intel Core Ultra 5"}
+      ]
+    },
+    {
+      "sourceItemKey": "atlas-14-32-1tb",
+      "brand": "TECHZONE",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "IMP-ATLAS-32-1TB",
+      "category": "notebook",
+      "variantName": "32 GB / 1 TB",
+      "description": "Approved internal fixture laptop used to verify two configurations of one model.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/32-1tb",
+      "imageUrls": ["/catalog/import/atlas-14.svg", "/catalog/import/atlas-14-side.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "32", "unit": "GB"},
+        {"key": "STORAGE", "value": "1", "unit": "TB"},
+        {"key": "CPU", "value": "Intel Core Ultra 7"}
+      ]
+    },
+    {
+      "sourceItemKey": "conflict-a",
+      "brand": "TechZone",
+      "productName": "Conflicting Fixture",
+      "model": "Conflict One",
+      "sku": "IMP-CONFLICT-ONE",
+      "category": "computer",
+      "variantName": "8 GB",
+      "sourceUrl": "https://fixture.techzone.invalid/products/conflict/a",
+      "imageUrls": [],
+      "specifications": [{"key": "RAM", "value": "8", "unit": "GB"}]
+    },
+    {
+      "sourceItemKey": "conflict-b",
+      "brand": "TechZone",
+      "productName": "Conflicting Fixture",
+      "model": "Conflict One",
+      "sku": "IMP-CONFLICT-ONE",
+      "category": "computer",
+      "variantName": "16 GB",
+      "sourceUrl": "https://fixture.techzone.invalid/products/conflict/b",
+      "imageUrls": [],
+      "specifications": [{"key": "RAM", "value": "16", "unit": "GB"}]
+    },
+    {
+      "sourceItemKey": "missing-identity",
+      "brand": "Orbit",
+      "productName": "Unidentified Fixture Accessory",
+      "category": "peripheral",
+      "variantName": "Unknown configuration",
+      "sourceUrl": "https://fixture.techzone.invalid/products/unidentified",
+      "imageUrls": [],
+      "specifications": [{"key": "CONNECTOR", "value": "USB-C"}]
+    },
+    {
+      "sourceItemKey": "broken-image",
+      "brand": "Orbit Technologies",
+      "productName": "Orbit Fixture Mouse",
+      "model": "Fixture Mouse",
+      "sku": "IMP-ORBIT-MOUSE",
+      "category": "mouse",
+      "variantName": "Graphite",
+      "sourceUrl": "https://fixture.techzone.invalid/products/mouse",
+      "imageUrls": ["/catalog/import/missing-image.svg"],
+      "specifications": [{"key": "CONNECTOR", "value": "Bluetooth"}]
+    }
+  ]
+}

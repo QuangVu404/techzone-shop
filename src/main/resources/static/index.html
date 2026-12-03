@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162d35"><title>TechZone — Công nghệ cho mỗi ngày</title>
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css"><link rel="stylesheet" href="/assets/storefront.css">
+  <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script><script type="module" src="/assets/storefront.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Đến nội dung chính</a>
+  <div id="environment" class="environment d-none" role="note"></div>
+  <header class="site-header sticky-top"><nav class="container d-flex align-items-center gap-2 py-3" aria-label="Điều hướng chính">
+    <a class="brand me-auto" href="#catalog"><span class="brand-mark" aria-hidden="true">tz</span> TechZone<span class="brand-dot">.</span></a>
+    <button id="compareButton" class="btn btn-outline-dark" type="button" disabled>So sánh <span id="compareCount">0</span></button>
+    <button id="authButton" class="btn btn-outline-dark" type="button" data-bs-toggle="modal" data-bs-target="#authModal">Tài khoản</button>
+    <a class="btn btn-dark" href="#cart">Giỏ hàng <span id="cartCount" class="badge rounded-pill text-bg-light">0</span></a>
+  </nav></header>
+  <main id="main">
+    <section id="catalogView">
+      <div class="hero"><div class="container py-4 py-lg-5"><div class="row align-items-center g-4">
+        <div class="col-lg-8"><p class="eyebrow">KHÁM PHÁ · LỰA CHỌN · KẾT NỐI</p><h1>Công nghệ phù hợp.<br><span>Cho cách bạn sống.</span></h1><p class="hero-copy">Tìm thiết bị qua từ khóa, giọng nói hoặc hình ảnh.<br class="d-none d-md-block"> So sánh thông số, chọn cấu hình và mua sắm theo nhu cầu.</p></div>
+        <div class="col-lg-4 d-none d-lg-block"><div class="hero-note"><span class="display-6">01 — 03</span><p class="mt-3 mb-0">Ba cách tìm kiếm.<br>Một danh mục hiện hành.</p><div class="hero-line"></div><small>Máy tính / Điện thoại / Phụ kiện</small></div></div>
+      </div></div></div>
+      <div class="container py-4 py-lg-5">
+        <section class="search-panel mb-4" aria-label="Tìm sản phẩm">
+          <div class="input-modes" role="group" aria-label="Phương thức tìm kiếm"><button id="textMode" class="mode-button active" type="button" aria-pressed="true">01 <span>Văn bản</span></button><button id="voiceMode" class="mode-button" type="button" aria-pressed="false">02 <span>Giọng nói</span></button><button id="imageMode" class="mode-button" type="button" aria-pressed="false">03 <span>Hình ảnh</span></button></div>
+          <form id="searchForm"><div class="search-bar"><label class="visually-hidden" for="query">Tên, hãng, SKU hoặc nhu cầu</label><input id="query" name="query" maxlength="255" class="form-control form-control-lg" placeholder="Bạn đang tìm thiết bị nào?"><button class="btn btn-accent px-4" type="submit">Tìm kiếm ↗</button></div></form>
+          <div id="voicePanel" class="media-panel d-none">
+            <h2 class="h5">Nói điều bạn cần tìm</h2><p class="text-secondary small">Audio tối đa 30 giây, 10 MiB. WAV, FLAC, Ogg, WebM hoặc MP3. Bạn luôn được xem và sửa bản chép lời trước khi tìm.</p>
+            <div class="d-flex gap-2 flex-wrap"><button id="recordAudio" type="button" class="btn btn-dark">Bắt đầu ghi âm</button><button id="stopAudio" type="button" class="btn btn-outline-danger d-none">Dừng và nhận dạng</button><label class="btn btn-outline-dark mb-0" for="audioFile">Tải audio</label><input id="audioFile" class="visually-hidden" type="file" accept="audio/wav,audio/flac,audio/ogg,audio/webm,audio/mpeg,.wav,.flac,.ogg,.webm,.mp3"></div>
+            <div id="voiceStatus" class="mt-3" role="status" aria-live="polite"></div>
+            <form id="transcriptForm" class="mt-3 d-none"><label for="transcript" class="form-label fw-semibold">Kiểm tra bản chép lời</label><textarea id="transcript" class="form-control" rows="3" maxlength="255" required></textarea><p class="small text-secondary mt-2">Tên hãng, model và SKU có thể được nhận dạng sai. Chỉ văn bản bạn xác nhận mới được tìm kiếm, cùng các bộ lọc hiện tại.</p><button class="btn btn-accent" type="submit">Xác nhận và tìm kiếm</button></form><button class="btn btn-link px-0 mt-2 back-text" type="button">Quay về nhập văn bản</button>
+          </div>
+          <div id="imagePanel" class="media-panel d-none">
+            <h2 class="h5">Tìm sản phẩm tương tự</h2><p class="text-secondary small">Ảnh PNG/JPEG, tối đa 8 MiB và 20 triệu điểm ảnh. Ngoại hình không xác nhận cấu hình hay tương thích.</p>
+            <div id="imageDrop" class="drop-zone"><label for="imageFile" class="stretched-label">Kéo ảnh vào đây hoặc <span class="text-decoration-underline">chọn ảnh</span></label><input id="imageFile" class="visually-hidden" type="file" accept="image/png,image/jpeg"><img id="imagePreview" alt="Ảnh bạn chọn để tìm kiếm" class="query-preview d-none"></div>
+            <div class="d-flex gap-3 mt-3 flex-wrap"><button id="searchImage" class="btn btn-accent" type="button" disabled>Tìm sản phẩm tương tự</button><button class="btn btn-link back-text" type="button">Quay về nhập văn bản</button></div><div id="imageStatus" class="mt-3" role="status"></div>
+          </div>
+        </section>
+        <div class="row g-4"><aside class="col-lg-3"><button class="btn btn-outline-dark w-100 d-lg-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#filterPanel" aria-expanded="false" aria-controls="filterPanel">Bộ lọc sản phẩm</button>
+          <form id="filterForm"><div id="filterPanel" class="collapse d-lg-block filter-panel"><div class="d-flex justify-content-between mb-3"><h2 class="h6 mb-0">BỘ LỌC</h2><button id="clearFilters" class="text-button" type="button">Đặt lại</button></div>
+            <label for="category" class="form-label">Danh mục</label><select id="category" name="category" class="form-select mb-3"><option value="">Tất cả thiết bị</option><option value="Computer">Máy tính</option><option value="Smartphone">Điện thoại</option><option value="Peripheral">Thiết bị ngoại vi</option><option value="MobileAccessory">Phụ kiện di động</option></select>
+            <label for="brand" class="form-label">Hãng</label><input id="brand" name="brand" class="form-control mb-3" placeholder="Tên hãng">
+            <fieldset class="mb-3"><legend class="form-label fs-6">Khoảng giá (VND)</legend><div class="d-flex gap-2"><input id="minPrice" name="minPrice" aria-label="Giá tối thiểu" type="number" min="0" class="form-control" placeholder="Từ"><input id="maxPrice" name="maxPrice" aria-label="Giá tối đa" type="number" min="0" class="form-control" placeholder="Đến"></div></fieldset>
+            <label for="ramMin" class="form-label">RAM tối thiểu</label><input id="ramMin" name="ramMin" class="form-control mb-3" placeholder="Ví dụ: 16 GB">
+            <label for="storageMin" class="form-label">Lưu trữ tối thiểu</label><input id="storageMin" name="storageMin" class="form-control mb-3" placeholder="Ví dụ: 1 TB">
+            <label for="spec" class="form-label">Thông số khác</label><textarea id="spec" name="spec" class="form-control" rows="2" placeholder="CONNECTOR=USB-C"></textarea><small class="text-secondary d-block mt-1 mb-3">Mỗi dòng một KEY=VALUE</small>
+            <div class="form-check mb-4"><input id="inStock" name="inStock" class="form-check-input" type="checkbox"><label class="form-check-label" for="inStock">Chỉ sản phẩm còn hàng</label></div><button class="btn btn-dark w-100" type="submit">Áp dụng bộ lọc</button>
+          </div></form>
+        </aside><section class="col-lg-9" aria-labelledby="resultsTitle">
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4"><div><p id="resultMeta" class="eyebrow mb-1" aria-live="polite"></p><h2 id="resultsTitle" class="h4 mb-0">Khám phá thiết bị</h2></div><div class="d-flex align-items-center gap-2"><label for="sort" class="small text-secondary">Sắp xếp</label><select id="sort" class="form-select w-auto"><option value="relevance">Phù hợp nhất</option><option value="price_asc">Giá tăng dần</option><option value="price_desc">Giá giảm dần</option><option value="name_asc">Tên A–Z</option></select></div></div>
+          <div id="status" role="status" aria-live="polite"></div><div id="catalog" class="row g-3 g-xl-4"></div>
+          <nav id="pagination" class="d-flex align-items-center justify-content-center gap-3 mt-4 d-none" aria-label="Phân trang"><button id="previousPage" class="btn btn-outline-dark" type="button">← Trước</button><span id="pageLabel"></span><button id="nextPage" class="btn btn-outline-dark" type="button">Sau →</button></nav>
+        </section></div>
+      </div>
+    </section>
+    <section id="cartView" class="container py-4 py-lg-5 d-none"><a href="#catalog" class="back-link">← Tiếp tục khám phá</a><p class="eyebrow mt-4">GIỎ HÀNG CỦA BẠN</p><h1 class="page-title">Sẵn sàng cho lựa chọn mới.</h1><div id="cartStatus" role="status"></div><div id="cartContent"></div></section>
+    <section id="orderView" class="container py-4 py-lg-5 d-none"><a href="#cart" class="back-link">← Về giỏ hàng</a><p class="eyebrow mt-4">THEO DÕI ĐƠN HÀNG</p><h1 class="page-title">Thông tin đơn hàng</h1><form id="orderLookup" class="d-flex gap-2 my-3"><label class="visually-hidden" for="orderId">ID đơn hàng</label><input id="orderId" class="form-control" type="number" min="1" required placeholder="Nhập ID đơn hàng của bạn"><button class="btn btn-dark" type="submit">Tra cứu</button></form><div id="orderStatus" role="status"></div><div id="orderContent"></div></section>
+  </main>
+  <footer class="site-footer"><div class="container py-4"><div class="d-flex flex-wrap justify-content-between gap-3 mb-3"><a class="brand" href="#catalog">TechZone.</a><div class="d-flex flex-wrap gap-4"><a href="#catalog">Khám phá</a><a href="#cart">Giỏ hàng</a><a href="#order">Đơn hàng</a><a href="/data-sources.html">Nguồn dữ liệu & quyền ảnh</a></div></div><p class="small mb-0">Một phần dữ liệu kỹ thuật: <a href="https://github.com/GetTechAPI/TechAPI" target="_blank" rel="noopener noreferrer">Data from TechAPI</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>; dữ liệu đã được chọn lọc và chuẩn hóa. Ảnh có nguồn và giấy phép riêng.</p></div></footer>
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 id="productModalTitle" class="modal-title fs-5">Chi tiết sản phẩm</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Đóng chi tiết"></button></div><div id="productModalBody" class="modal-body p-3 p-md-4"></div></div></div></div>
+  <div class="modal fade" id="compareModal" tabindex="-1" aria-labelledby="compareTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 id="compareTitle" class="modal-title fs-5">So sánh SKU</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Đóng so sánh"></button></div><div id="comparisonContent" class="modal-body"></div></div></div></div>
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h2 id="authTitle" class="modal-title fs-5">Kết nối tài khoản</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Đóng tài khoản"></button></div><div class="modal-body"><p id="authDescription"></p><div id="oidcActions" class="d-none d-flex gap-2 mb-3"><button id="oidcLogin" class="btn btn-dark" type="button" disabled>Đăng nhập / Đăng ký</button><button id="oidcLogout" class="btn btn-outline-dark" type="button">Đăng xuất</button></div><form id="authForm"><label id="credentialLabel" for="credential" class="form-label">Thông tin xác thực</label><input id="credential" type="password" class="form-control" autocomplete="off" spellcheck="false" required><p class="small text-secondary mt-2">Thông tin xác thực chỉ giữ trong bộ nhớ tab này. Đóng hoặc tải lại trang sẽ cần kết nối lại.</p><div class="d-flex gap-2"><button class="btn btn-dark" type="submit">Kết nối</button><button id="signOut" class="btn btn-outline-dark" type="button">Ngắt kết nối</button></div></form><div id="authStatus" class="mt-3" role="status"></div></div></div></div></div>
+  <div id="notification" class="notification d-none" role="status" aria-live="polite"><span id="notificationText"></span><button id="dismissNotification" class="btn-close ms-3" type="button" aria-label="Đóng thông báo"></button></div>
+</body></html>

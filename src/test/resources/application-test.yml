@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${TECHZONE_TEST_DB_URL:jdbc:postgresql://localhost:5432/techzone_test}
+    username: ${TECHZONE_TEST_DB_USERNAME:techzone}
+    password: ${TECHZONE_TEST_DB_PASSWORD:techzone}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'
+      initialization-fail-timeout: 1
+      maximum-pool-size: 4
+  sql:
+    init:
+      mode: never
+
+techzone:
+  discovery:
+    log-search-requests: false
+  payment:
+    test-gateway:
+      scenario: ${TECHZONE_TEST_PAYMENT_SCENARIO:PENDING}
+      lookup-scenario: ${TECHZONE_TEST_PAYMENT_LOOKUP_SCENARIO:PENDING}
+      confirm-card-authorization: ${TECHZONE_TEST_CARD_AUTHORIZATION_CONFIRMS:false}
+  security:
+    test-subject-header: X-TechZone-Test-Subject
+
+# Background work is exercised explicitly, including subprocess restart tests.
+techzone.jobs.enabled: false

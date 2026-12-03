@@ -1,0 +1,43 @@
+{
+  "version":"SD11_IMAGE_V1",
+  "frozenBeforeEmbedding":true,
+  "annotation":"Agent-curated model identity from Commons descriptions/captions and visual inspection, not independent human adjudication. Real photographs; demo SKU/configuration/commerce are synthetic and never inferred from pixels.",
+  "models":[
+    {"key":"IP15","brand":"Apple","name":"iPhone 15","category":"Smartphone"},
+    {"key":"S24","brand":"Samsung","name":"Galaxy S24 Ultra","category":"Smartphone"},
+    {"key":"PX8","brand":"Google","name":"Pixel 8","category":"Smartphone"},
+    {"key":"MBA","brand":"Apple","name":"MacBook Air M2 13-inch 2022","category":"Computer"},
+    {"key":"TP14","brand":"Lenovo","name":"ThinkPad T14 Gen 2","category":"Computer"}
+  ],
+  "assets":[
+    {"id":"C_IP15","role":"catalog","model":"IP15","title":"File:Back of iPhone 15.jpg"},
+    {"id":"C_S24_FRONT","role":"catalog","model":"S24","title":"File:SAMSUNG Galaxy S24 Ultra.jpg"},
+    {"id":"C_S24_ALT","role":"catalog","model":"S24","title":"File:SAMSUNG Galaxy S24 Ultra (2).jpg"},
+    {"id":"C_PX8_REAR","role":"catalog","model":"PX8","title":"File:Google Pixel 8 Rose rear.jpg"},
+    {"id":"C_PX8_FRONT","role":"catalog","model":"PX8","title":"File:Google Pixel 8 Rose front.jpg"},
+    {"id":"C_MBA","role":"catalog","model":"MBA","title":"File:M2 Macbook Air Midnight model - 1.jpg"},
+    {"id":"C_TP14","role":"catalog","model":"TP14","title":"File:ThinkPad T14.jpg"},
+    {"id":"D_S24","role":"calibration","model":"S24","title":"File:SAMSUNG Galaxy S24 Ultra (4).jpg"},
+    {"id":"D_PX8","role":"calibration","model":"PX8","title":"File:Google Pixel 8 Rose rear bottom-left.jpg"},
+    {"id":"D_MBA","role":"calibration","model":"MBA","title":"File:M2 Macbook Air Midnight model - 2.jpg"},
+    {"id":"D_BANANA","role":"calibration","model":null,"title":"File:Banana-Single.jpg"},
+    {"id":"D_FLOWER","role":"calibration","model":null,"title":"File:Sunflower from Silesia2.jpg"},
+    {"id":"T_IP15","role":"test","model":"IP15","title":"File:Apple iPhone 15.jpg","limitation":"Multi-object photograph includes iPhone15 and 15Plus. iPhone15 is a positive query target; this mixed photo is not bound as a single-model catalog asset."},
+    {"id":"T_S24","role":"test","model":"S24","title":"File:Samsung Galaxy S24 Ultra (1).jpg"},
+    {"id":"T_PX8","role":"test","model":"PX8","title":"File:Google Pixel 8 Rose rear top-right.jpg"},
+    {"id":"T_MBA_FRONT","role":"test","model":"MBA","title":"File:MacBook Air (A2681) front.jpg"},
+    {"id":"T_MBA_REAR","role":"test","model":"MBA","title":"File:MacBook Air (A2681) rear.jpg"},
+    {"id":"T_LANDSCAPE","role":"test","model":null,"title":"File:Fronalpstock big.jpg"},
+    {"id":"T_APPLE_FRUIT","role":"test","model":null,"title":"File:Red Apple.jpg"}
+  ],
+  "augmentations":[
+    {"id":"D_IP15_DARK","role":"calibration","model":"IP15","base":"C_IP15","operation":"brightness_0.65"},
+    {"id":"D_TP14_CROP","role":"calibration","model":"TP14","base":"C_TP14","operation":"center_crop_0.85"},
+    {"id":"T_TP14_ROTATED","role":"test","model":"TP14","base":"C_TP14","operation":"rotate_12_white_border","limitation":"Derived from a catalog photograph; not an independently photographed angle; report separately."},
+    {"id":"T_IP15_BACKGROUND","role":"test","model":"IP15","base":"T_IP15","operation":"blue_border","limitation":"Shares acquisition with T_IP15; not an independent sample."},
+    {"id":"T_PX8_DARK","role":"test","model":"PX8","base":"T_PX8","operation":"brightness_0.55","limitation":"Shares acquisition with T_PX8; not an independent sample."}
+  ],
+  "judgmentPolicy":"Strict Product-model retrieval experiment: same model grade2, other corpus models grade0, including visually close smartphone/laptop distractors. Negatives are out-of-catalog non-device photos, not claims that an unseen smartphone cannot be visually similar. Product-level evaluation after SKU grouping; Variant labels list both simulated SKUs, without implying configuration evidence.",
+  "calibrationPolicy":"Choose cosine threshold only on calibration queries; fixed grid 0.40..0.95 step0.025. Maximize balanced mean of positive hit@1 and negative no-match accuracy, ties prefer higher positive recall@5 then higher threshold. Freeze selection before test measurements; K=5.",
+  "splitLimitations":"Distinct source files across calibration/test except explicitly documented transformations from catalog photos. Some independent files share photographer/session/model. Small corpus, no representative production-quality claim."
+}

@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor User
+    participant Client as Client (record/review UI: prompt 12)
+    participant API as VoiceSearchController
+    participant UseCase as TranscribeVoiceUseCase
+    participant Store as VoiceAudioStore
+    participant Port as SpeechRecognizer / LocalWhisperRecognizer
+    participant Worker as Local faster-whisper worker
+    participant UC01 as SearchController / SearchUseCase.executePage
+    User->>Client: Record or select Vietnamese audio
+    Client->>API: POST multipart audio
+    API->>UseCase: execute(stream)
+    UseCase->>Store: Stage <=10 MiB, inspect actual signature
+    UseCase->>Port: transcribe(staged Path), outside DB transaction
+    Port->>Worker: Bounded loopback binary request
+    Worker->>Worker: Decode <=30 s, VAD, pretrained small vi CPU int8
+    Worker-->>Port: Editable transcript + pinned model metadata
+    Port-->>UseCase: Validated Transcription
+    UseCase->>Store: Delete staged audio (also on every failure)
+    UseCase-->>API: Transcript only
+    API-->>Client: requiresConfirmation=true, maxQueryChars=255
+    alt Success
+        Client-->>User: Show editable transcript
+        User->>Client: Edit and explicitly confirm
+        Client->>UC01: GET /api/products?query=confirmedText + same filters
+        UC01->>UC01: Existing exact SKU, RRF, fresh hard filters/gate, page; keyword fallback
+        UC01-->>Client: Eligible catalogue results
+    else Invalid / empty / no speech / timeout / offline
+        API-->>Client: 400 / 413 / 415 / 422 / 503
+        User->>Client: Record again or type text
+    end

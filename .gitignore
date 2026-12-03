@@ -1,9 +1,11 @@
 /target/
-/data/
-/models/
-/.venv-ai/
-/.idea/
 /.vscode/
-*.class
+/.idea/
+*.iml
+.env
+/.env.local
+/out/
+/data/catalog/reviews/
+/vpp/
 __pycache__/
 *.py[cod]

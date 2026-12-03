@@ -1,0 +1,2879 @@
+{
+  "schemaVersion": "1",
+  "mode": "AUTOMATIC_DEMO_REFERENCE",
+  "targets": [
+    {
+      "sku": "TZ-ATLAS-16-512",
+      "productId": 2001,
+      "name": "TechZone Atlas 14",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Acer TravelLite TL14-42M Laptop AMD Ryzen 3-7330U/8GB/512GB SSD/Windows 11 Price in India, Full Specifications (01 Feb 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/acer-travellite-14-inches-g583360",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-116370928%2Cimgsize-500%2Cwidth-800/116370928.jpg"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "TZ-ATLAS-32-1TB",
+      "productId": 2001,
+      "name": "TechZone Atlas 14",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Acer TravelLite TL14-42M Laptop AMD Ryzen 3-7330U/8GB/512GB SSD/Windows 11 Price in India, Full Specifications (01 Feb 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/acer-travellite-14-inches-g583360",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-116370928%2Cimgsize-500%2Cwidth-800/116370928.jpg"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "TZ-NOVA-X-256",
+      "productId": 2002,
+      "name": "TechZone Nova X",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Smartphone layar sentuh Android Phone HD+ IPS G5,7 inci Sc9863 No. Telefon Android Inti - Cina Ponsel dan ponsel cerdas 5.7 inci harga",
+          "sourceUrl": "https://id.made-in-china.com/co_szpretech/product_Cheapest-Android-Phone-HD-IPS-Touch-Screen-Smartphone-5-7inch-Sc9863-Octa-Core-Android-Phone_ysinnhresg.html",
+          "imageUrl": "https://image.made-in-china.com/365f3j00gEybDsvKlzqm/Smartphone-layar-sentuh-Android-Phone-HD-IPS-G5-7-inci-Sc9863-No-Telefon-Android-Inti.webp"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "ORBIT-DOCK-12",
+      "productId": 2003,
+      "name": "Orbit USB-C Dock",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Station d'accueil USB-C pour ordinateur portable Universel",
+          "sourceUrl": "https://gstore.sn/station-daccueil-usb-c-pour-ordinateur-portable-universel/",
+          "imageUrl": "https://gstore.sn/storage/2023/06/Station-Accueil-universel-1.jpg"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "ORBIT-MOUSE-SILENT",
+      "productId": 2004,
+      "name": "Orbit Silent Mouse",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "2.4G Computer Mouse Wireless, Silent Wireless Mouse, Portable Ergonomic Wireless Mouse with 5 Adjustable DPI Levels, Cordless Mouse for Desktop, Notebook, Laptop, Black Lightly | Best Buy Canada",
+          "sourceUrl": "https://www.bestbuy.ca/en-ca/product/2-4g-computer-mouse-wireless-silent-wireless-mouse-portable-ergonomic-wireless-mouse-with-5-adjustable-dpi-levels-cordless-mouse-for-desktop-notebook-laptop-black-lightly/18618251",
+          "imageUrl": "https://multimedia.bbycastatic.ca/multimedia/products/500x500/186/18618/18618251.jpeg"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "TZ-NOVA-X-CASE",
+      "productId": 2005,
+      "name": "Nova X Silicone Case",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Renkli Silikon Telefon Kılıfı",
+          "sourceUrl": "https://hugacase.com.tr/renkli-silikon-telefon-kilifi",
+          "imageUrl": "https://cdn.myikas.com/images/ff890299-12d4-4eee-8c3e-187c74046442/3a83eb48-0c6f-45b4-9ed8-05aed29d3713/3840/siyah.webp"
+        }
+      ],
+      "matchScope": "DEMO_REPRESENTATIVE"
+    },
+    {
+      "sku": "TZ-TA-CMP-017D6F1605",
+      "productId": 100402,
+      "name": "Acer Predator Helios 16 NH.QNXSI.004 Gaming",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "ACER PC Gamer Predator Helios 16 PH16-72-79YU pas cher - Auchan.fr",
+          "sourceUrl": "https://www.auchan.fr/acer-pc-gamer-predator-helios-16-ph16-72-79yu/pr-1caa0401-7bab-4f90-aa3d-c927d4d66eea",
+          "imageUrl": "https://cdn.auchan.fr/media/04a600f8-54fe-4db8-939a-e6a42e9a18c7_2048x2048/B2CD/?format=rw&height=1200&quality=75&width=1200"
+        },
+        {
+          "title": "NOTEBOOK (โน้ตบุ๊ค) ACER PREDATOR HELIOS 16 PH16-72-9369 (AB",
+          "sourceUrl": "https://www.siamtv.com/p/note-ace-ph16729369-notebook-acer-predator-helios-16-ph16-72-9369-abyssal-black",
+          "imageUrl": "https://static.siamtv.com/media/catalog/product/cache/ac5899292bba0d707f548a520a8c41b3/N/O/NOTE-ACE-PH16729369_7_240227_170819.jpeg"
+        },
+        {
+          "title": "Acer Predator Helios Neo 16S AI PHN16S-71-95MS | Ultra 9-275HX",
+          "sourceUrl": "https://fptshop.com.vn/may-tinh-xach-tay/acer-predator-helios-neo-16s-gaming-ai-phn16s-71-95ms-u9-275hx",
+          "imageUrl": "https://cdn2.fptshop.com.vn/unsafe/Acer_Predator_Helios_Neo_16_S_den_1_767b078f7f.jpg"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-CMP-16ADF91184",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-CMP-01D8A3872E",
+      "productId": 100420,
+      "name": "Asus VivoBook Pro",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Vivobook 15 X1504VA-NJ323WS Laptop Intel Core i3-1315U/8GB/512GB SSD/Windows 11 Price in India, Full Specifications (12 Mar 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/asus-vivobook-15-x1504va-nj323ws-laptop-intel-core-i3-1315u8gb512gb-ssdwindows-11",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-99850973%2Cwidth-1070%2Cimgv-1/99850973.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-050D69E419",
+      "productId": 100439,
+      "name": "Dell Inspiron 5378",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Inspiron 5378 Intel Core i5-7200U/8GB/256GB SSD/13.3\" | PcComponentes.com",
+          "sourceUrl": "https://www.pccomponentes.com/dell-inspiron-5378-intel-core-i5-7200u-8gb-256gb-ssd-133",
+          "imageUrl": "https://img.pccomponentes.com/articles/15/152355/292-myv68-2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-0A187062BE",
+      "productId": 100458,
+      "name": "HP 15-fc0500AU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "IT World – Maintenance",
+          "sourceUrl": "https://myitworld.com/p/hp-laptop-15-fc0500au",
+          "imageUrl": "https://myitworld.com/_next/image?q=75&url=https%3A%2F%2Fecom.myitworld.com%2Fmedia%2Fcatalog%2Fproduct%2Fcache%2F2be1954f74caba3fffe9c28ffd4d15a6%2Fb%2Fv%2Fbv2w0pa_1_.png&w=3840"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-0BCEBE27FE",
+      "productId": 100476,
+      "name": "Asus Vivobook S15 K5504VAB-BN416WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS VIVOBOOK S15 K5504VAB-BN416WS LAPTOP (13TH GEN CORE I5/ 16GB/ 512– Vishal Peripherals",
+          "sourceUrl": "https://vishalperipherals.com/products/asus-vivobook-s15-k5504vab-bn416ws-laptop-13th-gen-core-i5-16gb-512gb-ssd-win11",
+          "imageUrl": "https://vishalperipherals.com/cdn/shop/files/k5504va_cl_slvr_1b.jpg?v=1746606517&width=1445"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-106287D3D4",
+      "productId": 100494,
+      "name": "HP Omen 15-ce006nv",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Portátil HP OMEN Laptop 15-ce004ns - Ordenadores Gaming HP",
+          "sourceUrl": "https://www.dominiovirtual.es/ordenadores-portatiles/4933/2gr21earabe/portatil-hp-omen-laptop-15-ce004ns-0191628364190.html",
+          "imageUrl": "https://www.dominiovirtual.es/23248-large_default/portatil-hp-omen-laptop-15-ce004ns.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-106876E012",
+      "productId": 100513,
+      "name": "Dell Inspiron 5440 OIN5440340201RINU1O",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Multifuncional Epson EcoTank L3250.",
+          "sourceUrl": "https://www.pcel.com/DELL-KCV5HCUSTOM51216L3250-Laptop-DELL-Inspiron-5440-Procesador-Intel-Core-i5-1334U-hasta-4-6-GHz-Memoria-de-16GB-DDR5-SSD-de-512GB-Pantalla-de-14-LED-WUXGA-1920-x-1200-Video-UHD-Gra-577423",
+          "imageUrl": "https://images.pcel.com/600/Computadoras-Laptops-DELL-KCV5HCUSTOM51216L3250-577423-ARhWWoPMqcMAMR71.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-15EF049871",
+      "productId": 100531,
+      "name": "Lenovo IdeaPad 510-15ISK",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "БВ Ноутбук Lenovo Ideapad 510-15ISK 15.6 Intel i3-6100U 8 RAM 250 SSD NVIDIA GT 940MX 2 ГБ – фото, відгуки, характеристики в інтернет-магазині ROZETKA від продавця: MERCH",
+          "sourceUrl": "https://rozetka.com.ua/ua/445045817/p445045817/",
+          "imageUrl": "https://content1.rozetka.com.ua/goods/images/big/460626508.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-16ADF91184",
+      "productId": 100550,
+      "name": "Acer Predator Helios Neo16S PHN16S-71 NH.QXASI.001 Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Predator Helios Neo 16S AI PHN16S-71-95MS | Ultra 9-275HX",
+          "sourceUrl": "https://fptshop.com.vn/may-tinh-xach-tay/acer-predator-helios-neo-16s-gaming-ai-phn16s-71-95ms-u9-275hx",
+          "imageUrl": "https://cdn2.fptshop.com.vn/unsafe/Acer_Predator_Helios_Neo_16_S_den_1_767b078f7f.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-16DCD75251",
+      "productId": 100568,
+      "name": "Asus VivoBook 14 X1404VA-NK1186WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy ASUS Vivobook 14 X1404VA-NK542WS Intel Core i5 13th Gen Thin & Light Laptop (16GB, 512GB SSD, Windows 11 Home, 14 inch Full HD Display, MS Office Home & Student 2021, Transparent Silver, 1.4 KG) Online - Croma",
+          "sourceUrl": "https://www.croma.com/asus-vivobook-14-x1404va-nk542ws-intel-core-i5-13th-gen-thin-light-laptop-16gb-512gb-ssd-windows-11-home-14-inch-full-hd-display-ms-office-home-student-2021-transparent-silver-1-4-kg-/p/307958",
+          "imageUrl": "https://media.tatacroma.com/Croma%20Assets/Computers%20Peripherals/Laptop/Images/307958_0_dkbafk.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-1753BC5763",
+      "productId": 100586,
+      "name": "HP 14-gr0002TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Laptop 14 gr0002TU 13th Gen Intel Core i5, 16GB RAM, 512G… | Price History",
+          "sourceUrl": "https://pricehistoryapp.com/product/hp-laptop-14-gr0002tu-13th-gen-intel-core-i5-16gb-ram-512gb-ssd-intel-iris-xe-fhd-display-windows-11-backlit-keyboard-fingerprint-reader-1080p",
+          "imageUrl": "https://m.media-amazon.com/images/I/41Jw%2BrSmvJL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-1AC453822B",
+      "productId": 100604,
+      "name": "Dell Latitude 15 3540",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "13세대 인텔® 코어™ i7 프로세서를 탑재한 Dell Latitude 3540 노트북 | Dell 대한민국",
+          "sourceUrl": "https://www.dell.com/ko-kr/shop/%EB%85%B8%ED%8A%B8%EB%B6%81-%EB%B0%8F-%ED%83%9C%EB%B8%94%EB%A6%BF/latitude-15-3540-laptop/spd/latitude-15-3540-laptop/l3540_013kr_vp",
+          "imageUrl": "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/latitude-notebooks/latitude-15-3540-laptop/media-gallery/notebook-latitude-15-3540-gray-gallery-2.psd?chrss=full&fmt=png-alpha&hei=476&pscan=auto&qlt=100%2C1&resMode=sharp2&scl=1&size=678%2C476&wid=678"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-1F4ECAB170",
+      "productId": 100622,
+      "name": "HP OmniBook X Flip 14-fm0100TU Next Gen AI",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop HP OMNIBOOK X FLIP 14-FM0086TU (BZ7Q0PA) - Core Ultra 5 226V / RAM 16GB / 1TB SSD / 14 INCH",
+          "sourceUrl": "https://longbinh.com.vn/laptop-hp-omnibook-x-flip-14-fm0086tu-bz7q0pa-core-ultra-5-226v-ram-16gb-1tb-ssd-14-inch.html",
+          "imageUrl": "https://longbinh.com.vn/images/facebook_product/124/Laptop_HP_OMNIBOOK_X_FLIP_14-FM0086TU__BZ7Q0PA__-_Core_Ultra_5_226V_-_longbinh.com.vn9.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-228FB7AB07",
+      "productId": 100640,
+      "name": "Acer Chromebook 14",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Chromebook 14 now available for 330 Euros - Notebookcheck News",
+          "sourceUrl": "https://www.notebookcheck.net/Acer-Chromebook-14-now-available-for-330-Euros.165856.0.html",
+          "imageUrl": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc3/acer_Chromebook14_03.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-299236B6B1",
+      "productId": 100659,
+      "name": "Asus TP501UA-CJ131T (i5-7200U/8GB/1TB/W10)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Asus TP501UA-DN024T nơi bán chính hãng giá rẻ nhất",
+          "sourceUrl": "https://websosanh.vn/laptop-asus-tp501ua-dn024t/2034436986/so-sanh.htm",
+          "imageUrl": "https://img.websosanh.vn/v2/users/root_product/images/laptop-asus-tp501ua-dn024t/BhFu70GHYGD0.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-2AC499030E",
+      "productId": 100678,
+      "name": "Asus Vivobook Go 15 E1504GA-NJ3321WSS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Vivobook E1504GA-NJ651WSM | 15.6 FHD | Intel Core i3-N305 | Intel UHD | 8GB RAM | 512GB SSD | WIN 11 | Gigahertz",
+          "sourceUrl": "https://www.gigahertz.com.ph/products/asus-vivobook-e1504ga-nj651wsm-15-6-fhd-intel-core-i3-n305-intel-uhd-8gb-ram-512gb-ssd-win-11",
+          "imageUrl": "https://www.gigahertz.com.ph/cdn/shop/files/asus-vivobook-e1504ga-nj651wsm-156-fhd-intel-core-i3-n305-intel-uhd-8gb-ram-512gb-ssd-win-11-asus-gigahertz-891205.jpg?v=1740366946&width=1000"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-2B3D8F3040",
+      "productId": 100696,
+      "name": "HP Pavilion x360 14-ek1148TU",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "HP Pavilion x360 14-ek1148TU – Intel Core i5-1335U, 16GB, 512GB SSD, Touch",
+          "sourceUrl": "https://innovaretail.co.in/products/hp-pavilion-x360-ek1148tu-i5-16gb-512gb-touch?srsltid=AfmBOoqITO9H6CE4oMIUE0gmkGuwTb1-qtJxBht8oc1JvsWU4SgUHFcC",
+          "imageUrl": "https://innovaretail.co.in/cdn/shop/files/71qGu5K01uL._SL1500.jpg?v=1763012664&width=645"
+        },
+        {
+          "title": "HP Laptop 14 gr0002TU 13th Gen Intel Core i5, 16GB RAM, 512G… | Price History",
+          "sourceUrl": "https://pricehistoryapp.com/product/hp-laptop-14-gr0002tu-13th-gen-intel-core-i5-16gb-ram-512gb-ssd-intel-iris-xe-fhd-display-windows-11-backlit-keyboard-fingerprint-reader-1080p",
+          "imageUrl": "https://m.media-amazon.com/images/I/41Jw%2BrSmvJL.jpg"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-CMP-1753BC5763",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-CMP-2D362058DC",
+      "productId": 100714,
+      "name": "HP 16-FD0640TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 15 FD0640TU [CORE5-120U/16GB/512GB SSD/WIN11 HOME+MS24/15.6\"/INTEGR– Vishal Peripherals",
+          "sourceUrl": "https://vishalperipherals.com/products/hp-15-intel-core-5-120u-16gb-ddr4-512gb-ssd-fhd-anti-glare-micro-edge-15-6-39-6cm-win11-m365-basic1yr-office-home24-silver-1-59kg-fd0640tu?srsltid=AfmBOoruXKV0IypHlQZof4Mg6UyFxb_kiz-t3rXZo9sA0eGvld1XUo-q",
+          "imageUrl": "https://vishalperipherals.com/cdn/shop/files/c08510542_1_4.png?v=1761550389&width=1445"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-2DCCACACCE",
+      "productId": 100732,
+      "name": "Acer Chromebook 11",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Chromebook 11 N7 C731 11.6\" 4GB 32GB eMMC Celeron® N3060 1.6GHz C – Device Refresh",
+          "sourceUrl": "https://www.devicerefresh.com/products/acer-chromebook-11-n7-c731-11-6-4gb-32gb-emmc-celeron%C2%AE-n3060-1-6ghz-chromeos-black-refurbished",
+          "imageUrl": "https://www.devicerefresh.com/cdn/shop/products/1826bb4444abe8d43acbba4a02ba351f_1024x.jpg?v=1660840878"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-2F3E8C83BA",
+      "productId": 100751,
+      "name": "Acer Aspire 3 A325-42 (7430UU / 8GB / 512GB / Radeon / Windows)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Notebook ACER ASPIRE 3 A325 – RYZEN 5 7430U – SSD 512 GB – 16 GB RAM – 15.6″ FHD w11 sin activar",
+          "sourceUrl": "https://www.fravega.com/p/notebook-acer-aspire-3-a325--ryzen-5-7430u--ssd-512-gb--16-gb-ram--15-6-fhd-w11-sin-activar-22507548/",
+          "imageUrl": "https://images.fravega.com/f1000/6073ce7bc7558ce6f294b9846324a5d6.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-33067A9FF5",
+      "productId": 100769,
+      "name": "HP 15-bs017nv (i7-7500U/8GB/256GB/Radeon",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP  15-bs529nl - 3FZ19EA laptop specifications",
+          "sourceUrl": "https://www.laptoparena.net/hp/notebook-hp-15-bs529nl-3fz19ea-8396",
+          "imageUrl": "https://www.laptoparena.net/images/HP_15-bs529nl_3FZ19EA_image_3.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-33AF6120A0",
+      "productId": 100788,
+      "name": "Dell Latitude 3380",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Latitude 3380 13.3 Ordenador portátil Intel Guatemala | Ubuy",
+          "sourceUrl": "https://www.ubuy.gt/es/product/8SAN9XJ6W-dell-latitude-3380-intel-core-i3-6006u-x2-2ghz-4gb-500gb-13-3-win10-black-certified-used?srsltid=AfmBOopuzoa5LHENS-QeiwmMnmtT9REWt3Y8o1f696SvhjKKsIf_yqbX",
+          "imageUrl": "https://i5.walmartimages.com/seo/Dell-Latitude-3380-13-3-Laptop-Computer-Intel-Core-i3-6006U-Processor-4GB-Memory-500GB-HDD-Webcam-Wi-Fi-Restored-Windows-10-PC_0d16579d-6933-4d64-bae7-5f96afbf33a5.e50dd96a2b441ccbb5cead7186b4a5df.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-344C0D82AA",
+      "productId": 100807,
+      "name": "HP ZBook 15u",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP ZBook 15u G4 Core i7-7500U 8GB 256GB SSD 15.6 Inch Workstation Laptop - Laptops Direct",
+          "sourceUrl": "https://www.laptopsdirect.co.uk/hp-zbook-15u-g4-core-i7-7500u-8gb-256gb-ssd-15.6-inch-full-hd-mobile-workst-y6k00ea/version.asp",
+          "imageUrl": "https://www.laptopsdirect.co.uk/Images/Y6K00EA_2_Supersize.jpg?v=3"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-35BB336778",
+      "productId": 100826,
+      "name": "HP ZBook Firefly 16 G10 8F6J8PA",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop HP 250 G10 i5-1334U 16GB RAM SSD 2000GB 15,6' IPS Win11 • Opinie - Allegro",
+          "sourceUrl": "https://allegro.pl/oferta/laptop-hp-250-g10-i5-1334u-16gb-ram-ssd-2000gb-15-6-ips-win11-17460802241",
+          "imageUrl": "https://a.allegroimg.com/original/117dd5/d0747d0a46b5ad4fade009b1f354/Laptop-HP-250-G10-i5-1334U-16GB-RAM-SSD-2000GB-15-6-IPS-Win11"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-411BE72F96",
+      "productId": 100844,
+      "name": "Asus Vivobook 16X K3605VC-RP492WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Asus Vivobook 16X K3605VC-RP491W (Core i7-13620H/ RTX 3050 4GB/16GB/ 512GB/ Windows 11) - Bảo hành 24 tháng | Shopee Việt Nam",
+          "sourceUrl": "https://shopee.vn/Laptop-Asus-Vivobook-16X-K3605VC-RP491W-%28Core-i7-13620H-RTX-3050-4GB-16GB-512GB-Windows-11%29-B%E1%BA%A3o-h%C3%A0nh-24-th%C3%A1ng-i.646318024.41322750847",
+          "imageUrl": "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mfdgn357239l10"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-440DF41B38",
+      "productId": 100862,
+      "name": "Acer ALG ‎AL15G-53 15 Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Aspire ALG AL15G-53 Gaming Laptop (13th Gen Intel Core i5-13420H/ 16GB DDR4 RAM/ 512GB SSD/ 15.6 Inch (39.62 cm) Full HD Display/ 6 GB-NVIDIA GeForce RTX TM 3050 Graphics/ Windows 11/ MS-Office) UN.34LSI.00A",
+          "sourceUrl": "https://www.vijaysales.com/p/237962/acer-aspire-alg-al15g-53-gaming-laptop-13th-gen-intel-core-i5-13420h-16gb-ddr4-ram-512gb-ssd-156-inch-3962-cm-full-hd-display-6-gb-nvidia-geforce-rtx-tm-3050-graphics-windows-11-ms-office-un34lsi00a",
+          "imageUrl": "https://vsprod.vijaysales.com/media/catalog/product/2/3/237962_6_.jpeg?fit=bounds&height=500&optimize=medium&width=500"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-445C054E43",
+      "productId": 100880,
+      "name": "HP 15-BW091ND (A9-9420/6GB/1TB",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 15-bw Notebook, AMD, 8 GB DDR4, SATA 1 TB, Grafica AMD Radeon | Prezzi e Offerte | Market Patentati",
+          "sourceUrl": "https://market.patentati.it/prodotto/hp-15-bw-notebook-amd-8-gb-ddr4-sata-1-tb-grafica-amd-radeon/",
+          "imageUrl": "https://images-eu.ssl-images-amazon.com/images/I/41gQDyt5G6L.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-46B268BE4C",
+      "productId": 100899,
+      "name": "Dell Vostro 5468",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Vostro 5468 Core i3-6006U 4GB 128GB SSD 14 Inch Windows 10 Professional Laptop - Laptops Direct",
+          "sourceUrl": "https://www.laptopsdirect.co.uk/-cg1x0/version.asp",
+          "imageUrl": "https://www.laptopsdirect.co.uk/Images/CG1X0_2_LargeProductImage.png?v=2"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-48F541A37D",
+      "productId": 100918,
+      "name": "HP 17-Y002nv (A10-9600P/6GB/2TB/Radeon",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 17-y022na AMD A10-9600P 8GB 2TB DVD-RW 17.3 Inch Windows 10 Laptop on Servers Direct",
+          "sourceUrl": "https://www.serversdirect.co.uk/p/1170422/hp-17-y022na-amd-a10-9600p-8gb-2tb-dvd-rw-17.3-inch-windows-10-laptop",
+          "imageUrl": "https://www.serversdirect.co.uk/Images/Z8Z97EA_4_Supersize.jpg?v=9"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-4DE13FC064",
+      "productId": 100937,
+      "name": "HP ProBook 430",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Probook 430 G4 13.3\" Laptop Core i3-7100U 8GB RAM 128GB SSD WebCam – Coretek Computers",
+          "sourceUrl": "https://coretekcomputers.com/products/hp-probook-430-g4-13-3-laptop",
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0025/1206/0515/products/430G42_1024x1024.jpg?v=1610045248"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-4E0E4A8C6C",
+      "productId": 100956,
+      "name": "Asus TUF Gaming A15 FA506NCR-HN054W",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "โน๊ตบุ๊ค Notebook ASUS TUF Gaming A15 FA506NCR-HN005W Ryzen 7 7435HS/RTX 3050/16GB/512GB/15.6\"/Win11(Mecha Gray) | Smart Solution Computer | ครบวงจร เรื่องอุปกรณ์ ไอที",
+          "sourceUrl": "https://smartsolutioncomputer.com/product-detail/ASUS-TUF-Gaming-A15-FA506NCR-HN005W-Ryzen-7-7435HSRTX-305016GB512GB15.6Win11%28Mecha-Gray%29-FA506NFR-HN005W?srsltid=AfmBOop5HyKNFLc7srr0TXsN_8SxxU7wWRXbFf-RwfoXU6Iwv97F08ac",
+          "imageUrl": "https://imagedelivery.net/0vZ7NNrG1AM4WK7mdewxHw/06616fa2-c601-418c-1d35-e8a0ac520200/public"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-4F27FAC919",
+      "productId": 100974,
+      "name": "Asus Expertbook B3 B3404CVA-Q51174X",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus ExpertBook B3 / B3404CVA / i5-1335U / 14\" / WUXGA / 8GB / 512GB SSD/UHD/bez OS/Black/2R (B3404CVA-Q50827) | OnlineShop.cz",
+          "sourceUrl": "https://www.onlineshop.cz/notebooky/asus-expertbook-b3-b3404cva-i5-1335u-14-wuxga-8gb-512gb-ssd-uhd-bez-os-black-2r-b3404cva-q50827-1215309P.html",
+          "imageUrl": "https://static.onlineshop.cz/data/eshop_online/product/1215309/asus-expertbook-b3-b3404cva-i5-1335u-14-wuxga-8gb-512gb-ssd-uhd-bez-os-black-2r-b3404cva-q50827.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-4F5FC59798",
+      "productId": 100992,
+      "name": "Acer Travel Lite TL14-42M",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer TravelLite TL14-42M Laptop AMD Ryzen 3-7330U/8GB/512GB SSD/Windows 11 Price in India, Full Specifications (01 Feb 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/acer-travellite-14-inches-g583360",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-116370928%2Cimgsize-500%2Cwidth-800/116370928.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-5448244CCF",
+      "productId": 101010,
+      "name": "Asus TUF Gaming A15 FA566NFR-HN259W",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Amazon.in: Buy ASUS TUF Gaming A15 AMD Ryzen 7 Octa Core 7435HS - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA GeForce RTX 2050) FA566NFR-HN259W Gaming Laptop (15.6 inch, Graphite Black, 2.30 Kg) Online at Low Prices in India | ASUS Reviews &amp; Ratings",
+          "sourceUrl": "https://www.amazon.in/ASUS-Gaming-Ryzen-Octa-7435HS/dp/B0DGQVYGX3",
+          "imageUrl": "https://m.media-amazon.com/images/I/61YSRbNJk9L.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-5AF0924263",
+      "productId": 101028,
+      "name": "Acer Aspire 3 A311-45 UN.354SI.002",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Laptop Rs.41990  Price in India - Buy Acer Aspire 3 Intel Celeron Dual Core - (8 GB/256 GB SSD/Windows 11 Home) A311-45 Thin and Light Laptop Crimson Purple Online - Acer : Flipkart.com",
+          "sourceUrl": "https://www.flipkart.com/acer-aspire-3-intel-celeron-dual-core-8-gb-256-gb-ssd-windows-11-home-a311-45-thin-light-laptop/p/itm9ea054b1d1c63",
+          "imageUrl": "https://rukminim2.flixcart.com/image/480/640/xif0q/computer/w/7/2/-original-imahgfdfy562akcc.jpeg?q=80"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-60DC179634",
+      "productId": 101046,
+      "name": "Asus Vivobook 15 X1502VA-BQ836WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop ASUS Vivobook 15 X1502VA-BQ885W",
+          "sourceUrl": "https://www.ankhang.vn/laptop-asus-vivobook-15-x1502va-bq885w.html",
+          "imageUrl": "https://cdn.ankhang.vn/media/product/27610_thumb_laptop_asus_vivobook_15_x1502va_bq885w_00.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-6954A9AC2D",
+      "productId": 101064,
+      "name": "HP Victus Special Edition 15-fa1379TX Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Victus Special Edition 15-fa1379TX Gaming Laptop (12th Gen Core i5/ 16GB/ 512GB SSD/ Win11 Home/ RTX 3050A) - Price in India (Sept 2026), Specs, Reviews | Smartprix",
+          "sourceUrl": "https://www.smartprix.com/laptops/hp-victus-special-edition-15-fa1379tx-gaming-ppd1lfrxbjs7",
+          "imageUrl": "https://cdn1.smartprix.com/rx-iJLmfTSg3-w1200-h1200/JLmfTSg3.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-69A7D0EDA5",
+      "productId": 101082,
+      "name": "Acer Aspire Lite UN.34ESI.005 Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Aspire Lite AL15-53 UN.34ESI.00D Gaming Laptop (Intel Core i3 1305U / 16GB/ 512GB SSD/ Win11) - Price in India (Jun 2026), Specs, Reviews | Smartprix",
+          "sourceUrl": "https://www.smartprix.com/laptops/acer-aspire-lite-al15-53-un-34esi-00d-gaming-ppd1wevi1w13",
+          "imageUrl": "https://cdn1.smartprix.com/rx-iNxTKTppm-w1200-h1200/NxTKTppm.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-6A0A1792E9",
+      "productId": 101100,
+      "name": "HP 255 G10 BJ3S9AT-3",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 255 G10 Notebook – AMD Ryzen 3 7330U, 8GB RAM, 512GB SSD, 15.6\" FHD | Gear-up.me UAE",
+          "sourceUrl": "https://gear-up.me/hp-255-g10-r3-7330u-15-6-quot-fhd-8gb-512gb-ssd-rx-vega-6-w11h-gray-1r.html?srsltid=AfmBOootHw5PJSmR5jyKfd3s5kaseOVEy6kxHS-ITCegJDlAVWpULaL5",
+          "imageUrl": "https://gear-up.me/media/catalog/product/cache/50fdb963f88a81bcf2e57a5dab587fac/H/P/HP-B39RWAT_250_G10_dark_ash_1_s.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-6EED1A54BA",
+      "productId": 101118,
+      "name": "Dell 14 Plus ODB1425550701RINU1 AI",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell 14 Plus DB14255 | 09/2026 | LaptopVIP.vn",
+          "sourceUrl": "https://www.laptopvip.vn/dell-14-plus-db14255.html",
+          "imageUrl": "https://www.laptopvip.vn/images/ab__webp/thumbnails/715/585/detailed/43/laptop-db14255t-bl-fpr-gallery-1-www.laptopvip.vn-1746760147.png.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-6EF68F9A35",
+      "productId": 101136,
+      "name": "HP 15-fd0112TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy HP 15-FD0568TU i3-13th Gen Laptop",
+          "sourceUrl": "https://mdcomputers.in/product/hp-laptop-i3-1315u-8gb-512gb-15-fd0568tu-bg6d7pa?srsltid=AfmBOor2UX2esKTY4eMvUqRq7GwgGCC_cBMqNG_fuI_pYSWuhXRoVlAJ",
+          "imageUrl": "https://mdcomputers.in/image/catalog/laptop/h%20p/bg6d7pa/bg6d7pa-image.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-80E7E8D897",
+      "productId": 101173,
+      "name": "HP 250 G10 BJ3T3AT",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop HP 250 G10 i5-1334U 16GB RAM SSD 2000GB 15,6' IPS Win11 • Opinie - Allegro",
+          "sourceUrl": "https://allegro.pl/oferta/laptop-hp-250-g10-i5-1334u-16gb-ram-ssd-2000gb-15-6-ips-win11-17460802241",
+          "imageUrl": "https://a.allegroimg.com/original/117dd5/d0747d0a46b5ad4fade009b1f354/Laptop-HP-250-G10-i5-1334U-16GB-RAM-SSD-2000GB-15-6-IPS-Win11"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-8183D86252",
+      "productId": 101191,
+      "name": "Dell Inspiron 7570",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Dell Inspiron 7570-782P82 (Silver)- CPU thế hệ thứ 8, Màn hình FullHD-Hàng Chính Hãng | Tứ Gia Computer - NPP Wacom, Huion, Parblo, Soundmax, Creative, Team, Gskill, Colorful MB",
+          "sourceUrl": "https://tugia.vn/laptop-dell-inspiron-7570-782p82-silver-cpu-he-thu-8-man-hinh-fullhd-hang-chinh-hang",
+          "imageUrl": "https://tugia.vn/sites/default/files/58_4.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-843EAFCD2F",
+      "productId": 101210,
+      "name": "Asus Vivobook S16 2025 S3607QA-SH074WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Amazon.in: Buy ASUS TUF Gaming A15 AMD Ryzen 7 Octa Core 7435HS - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA GeForce RTX 2050) FA566NFR-HN259W Gaming Laptop (15.6 inch, Graphite Black, 2.30 Kg) Online at Low Prices in India | ASUS Reviews &amp; Ratings",
+          "sourceUrl": "https://www.amazon.in/ASUS-Gaming-Ryzen-Octa-7435HS/dp/B0DGQVYGX3",
+          "imageUrl": "https://m.media-amazon.com/images/I/61YSRbNJk9L.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-844ABA706D",
+      "productId": 101228,
+      "name": "Asus ROG Strix G16 G614PH-RV033WS Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Jual Asus ROG Strix G16 G614PH Ryzen 9-8940HX 16GB 512GB RTX5050 8GB 16\" QHD 240Hz W11+OHS+M365B | Shopee Indonesia",
+          "sourceUrl": "https://shopee.co.id/Asus-ROG-Strix-G16-G614PH-Ryzen-9-8940HX-16GB-512GB-RTX5050-8GB-16-QHD-240Hz-W11-OHS-M365B-i.107537802.45902230334",
+          "imageUrl": "https://down-id.img.susercontent.com/file/id-11134207-8224t-mhpxzba8bev7fc"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-862F0C9466",
+      "productId": 101246,
+      "name": "HP ProBook 640",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP ProBook 640 G2 Laptop Core i5-6200U 2.3GHz 8GB RAM 128GB SSD WebCam – Coretek Computers",
+          "sourceUrl": "https://coretekcomputers.com/products/hp-probook-640-g2-14-business-laptop?srsltid=AfmBOoqFPypodYq6XtlgjK_EIFRcNxYHVme65kp63U_pFAq5QbUAy4Uy",
+          "imageUrl": "https://coretekcomputers.com/cdn/shop/products/640G22_318a0dc5-4f38-4949-b8df-f228ae900b8d_1024x1024.jpg?v=1598190505"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-87559E01F1",
+      "productId": 101265,
+      "name": "Dell 16 Inspiron 5640",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Inspiron 16 5640 2024 (Intel Core 7 150U, 16GB, 1TB, 16\" Touch)",
+          "sourceUrl": "https://www.gadgetbytenepal.com/product/dell-inspiron-16-5640-intel-core-7-150u/",
+          "imageUrl": "https://www.gadgetbytenepal.com/_next/image/?q=75&url=https%3A%2F%2Fmedia.gadgetbytenepal.com%2F2024%2F09%2FDell-Inspiron-16-5640-Intel-Core-7-Lid.jpg&w=640"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-8ACA8B3FBF",
+      "productId": 101283,
+      "name": "Apple MacBook Pro 14 (M4 MaxMax / 36GB / 1024GB / Apple 32-Core GPU / Mac)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Apple MacBook Pro 14\" M4 Max chip w 14C CPU and 32C GPU, 36GB, (MX2G3LL/A                     )",
+          "sourceUrl": "https://www.connection.com/product/apple-macbook-pro-14-m4-max-chip-w-14c-cpu-and-32c-gpu-36gb-1tb-ssd-silver/mx2g3ll-a/41853655?srsltid=AfmBOorPr3qDyk9yq6uoAj6d2oSkTZqD7yA5nTotUZIFEOB2S_c0k1cH",
+          "imageUrl": "https://service.pcconnection.com/images/inhouse/41853645-1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-8F7AEC0332",
+      "productId": 101301,
+      "name": "Acer Aspire Lite 15 AL15-52H",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer AL15-52H Laptop 12th Gen Intel Core i5-12450H Thin and Light/16GB/512GB/Windows 11 Price in India, Full Specifications (12 Mar 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/acer-aspire-lite-15-6-inches-g683908",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-123305297%2Cwidth-1070%2Cimgv-0/123305297.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-914D954C6D",
+      "productId": 101319,
+      "name": "Asus X541NA (N3350/4GB/1TB/Linux)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Vivobook Max X541N-AGO280T 15.6\" Laptop Black (N3350, 4GB, 500GB, Intel, W10) - Notebook / Laptop Computer - ShaShinKi",
+          "sourceUrl": "https://shashinki.com/shop/asus-vivobook-x541n-ago280t-laptop-black-n3350-500gb-intel-p-37709.html",
+          "imageUrl": "https://shashinki.com/shop/getimage/products/ASS-X541N-AGO280T-2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-9329E45BC3",
+      "productId": 101338,
+      "name": "Asus Expertbook P1 P1503CVA-S71076WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus ExpertBook P1 P1503CVA 15.6″ Intel Core i7-13620H 16GB 512GB SSD Win11 UHD Grigio | PcComponentes.it",
+          "sourceUrl": "https://www.pccomponentes.it/asus-expertbook-p1-p1503cva-156-intel-core-i7-13620h-16gb-512gb-ssd-win11-uhd-grigio?srsltid=AfmBOopqhEaBVpMCkq6-8Y2as7-agW14x8ssgb7TB37mxzgDDqdBILk4",
+          "imageUrl": "https://img.pccomponentes.com/articles/1088/10886709/1960-asus-expertbook-p1-p1503cva-156-intel-core-i7-13620h-16gb-512gb-ssd-win11-uhd-gris-46d790d4-e247-45eb-827e-b0c993bf13b7.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-96F7100ECA",
+      "productId": 101356,
+      "name": "HP 15-fd0568TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy HP 15-FD0568TU i3-13th Gen Laptop",
+          "sourceUrl": "https://mdcomputers.in/product/hp-laptop-i3-1315u-8gb-512gb-15-fd0568tu-bg6d7pa?srsltid=AfmBOor2UX2esKTY4eMvUqRq7GwgGCC_cBMqNG_fuI_pYSWuhXRoVlAJ",
+          "imageUrl": "https://mdcomputers.in/image/catalog/laptop/h%20p/bg6d7pa/bg6d7pa-image.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-975F0ABED9",
+      "productId": 101374,
+      "name": "Chuwi CoreBook X i3",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy Chuwi CoreBook X Laptop 14'' Intel Core i3-10100Y, 8GB RAM 256GB SSD, Windows 11 Laptop, 1920x1200 FHD Display, Up to 3.9GHz | WiFi | Webcam | BT4.2 | 38Wh Battery | Iron Gray at Gripit.com",
+          "sourceUrl": "https://www.gogripit.com/product/chuwi-corebook-x-laptop-14%27%27-intel-core-i3-10100y%2C-8gb-ram-256gb-ssd%2C-windows-11-laptop%2C-1920x1200-fhd-display%2C-up-to-3.9ghz-%7C-wifi-%7C-webcam-%7C-bt4.2-%7C-38wh-battery-%7C-iron-gray?productGuid=6975C891-F846-4C41-AEEF-47AD87C37816",
+          "imageUrl": "https://ik.imagekit.io/4vl8lu71j/Resources/ProductImage/Chuwi-Laptop_1_21092025161857377.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-98CB613B3E",
+      "productId": 101392,
+      "name": "HP Victus 15-fa2077TX Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Victus 15-fa2714TX ซีพียู Intel Core i5-13420H / GeForce RTX 4050 ราคาพร้อมสเปค",
+          "sourceUrl": "https://notebookspec.com/notebook/14331-hp-victus-15-fa2714tx.html",
+          "imageUrl": "https://notebookspec.com/storage/notebook/14331-2.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-A7416AF7A9",
+      "productId": 101410,
+      "name": "Acer Aspire R7",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer AL15-52H Laptop 12th Gen Intel Core i5-12450H Thin and Light/16GB/512GB/Windows 11 Price in India, Full Specifications (12 Mar 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/acer-aspire-lite-15-6-inches-g683908",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-123305297%2Cwidth-1070%2Cimgv-0/123305297.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-AA7ADAC764",
+      "productId": 101429,
+      "name": "HP 17-BS092ND (i3-6006U/8GB/256GB/W10)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 17-bs025nc 17,3 i3-6006U 8G 1T 2G W10 – Spořílek.cz",
+          "sourceUrl": "https://www.sporilek.cz/notebooky-17/hp-17-bs025nc-17-3-i3-6006u-8g-1t-2g-w10",
+          "imageUrl": "https://cdn.sporilek.cz/img/produkty/nahledy/hp-17-bs025nc-17-3-i3-6006u-8g-1t-2g-w10-1200x800.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-ADA37A2125",
+      "productId": 101448,
+      "name": "Asus Vivobook 14 2025 X1407CA-LY1581WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus VivoBook 14 X1407CA -  15th Gen Intel Core Ultra 5 Processor 225H | 16 GB | 512  SSD | 14\" WUXGA | Win11 |  Backlit Keyboard  | 2 Year Int'l Warranty | 1 Year Perfect Warranty",
+          "sourceUrl": "https://nagmani.com.np/asus-vivobook-14-x1407ca-15th%20gen-intel-core-ultra-5-processor-225h-price-in-nepal",
+          "imageUrl": "https://nagmani.com.np/media/catalog/product/cache/0e2619cacdf8b7664ab70c5f4c36d5fb/a/s/asus_vivobook_14_x1407ca_core_ultra_5_225h.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-AE37556427",
+      "productId": 101466,
+      "name": "HP ‎15-fd0467TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 15 FD0467TU [CI5-1334U 13TH GEN/16GB/512GB SSD/WIN11 HOME+MSO/15.6 – Vishal Peripherals",
+          "sourceUrl": "https://vishalperipherals.com/products/hp-15-fd0467tu-ci5-1334u-13th-gen-16gb-512gb-ssd-win11-home-mso-15-6-inch-integrated-graphics-1-years-silver?srsltid=AfmBOooN3e9OtspsY0GUNIDsKsPCS2MeG2fsqMGnFJ5UdJXRrqdRh4_k",
+          "imageUrl": "https://vishalperipherals.com/cdn/shop/files/c08510572_1_5_1.png?v=1763363082&width=533"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-B091ABEA74",
+      "productId": 101484,
+      "name": "HP 15-fd0691TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy HP 15-fd0691TU Intel Core i3 13th Gen Thin & Light Laptop (12GB, 512GB SSD, Windows 11 Home, 15.6 inch Full HD Display, Natural Silver, 1.59 KG) Online - Croma",
+          "sourceUrl": "https://www.croma.com/hp-15-fd0691tu-intel-core-i3-13th-gen-thin-light-laptop-12gb-512gb-ssd-windows-11-home-15-6-inch-full-hd-display-natural-silver-1-59-kg-/p/316465?srsltid=AfmBOooboZ_PFt7KDbLIvORdfo1kNra22476Goi21fp4mmy5tdSy25RY",
+          "imageUrl": "https://media.tatacroma.com/Croma%20Assets/Feature%20Callout%202025/316465_2_Gr-zhXKGo.png?updatedAt=1763478144388"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-B5484D0CF8",
+      "productId": 101502,
+      "name": "Asus TUF Gaming A14 FA401WV-RG475WS Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS TUF A14 FA401W-VRG021W Gaming Laptop | AMD Ryzen AI 9 HX 370 | 16GB RAM 1TB SSD | RTX4060 8GB | 14\" WQXGA 165Hz | Copilot key | Win11 | 2Y Warranty | Shopee Malaysia",
+          "sourceUrl": "https://shopee.com.my/ASUS-TUF-A14-FA401W-VRG021W-Gaming-Laptop-AMD-Ryzen-AI-9-HX-370-16GB-RAM-1TB-SSD-RTX4060-8GB-14-WQXGA-165Hz-Copilot-key-Win11-2Y-Warranty-i.11823178.26262396844",
+          "imageUrl": "https://down-my.img.susercontent.com/file/my-11134207-7rasf-m0mfnzccm8n87b"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-B57168912F",
+      "productId": 101520,
+      "name": "Dell 16 Alienware X16 R2 Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Alienware X16 R2 (Intel Core Ultra 9) - Price And Full Specs  - Laptop6",
+          "sourceUrl": "https://www.laptop6.com/laptops/dell/alienware-x16-%28ryzen-9-7940hs%29-15263",
+          "imageUrl": "https://www.laptop6.com/products/Dell_Alienware_X16_Ryzen_9_7940HS.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-B9A92DCD6F",
+      "productId": 101538,
+      "name": "HP Probook 470",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "HP ProBook 470 G5 i5-8250U 8GB DDR4 17.3\" Notebook PC (2RR89EA) | nivo.co.za",
+          "sourceUrl": "https://nivo.co.za/hp-probook-470-g5-i5-8250u-8gb-ddr4-17-3-notebook-pc-2rr89ea/p61924",
+          "imageUrl": "https://nivo.co.za/gallery/00/06/19/00061924_00314127.jpg"
+        },
+        {
+          "title": "HP ProBook 470 G5 - 2RR88EA laptop specifications",
+          "sourceUrl": "https://www.laptoparena.net/hp/notebook-hp-probook-470-g5-2rr88ea-silver-1973",
+          "imageUrl": "https://www.laptoparena.net/images/HP_ProBook_ProBook_470_G5_Notebook_PC_2RR88EA_image_2.jpg"
+        },
+        {
+          "title": "HP prenosnik ProBook 470 G5 i7-8550U/16GB/SSD512GB/17,3FHD/GF930MX/W10P (2UB67EA) | mimovrste=)",
+          "sourceUrl": "https://www.mimovrste.com/prenosniki/hp-prenosnik-probook-470-g5-i7-8550u16gbssd512gb173fhdgf930mxw10p-2ub67ea",
+          "imageUrl": "https://www.mimovrste.com/i/40421517/550/550"
+        },
+        {
+          "title": "HP Probook 430 G4 13.3\" Laptop Core i3-7100U 8GB RAM 128GB SSD WebCam – Coretek Computers",
+          "sourceUrl": "https://coretekcomputers.com/products/hp-probook-430-g4-13-3-laptop",
+          "imageUrl": "https://cdn.shopify.com/s/files/1/0025/1206/0515/products/430G42_1024x1024.jpg?v=1610045248"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-CMP-4DE13FC064",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-CMP-BB394190D6",
+      "productId": 101557,
+      "name": "HP Victus 15-fb3134AX Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Victus 15-fb3134AX Ryzen 7 7445HS",
+          "sourceUrl": "https://gts.jo/computers/laptops/gaming-laptop/hp-victus-gaming-laptop-15-fb3134ax-amd-ryzen-7-7445hs-up-to-4-7ghz-nvidia-geforce-rtx-3050-6gb-gddr6-16gb-ddr5-512gb-ssd-15-6-fhd-ips-144hz-windows-11-home-performance-blue",
+          "imageUrl": "https://images.gts.jo/cache/catalog/A2024/accss/JBL/9U2F8EA/5873023651-1000x700.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-BCBE5B0CB4",
+      "productId": 101575,
+      "name": "Dell XPS 13 9345 AI",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell Xps 13 9345 Snapdragon X Elite -RAM 16GB - SSD 512GB",
+          "sourceUrl": "https://laptopkhanhtran.vn/dell-xps-13-9345-snapdragon-x-elite.htm",
+          "imageUrl": "https://laptopkhanhtran.vn/pic/product/Dell-Xps-_638621004836034600_HasThumb.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-BE2D9A7DC2",
+      "productId": 101593,
+      "name": "Apple MacBook Air 15-inch (M5, 2026)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Apple MacBook Pro 14\" M4 Max chip w 14C CPU and 32C GPU, 36GB, (MX2G3LL/A                     )",
+          "sourceUrl": "https://www.connection.com/product/apple-macbook-pro-14-m4-max-chip-w-14c-cpu-and-32c-gpu-36gb-1tb-ssd-silver/mx2g3ll-a/41853655?srsltid=AfmBOorPr3qDyk9yq6uoAj6d2oSkTZqD7yA5nTotUZIFEOB2S_c0k1cH",
+          "imageUrl": "https://service.pcconnection.com/images/inhouse/41853645-1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-BFB6A8E984",
+      "productId": 101612,
+      "name": "Acer Spin 3",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Acer Spin 3 SP314-51-36JE NX.GUWSV.001 (Core i3-7130U/4Gb/1Tb HDD/ 14.0' FHD/Touch/VGA ON/Win10/Grey)",
+          "sourceUrl": "https://www.phucanh.vn/laptop-acer-spin-3-sp314-51-36je-nxguwsv001-grey-laptop-2-trong-1-mong-nhe-man-hinh-cam-ung-xoay-360-do.html",
+          "imageUrl": "https://phucanhcdn.com/media/product/31216_acer_spin_3_sp314_51_ha1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-C6A6EA61C1",
+      "productId": 101631,
+      "name": "Gigabyte G6 MF-H2IN894KH",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Ноутбук Gigabyte G6 MF-H2KZ853KD Iron Gray - 16\" IPS 165 Гц / Intel Core i7 / i7-13620H / DDR5 16 ГБ / PCI-E SSD 512 ГБ / GeForce RTX 4050 – купити в інтернет-магазині KTC: ціни, відгуки, характеристики",
+          "sourceUrl": "https://ktc.ua/goods/noutbuk_gigabyte_g6_mf_h2kz853kd_iron_gray.html",
+          "imageUrl": "https://img.ktc.ua/img/base/1/8/654078.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-CF47B674EC",
+      "productId": 101649,
+      "name": "Asus Vivobook 15 X1504VA-NJ3320WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Vivobook 15 X1504VA-NJ323WS Laptop Intel Core i3-1315U/8GB/512GB SSD/Windows 11 Price in India, Full Specifications (12 Mar 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/asus-vivobook-15-x1504va-nj323ws-laptop-intel-core-i3-1315u8gb512gb-ssdwindows-11",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-99850973%2Cwidth-1070%2Cimgv-1/99850973.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-D4973DFD00",
+      "productId": 101667,
+      "name": "HP EliteBook Folio",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop HP 250 G10 i5-1334U 16GB RAM SSD 2000GB 15,6' IPS Win11 • Opinie - Allegro",
+          "sourceUrl": "https://allegro.pl/oferta/laptop-hp-250-g10-i5-1334u-16gb-ram-ssd-2000gb-15-6-ips-win11-17460802241",
+          "imageUrl": "https://a.allegroimg.com/original/117dd5/d0747d0a46b5ad4fade009b1f354/Laptop-HP-250-G10-i5-1334U-16GB-RAM-SSD-2000GB-15-6-IPS-Win11"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-D5474187A0",
+      "productId": 101686,
+      "name": "Asus X540UA-DM186 (i3-6006U/4GB/1TB/FHD/Linux)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Notebook Asus X540Ua-Db31 I3 2.2Ghz/ 4Gb/ 1Tb/ 15.6 - Notebook - Magazine Luiza",
+          "sourceUrl": "https://www.magazineluiza.com.br/notebook-asus-x540ua-db31-i3-2-2ghz-4gb-1tb-15-6/p/cf0cd3hc8d/in/note/",
+          "imageUrl": "https://a-static.mlcdn.com.br/420x420/notebook-asus-x540ua-db31-i3-2-2ghz-4gb-1tb-15-6/olistplus/opm2eoizvgbhian6/c0181c4dcee4aaffc6eaa608116f6ff9.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-D5DC131217",
+      "productId": 101705,
+      "name": "Asus ROG Flow Z13 2025 GZ302EA-RU420WS Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Gaming ASUS ROG Flow Z13 (2025) GZ302EA-RU012X, AMD Ryzen AI MAX 390 pana la 5.0GHz, 13.4\" WQXGA, 32GB, SSD 1TB, AMD Radeon Graphics, Windows 11 Pro, Off Black",
+          "sourceUrl": "https://altex.ro/laptop-gaming-asus-rog-flow-z13-2025-gz302ea-ru012x-amd-ryzen-ai-max-390-pana-la-5-0ghz-13-4-wqxga-32gb-ssd-1tb-amd-radeon-graphics-windows-11-pro-off-black/cpd/LAPGZ302ERU012X/",
+          "imageUrl": "https://lcdn.altex.ro/media/catalog/product/a/s/asus_rog_flow_z13_2025_gz302_03_fd1a3ecd.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-D857A40B59",
+      "productId": 101723,
+      "name": "HP Victus 15-fa2700TX Gaming",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Victus 15-fa2714TX ซีพียู Intel Core i5-13420H / GeForce RTX 4050 ราคาพร้อมสเปค",
+          "sourceUrl": "https://notebookspec.com/notebook/14331-hp-victus-15-fa2714tx.html",
+          "imageUrl": "https://notebookspec.com/storage/notebook/14331-2.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-D96F17E205",
+      "productId": 101741,
+      "name": "HP OmniBook 7 FR0066TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Buy HP OmniBook 7 14-FR0066TU Standard Laptop (Intel Core Ultra 5 225H/16 GB/512 GB SSD/Intel Arc 130T GPU/Windows 11 Home/MS Office Home 2024, 1 year Microsoft 365 Basic/OLED), 35.6 cm - 14 inch at Reliance Digital",
+          "sourceUrl": "https://www.reliancedigital.in/product/hp-omnibook-7-14-fr0066tu-standard-laptop-intel-core-ultra-5-225h16-gb512-gb-ssdintel-arc-130t-gpuwindows-11-homems-office-home-2024-1-year-microsoft-365-basicoled-356-cm-14-inch-mhugte-9576592",
+          "imageUrl": "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/hp/494583273/0/xQitSLwQKq-w-uHdQjMF-HP-OmniBook-7-Laptop-494583273-1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-E0285203C2",
+      "productId": 101759,
+      "name": "Acer AspireGo 14 AG14-71M",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Ноутбук Acer Aspire Go AG14-71M-59G4, 14\", IPS, Intel Core Ultra 5 125H, DDR5 16ГБ, SSD 512ГБ, Intel Arc, серый (nx.jfwcd.002) — купить по доступной цене в интернет-магазине «Позитроника» | 2146305",
+          "sourceUrl": "https://positronica.ru/product/noutbuk-acer-aspire-go-ag14-71m-59g4-14-ips-intel-core-ultra-5-125h-ddr5-16gb-ssd-512gb-intel-arc-seryy-nx-jfwcd-002-2146305/",
+          "imageUrl": "https://img.positronica.ru/items/2146305_v01_b.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-E272C1EDF0",
+      "productId": 101777,
+      "name": "HP 15-fc0533AU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 15-fc0533AU Laptop AMD Ryzen 7 -5825U/16GB/‎512GB SSD/Windows 11 Price in India, Full Specifications (12 Feb 2026)  at Gadgets Now",
+          "sourceUrl": "https://gadgetsnow.indiatimes.com/laptops/hp-15-fc0533au-15-6-inches-g672805",
+          "imageUrl": "https://static.toiimg.com/thumb/resizemode-4%2Cmsid-122385168%2Cwidth-1070%2Cimgv-0/122385168.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-E5EA0C58B5",
+      "productId": 101814,
+      "name": "Acer TravelMate 15 TMP215-53",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Acer TravelMate TMP215-53 Core i3 11th Gen Laptop Price in Bangladesh",
+          "sourceUrl": "https://www.creatus.com.bd/acer-travelmate-tmp215-53-core-i3-11th-gen-8gb-ram-15-6-fhd-laptop",
+          "imageUrl": "https://www.creatus.com.bd/image/cache/catalog/2022/07/travelmate-tmp215-53-03-500x500-1-500x500.jpg.webp"
+        },
+        {
+          "title": "Laptop Acer Travelmate Tmp215-53 15.6'' FHD Intel Core I3-1115g4 8GB 512gb Win11 PRO - Φορητοι υπολογιστες (PER.918502)",
+          "sourceUrl": "https://www.e-shop.gr/laptop-acer-travelmate-tmp215-53-156-fhd-intel-core-i3-1115g4-8gb-512gb-win11-pro-p-PER.918502",
+          "imageUrl": "https://www.e-shop.gr/images/PER/BIG/PER.918502.jpg"
+        },
+        {
+          "title": "Acer Aspire ALG AL15G-53 Gaming Laptop (13th Gen Intel Core i5-13420H/ 16GB DDR4 RAM/ 512GB SSD/ 15.6 Inch (39.62 cm) Full HD Display/ 6 GB-NVIDIA GeForce RTX TM 3050 Graphics/ Windows 11/ MS-Office) UN.34LSI.00A",
+          "sourceUrl": "https://www.vijaysales.com/p/237962/acer-aspire-alg-al15g-53-gaming-laptop-13th-gen-intel-core-i5-13420h-16gb-ddr4-ram-512gb-ssd-156-inch-3962-cm-full-hd-display-6-gb-nvidia-geforce-rtx-tm-3050-graphics-windows-11-ms-office-un34lsi00a",
+          "imageUrl": "https://vsprod.vijaysales.com/media/catalog/product/2/3/237962_6_.jpeg?fit=bounds&height=500&optimize=medium&width=500"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-CMP-440DF41B38",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-CMP-E641B7003B",
+      "productId": 101832,
+      "name": "HP OmniBook 5 16-ba1008TU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": " – Swapna Infotech",
+          "sourceUrl": "https://swapnainfotech.com/products/hp-omnibook-5-laptop-16-ba1008tu-silver-intel-core-i5-1334u-16gb-512gb-windows11-mso",
+          "imageUrl": "https://swapnainfotech.com/cdn/shop/files/OMNIBook16Silver.webp?v=1746758983&width=1946"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-E8BA4526AD",
+      "productId": 101850,
+      "name": "Asus E402WA-GA010T (E2-6110/2GB/32GB/W10)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS E402WA-WH21 14\" Laptop AMD E2-6110 1.5GHz 4GB DDR3 64GB eMMC Wind",
+          "sourceUrl": "https://www.iconicmicro.com/products/asus-e402wa-wh21-14-laptop-amd-e2-6110-1-5ghz-4gb-ddr3-64gb-emmc-windows-10",
+          "imageUrl": "https://www.iconicmicro.com/cdn/shop/products/e402wa-wh21_03_1024x.jpg?v=1653436132"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-EBD4EB2DFA",
+      "productId": 101869,
+      "name": "Asus FX753VD-GC086T (i5-7300HQ/8GB/1TB",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS FX753VD-GC079T Laptop - niskie ceny i opinie w Media Expert",
+          "sourceUrl": "https://www.mediaexpert.pl/komputery-i-tablety/laptopy-i-ultrabooki/laptopy/laptop-asus-fx753vd-fx753vd-gc079t-core-i5-7300hq-lcd-17-3-fhd-wv-nvidia-geforce-gtx-1050-4gb-ram-8gb-hdd-1tb-win-10-64bit",
+          "imageUrl": "https://www.mediaexpert.pl/media/cache/gallery/images/16/1638637/FX753VD_GC079T_2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-EC8F1A251B",
+      "productId": 101888,
+      "name": "Asus X751SV-TY001T (N3710/4GB/1TB/GeForce",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS X751｜Laptops Für zu Hause｜ASUS Deutschland",
+          "sourceUrl": "https://www.asus.com/de/laptops/for-home/everyday-use/asus-x751/",
+          "imageUrl": "https://dlcdnimgs.asus.com/websites/global/products/wlkrxb99BnPoC0Yz/img/01/00.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-EDC37498BE",
+      "productId": 101907,
+      "name": "Asus Vivobook Go 15 E1504FA-BQ2523WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Vivobook Go 15\" E1504FA-BQ2325WSM Laptop (Mixed Black) | 15.6 FHD (1920x1080) | Ryzen 5 7520U | 16GB RAM | 512GB SSD | AMD Radeon Graphics | Win 11 | GigaHertz",
+          "sourceUrl": "https://www.gigahertz.com.ph/products/asus-vivobook-go-15-e1504fa-bq2325wsm-laptop-mixed-black-15-6-fhd-1920x1080-ryzen-5-7520u-16gb-ram-512gb-ssd-amd-radeon-graphics-win-11",
+          "imageUrl": "https://www.gigahertz.com.ph/cdn/shop/files/Asus_Vivobook_Go_15_E1504FA-BQ2325WSM.jpg?v=1766122997&width=900"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-EFBC08C98E",
+      "productId": 101925,
+      "name": "Dell XPS 14 9440 AI",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop Dell XPS 14 9440 - Intel Core Ultra 7 155H 14.5 inch FHD+ IPS",
+          "sourceUrl": "https://laptopk1.vn/laptop-dell-xps-14-9440-intel-core-ultra-7-155h-14-5-inch-fhd-ips",
+          "imageUrl": "https://bizweb.dktcdn.net/100/512/769/products/laptop-dell-xps-14-9440.webp?v=1716793215827"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F2FC341211",
+      "productId": 101943,
+      "name": "Infinix INBook Y2 Plus XL29",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "INBOOK Y2 Plus – Infinix Mobiles",
+          "sourceUrl": "https://infinixmobiles.in/products/inbook-y2-plus?srsltid=AfmBOorc3lCHPWkmiJnJCLxfiHGiPRq6kDIdu91qGiDmE6MaAC0hwve6",
+          "imageUrl": "https://infinixmobiles.in/cdn/shop/files/5_29a4760b-433a-4d29-af2f-62466923c609.png?v=1742381491&width=2000"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F399AC3702",
+      "productId": 101961,
+      "name": "Acer Aspire A515-51G",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Notebook Acer Aspire A515-51G-71CN Tela 15.6\", Intel i7 7500U, 8GB, SSD 480GB, GeForce 940MX 2GB, Windows 10 | Oficina dos Bits",
+          "sourceUrl": "https://www.oficinadosbits.com.br/produto/notebook-acer-aspire-a515-51g-71cn-tela-15-6--intel-i7-7500u-8gb-ssd-480gb-geforce-940mx-2gb-windows-10/",
+          "imageUrl": "https://cdn.shoppub.io/cdn-cgi/image/w%3D1000%2Ch%3D1000%2Cq%3D80%2Cf%3Dauto/oficinadosbits/media/uploads/produtos/foto/gekzdelm/file.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F437A6AA35",
+      "productId": 101980,
+      "name": "HP 15s-fc0156AU",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Online Electronic Shopping Store in India - Reliance Digital",
+          "sourceUrl": "https://www.reliancedigital.in/product/hp-15-fc0156au-standard-laptop-amd-ryzen-5-7520u16-gb512-gb-ssdamd-radeon-graphicswindows-11-homemsofficefull-hd-3962-cm-156-inch-natural-silver-m4mqls-8768540",
+          "imageUrl": "https://cdn.jiostore.online/v2/jmd-asp/jdprod/wrkr/products/pictures/item/free/original/FmKMZYJV_6-hp-15-fc0156au-laptop-494493504-i-1-1200wx1200h.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F5345E6EE7",
+      "productId": 101998,
+      "name": "Asus Vivobook 15 M1502YA-BQ703WS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Laptop ASUS VivoBook M1502YA AMD Ryzen 7-5825U 8GB 1TB SSD 15.6\" FHD | TECNOVO SOLUCIONES INTEGRALES",
+          "sourceUrl": "https://www.tecnovo.com.ec/shop/lapasus-vm1502ya-r72-2499",
+          "imageUrl": "https://www.tecnovo.com.ec/web/image/product.template/2499/image_1920?unique=e15deee"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F60C2DF538",
+      "productId": 102016,
+      "name": "Asus Pro P2540UA-XO0198T",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS Pro P2540UA-XO0198T-OSS1 (15.6 inch) HD Laptop - Intel Core i3-7100U, 4GB RAM, 1TB HDD, AC WiFi, BT 4.1, Windows 10 Home 64-bit (Black) *Open Box* - CCL Computers",
+          "sourceUrl": "https://www.cclonline.com/asus-pro-p2540ua-laptop-15-6-inch-1366-x-768-intel-core-i3-7100u-4gb-1tb-hdd-intel-hd-620-bluetooth-microsoft-windows-10-home/",
+          "imageUrl": "https://cdn.cclonline.com/cdn-cgi/image/width%3D2000/images/avante/P2530_Black_%2811%29.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-F91CC23076",
+      "productId": 102035,
+      "name": "Asus Chromebook CX1500FKA-E80077",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus Chromebook CX1500FKA-E80077 Laptop (Intel Celeron N4500/ 8GB/ 64GB EMMC/ Chrome OS) - Price in India (Jun 2026), Specs, Reviews | Smartprix",
+          "sourceUrl": "https://www.smartprix.com/laptops/asus-chromebook-cx1500fka-e80077-laptop-intel-ppd11t501dh8",
+          "imageUrl": "https://cdn1.smartprix.com/rx-iJZlLTI3H-w1200-h1200/JZlLTI3H.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-FA4708364F",
+      "productId": 102053,
+      "name": "Asus ZenBook UX510UX-CN211T",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus ZenBook UX510UX-NH74 Price (07 Jan 2026) Specification & Reviews । Asus Laptops",
+          "sourceUrl": "https://www.gadgets360.com/asus-zenbook-ux510ux-nh74-8226",
+          "imageUrl": "https://i.gadgets360cdn.com/products/laptops/large/1546456255_635_asus_zenbook-ux510ux-nh74.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-CMP-FB56867DF3",
+      "productId": 102072,
+      "name": "Asus Rog GL502VM-DS74",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ROG Strix GL502VM Gaming Laptop | GTX 1060 6GB | i7-7700HQ | 16GB RAM | 128GB SSD + 1TB HDD , Computers & Tech, Laptops & Notebooks on Carousell",
+          "sourceUrl": "https://www.carousell.sg/p/asus-rog-strix-gl502vm-gaming-laptop-gtx-1060-6gb-i7-7700hq-16gb-ram-128gb-ssd-1tb-hdd-120hz-1407275794/",
+          "imageUrl": "https://media.karousell.com/media/photos/products/2025/12/1/asus_rog_strix_gl502vm_gaming__1764579289_c95f23cf_progressive.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-013373E4BE",
+      "productId": 102091,
+      "name": "HP Z24i 24 Inch WideScreen 1920x1200 IPS LED-backlit LCD Monitor (D7P53A4) with USB Hub Monitor Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Z24i 24\" Inch WideScreen 1920x1200 IPS LED-backlit LCD Monitor with – Montag Store",
+          "sourceUrl": "https://montagstore.com/products/hp-z24i-24-inch-widescreen-1920x1200-ips-led-backlit-lcd-monitor-with-usb-hub-monitor-black",
+          "imageUrl": "https://montagstore.com/cdn/shop/files/61r-7go1C9L.jpg?v=1719852486&width=1090"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-091B002373",
+      "productId": 102105,
+      "name": "ASUS VE278Q 27\" Full HD 1920x1080 2ms DisplayPort HDMI DVI VGA Monitor , Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": " – Skadi Electronics",
+          "sourceUrl": "https://www.skadi.ca/products/asus-ve278q-27-inch-led-monitor-1920-x-1080-resolution-10000000-1-contrast-ratio",
+          "imageUrl": "https://www.skadi.ca/cdn/shop/products/24-236-103-08.jpg?v=1493629905&width=1445"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-0C7DAAD281",
+      "productId": 102120,
+      "name": "LG 27” 27BP85UN-W IPS 4K UHD Computer Monitor with USB Type-C™, VESA Display HDR™ 400, AMD FreeSync™ & Adjustable Stand",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LGのLG モニター ディスプレイ 27BP85UN-W 27インチ/4K/DisplayHDR400/IPSアンチグレア/USB Type-C、DisplayPort、HDMI×2/スピーカー搭載/FreeSync/高さ調整､チルト、ピボット /3年安心・無輝点保証 | 価格比較・レビュー評価 - Best One（ベストワン）",
+          "sourceUrl": "https://bestone.allabout.co.jp/products/84416/",
+          "imageUrl": "https://imgcp.aacdn.jp/img-a/1200/auto/contents-commerce/batch/product/2023/03/02/640088fd77103.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-116D96AA6D",
+      "productId": 102135,
+      "name": "Dell 24 Monitor - P2422H - Full HD 1080p, IPS Technology, ComfortView Plus Technology",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell 24 Monitor - P2422H - Full HD 1080p, IPS Technology, ComfortView Plus Technology - Nombre de estilo Monitor | Pacifiko Guatemala",
+          "sourceUrl": "https://www.pacifiko.com/compras-en-linea/dell-24-monitor-p2422h-full-hd-1080p-ips-technology-comfortview-plus-technology-nombre-de-estilo-monitor%26pid%3DOTM5M2I4M2?srsltid=AfmBOoqGBo8JeAhiBcsOKVf_RRakCAeqnOTMLlJMPBSAQfxaSROYuWvP",
+          "imageUrl": "https://img.pacifiko.com/PROD/resize/1/500x500/OTM5M2I4M2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-1248B02490",
+      "productId": 102149,
+      "name": "LG UltraFine UHD 27-Inch 4K UHD 2160p Computer Monitor 27UN850-W, IPS with VESA DisplayHDR 400, AMD FreeSync, and USB-C,",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG 27UN850-W Review | A luscious 4K UHD gaming monitor",
+          "sourceUrl": "https://www.pcvarge.com/lg-27un850-w-monitor-review/",
+          "imageUrl": "https://m.media-amazon.com/images/I/51GuLIgJI6L._SS520_.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-147773B3EA",
+      "productId": 102164,
+      "name": "Alienware 25 Gaming Monitor AW2523HF 24.5\" IPS LED FHD - 360Hz - AMD FreeSync - VESA - Monitor (USB, HDMI) Height/Tilt/S",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Customer Reviews: Alienware AW2523HF 24.5\" IPS LED FHD 360Hz .5-ms FreeSync Gaming Monitor with HDR (USB, HDMI) Dark side of the Moon AW2523HF - Best Buy",
+          "sourceUrl": "https://www.bestbuy.com/site/reviews/alienware-aw2523hf-24-5-ips-led-fhd-360hz-5-ms-freesync-gaming-monitor-with-hdr-usb-hdmi-dark-side-of-the-moon/11295870",
+          "imageUrl": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/cbfc141f-ecc4-4848-ad9e-8d31bedb3467.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-150B498889",
+      "productId": 102180,
+      "name": "acer Nitro 34\" UWQHD 3440 x 1440 1000R Curved PC Gaming Monitor | AMD FreeSync Premium | Up to 180Hz Refresh | Up to 0.5",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Nitro 31.5” WQHD (2560 x 1440) 1500R Curved Gaming Monitor, AMD FreeSync Technology, Up to 180Hz, 1ms (VRB), Black, EDA323QU S3bmiiphx - Walmart.com",
+          "sourceUrl": "https://www.walmart.com/ip/16441757521",
+          "imageUrl": "https://i5.walmartimages.com/seo/Acer-Nitro-31-5-Curved-Full-HD-2560-x-1440-Widescreen-VA-Gaming-Monitor-with-AMD-FreeSync-Premium-Technology-180Hz-1ms-VRB-EDA323QU-S3bmiiphx_fa44e453-ff57-43f9-bd63-65e2bf6939ec.e801c4086e62a89a2b5dfba9ac863218.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-15BF964B3E",
+      "productId": 102196,
+      "name": "LG 34WP60C-B 34-Inch 21:9 Curved UltraWide QHD (3440x1440) VA Display with sRGB 99% Color Gamut and HDR 10, AMD FreeSync",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG Ultrawide 34WP60C-B 34\" Class UW-QHD Curved Screen Gaming LCD Monitor - 21:9 - 34\" Viewable - Vertical Alignment (VA) - 3440 x 1440 - 1.07 Billion Colors - FreeSync Premium - 300 cd/m² - 1 ms - HDMI - DisplayPort - Brant Basics",
+          "sourceUrl": "https://www.brantbasics.com/lg-ultrawide-34wp60c-b-34-class-uw-qhd-curved-screen-gaming-lcd-monitor-21-9-34-viewable-vertical-alignment-va-3440-x-1440-1-07-billion-colors-freesync-premium-300-cd-m-and-178-1-ms--1",
+          "imageUrl": "https://content.etilize.com/500/1075536978.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-16BE6F0057",
+      "productId": 102210,
+      "name": "LILLIPUT FA1014-NP/C/T IPS 16:9 10.1\" HDMI Monitor with capacitive Touch Function Support 10-Point Touch Official Seller",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "FA1014-NP/C/T 10.1\" IPS HDMI 10-Point Capacitive Touchscreen Monitor India – Tanotis",
+          "sourceUrl": "https://www.tanotis.com/products/lilliput-fa1014-np-c-t-10-1-ips-hdmi-10-point-capacitive-touchscreen-monitor",
+          "imageUrl": "https://www.tanotis.com/cdn/shop/products/1447007724000_1194088_1024x.jpg?v=1575979026"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-22841BDEF5",
+      "productId": 102225,
+      "name": "Dell S2240L 21.5-Inch Virtually Borderless/Ultrawide Viewing/Widescreen LED Full HD (1920x1080) Monitor with HDMI",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell S2240L 21.5-inch Full HD LED Borderless Monitor Price in Bangladesh | BDStall",
+          "sourceUrl": "https://www.bdstall.com/details/dell-s2240l-215-inch-full-hd-led-borderless-monitor-16876/",
+          "imageUrl": "https://www.bdstall.com/asset/product-image/giant_20872.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-284033B04D",
+      "productId": 102239,
+      "name": "Alienware AW3423DW Curved Gaming Monitor 34.18 inch Quantom Dot-OLED 1800R Display, 3440x1440 Pixels at 175Hz, True 0.1m",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell AW3423DW Alienware 34 0.1MS 175Hz Curved Gaming Monitör",
+          "sourceUrl": "https://www.sitem.com.tr/Dell-AW3423DW-Alienware-34--0-1MS-175Hz-Curved-Gaming-Monitor-purn-235465",
+          "imageUrl": "https://www.sitem.com.tr/images/600/23546588c7d0536b464d5694a9623bbacc31ea.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-2CD36A4725",
+      "productId": 102255,
+      "name": "InnoView 15.6\" 4K Portable Monitor+ Sleeve Portable Screen Eye Care Lightweight HDR Travel Monitor for Laptop MacBook Xb",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "InnoView 15.6 inch Portable Monitor 4K UHD 3840x2160 | 100% sRGB HDR | External Monitor with 2 USB-C & HDMI Ports | Travel Second Monitor for Laptop Mac PC Xbox PS5 Switch (Includes Adapter) - Price History",
+          "sourceUrl": "https://pricehistory.app/p/innoview-15-6-inch-portable-monitor-4k-TfixToG5",
+          "imageUrl": "https://images.price.tools/images/innoview-15-6-inch-portable-monitor-l-kkY3oG1i2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-2F5BF0C9F0",
+      "productId": 102268,
+      "name": "ASUS VA24DQ 23.8” Monitor, 1080P Full HD, 75Hz, IPS, Adaptive-Sync/FreeSync, Eye Care, HDMI DisplayPort VGA, Frameless,",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS VA24DQ 23.8” FHD Eye Care Monitor",
+          "sourceUrl": "https://ecommerce.datablitz.com.ph/products/asus-va24dq-23-8-fhd-eye-care-monitor",
+          "imageUrl": "https://ecommerce.datablitz.com.ph/cdn/shop/products/71gc7pFcf8L._AC_SL1500.jpg?v=1676868868"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-2F746D79FE",
+      "productId": 102284,
+      "name": "Acer SB272 EBI 27\" Full HD (1920 x 1080) IPS Zero-Frame Gaming Office Monitor | AMD FreeSync Technology |",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Large 27\" Wide Full HD LED Display LCD Monitor, SB272 E Class 16:9, Black - Walmart.com",
+          "sourceUrl": "https://www.walmart.com/ip/3355894962",
+          "imageUrl": "https://i5.walmartimages.com/asr/eb506377-02b1-4c71-9926-a877e33fa5eb.24c6340317f97eb03cba0849e5b57a8b.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-3A913B2580",
+      "productId": 102298,
+      "name": "MSI Full HD Non-Glare 1ms 1920 x 1080 180Hz Refresh Rate Resolution Free Sync 27\" Curved Gaming Monitor (G27C3F) - Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Monitor MSI G27C3F 27″ LED FullHD 180Hz 1ms VA Curvo – Switch Technology",
+          "sourceUrl": "https://switchtechnology.pt/produto/monitor-msi-g27c3f-27-led-fullhd-180hz-1ms-va-curvo/",
+          "imageUrl": "https://switchtechnology.pt/switch-cont/uploads/2024/04/9S6-3CD01H-014_1.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-3A9455C3B7",
+      "productId": 102313,
+      "name": "LG MNTR 24\" FHD IPS 144Hz 24GN60R-B",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Jual MONITOR LG 24GN60R-B UltraGear FHD IPS 24 INCH 1ms 144Hz HDR FreeSync | Shopee Indonesia",
+          "sourceUrl": "https://shopee.co.id/MONITOR-LG-24GN60R-B-UltraGear-FHD-IPS-24-INCH-1ms-144Hz-HDR-FreeSync-i.116335841.21693241997",
+          "imageUrl": "https://down-id.img.susercontent.com/file/id-11134207-7r98q-llu524xcx3u312"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-3E8F447132",
+      "productId": 102328,
+      "name": "LG UltraGear QHD 27-Inch Gaming Monitor 27GL83A-B - IPS 1ms (GtG), with HDR 10 Compatibility, NVIDIA G-SYNC, and AMD Fre",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Boxing Week Deals For All",
+          "sourceUrl": "https://www.lg.com/ca_en/gaming/boxing-day-deals/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/ca_en/gaming/boxing-day-deals/monitor-lg-27GL83A-B.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-468815024E",
+      "productId": 102344,
+      "name": "ASUS TUF Gaming VG328H1B 32” Curved Monitor, 1080P Full HD, 165Hz (Supports 144Hz), Extreme Low Motion Blur, Adaptive-sy",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "TUF Gaming VG328H1B｜Monitors｜ASUS Baltics",
+          "sourceUrl": "https://www.asus.com/bt/displays-desktops/monitors/tuf-gaming/tuf-gaming-vg328h1b/",
+          "imageUrl": "https://www.asus.com/media/global/products/ckzvskeaiivu9cgu/P_setting_xxx_0_90_end_692.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-482BCB7FAD",
+      "productId": 102360,
+      "name": "ASUS ZenScreen 16” (15.6 inch viewable) Portable USB Monitor (MB166CR) - Full HD, IPS, USB Type-C, Eye Care, Anti-Glare",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ZenScreen MB166CR: prenosivi monitor po prihvatljivoj ceni – Axe.rs",
+          "sourceUrl": "https://axe.rs/hardver/monitori/asus-zenscreen-mb166cr-prenosivi-monitor-po-prihvatljivoj-ceni/",
+          "imageUrl": "https://media.axe.rs/2024/11/166CR-1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-48E9A3F159",
+      "productId": 102375,
+      "name": "Lenovo L15 Portable Monitor, 15.6” Display, Full HD Resolution, IPS Panel, 250 nits Brightness, 60Hz Refresh Rate, USB-C",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Lenovo L15 15.6\" 16:9 Full HD Portable USB-C IPS WLED LCD Monitor, Raven Black 66E4UCC1US",
+          "sourceUrl": "https://www.adorama.com/lel15lcdrvbk.html",
+          "imageUrl": "https://www.adorama.com/images/Large/LEL15LCDRVBK.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-4922F2CF3B",
+      "productId": 102391,
+      "name": "LG 34WL500-B 34\" 21:9 UltraWide Full HD HDR10 IPS LED Monitor, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG 34WL500-B 34 Inch 21:9 UltraWide 1080p Full HD IPS Monitor with HDR - 34WL500-B | LG CA_EN",
+          "sourceUrl": "https://www.lg.com/ca_en/monitors/ultrawide/34wl500-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/ca_en/images/desktop-monitors/34wl500-b_aus_enci_ca_en_c/gallery/Desktop_1100_06.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-497D81801C",
+      "productId": 102404,
+      "name": "Dell UltraSharp U3824DW 38'' WQHD(3840 x 1600) 60 Hz Curved Screen WLED LCD Monitor 21:9 USB-C Hub 37.52 with IPS Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell UltraSharp U3824DW 38\" UltraWide 4K IPS USB-C Hub Curved Monitor | Fast Delivery",
+          "sourceUrl": "https://www.centrecom.com.au/dell-ultrasharp-u3824dw-38-wqhd-ips-usb-c-hub-curved-monitor",
+          "imageUrl": "https://cdn3.centrecom.com.au/images/upload/0156847_0.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-49E0549077",
+      "productId": 102421,
+      "name": "LG QHD 32-Inch Computer Monitor 32QN600-B, IPS with HDR 10 Compatibility and AMD FreeSync, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "32QN600-B | LG CA_EN",
+          "sourceUrl": "https://www.lg.com/ca_en/monitors/fhd-qhd/32qn600-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/ca_en/images/desktop-monitors/32qn600-b_acc_enci_ca_en_c/gallery/D_02.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-4F22AACFED",
+      "productId": 102435,
+      "name": "LG 38BQ88C-W 38\" UltraWide QHD+ HDR Curved Monitor with Ergo Stand 3840X1600 USB-C HDMI DP Monitor",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG UltraWide 38BQ88C-W 37.5'' Curved LCD Monitor - Jordan | Ubuy",
+          "sourceUrl": "https://www.ubuy.com.jo/en/product/8RPIESG6Y-lg-electronics-38in-3840x1600-lcd-curved-mntr-ergo-stand-usbc-hdmi-dp-spkr-38bq88c-w-07tw80",
+          "imageUrl": "https://i5.walmartimages.com/seo/38IN-3840X1600-LCD-CURVED-MNTR_5135c5de-f34b-4b34-bae3-03105dad4666.00cf909a4fdcb11249bc6f31b5f3771c.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-592FE2BD58",
+      "productId": 102449,
+      "name": "LG 49UH5F-H 49'' Digital Signage, Clear View with Non-Glare Coating, Ultra HD Resolution, Narrow Bezel & Slim Depth, Bui",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG 49UH5F H 49 Diagonal Class UH5F H Series LED backlit LCD display digital signage 4K UHD 2160p 3840 x 2160 black - ODP Business Solutions",
+          "sourceUrl": "https://www.odpbusiness.com/a/products/8258709/LG-49UH5F-H-Digital-Signage-Display/",
+          "imageUrl": "https://media.officedepot.com/images/f_auto%2Cq_auto%2Ce_sharpen%2Ch_450/products/8258709/8258709_o52_cn_12207329/8258709"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-5A09D21DA9",
+      "productId": 102462,
+      "name": "Gigabyte GS34WQC 34\" 120Hz 1440P Curved Gaming Monitor, 3440x1440 VA 1500R Display, 1ms (MPRT) Response Time, HDR Ready,",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Productos | Logg Hard Store",
+          "sourceUrl": "https://www.logg.com.ar/Products?categoryName=Pantallasyvideo",
+          "imageUrl": "https://logg.api.cygnus.market/static/logg/Global/Monitor_Curvo_Gamer_GIGABYTE_GS34WQC_34_WQHD_135Hz_1ms_VA_1500R_HDR/1d35a40b9e35473691978f8bdd1d9185.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-5ADC618284",
+      "productId": 102479,
+      "name": "Dell 27 LED Backlit LCD Monitor SE2719H IPS Full HD 1080p, 1920x1080 at 60 Hz HDMI VGA, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Màn-hình-Dell-SE2719H-27Inch",
+          "sourceUrl": "https://maytinhdongbodell.vn/man-hinh-dell-24-25-26-27-inch/man-hinh-dell-se2719h-27inch.html",
+          "imageUrl": "https://maytinhdongbodell.vn/img/image/Ma%CC%80n-hi%CC%80nh-Dell-SE2719H-27Inch/Ma%CC%80n-hi%CC%80nh-Dell-SE2719H-27Inch%20%282%29.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-5BEC3906E9",
+      "productId": 102495,
+      "name": "Acer Nitro 31.5\" WQHD 2560 x 1440 1500R Curved PC Gaming Monitor | AMD FreeSync | Up to 180Hz Refresh | 1ms VRB | Speake",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Nitro 31.5” WQHD (2560 x 1440) 1500R Curved Gaming Monitor, AMD FreeSync Technology, Up to 180Hz, 1ms (VRB), Black, EDA323QU S3bmiiphx - Walmart.com",
+          "sourceUrl": "https://www.walmart.com/ip/16441757521",
+          "imageUrl": "https://i5.walmartimages.com/seo/Acer-Nitro-31-5-Curved-Full-HD-2560-x-1440-Widescreen-VA-Gaming-Monitor-with-AMD-FreeSync-Premium-Technology-180Hz-1ms-VRB-EDA323QU-S3bmiiphx_fa44e453-ff57-43f9-bd63-65e2bf6939ec.e801c4086e62a89a2b5dfba9ac863218.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-5FB0E1EFAC",
+      "productId": 102511,
+      "name": "Dell P2222H Computer Monitor 54.6 cm (21.5\") 1920 x 1080 Pixels, 0P2222H, 99112100 (cm (21.5) 1920 x 1080 Pixels Full HD",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Dell P2222H 21.5 Inch Full HD (1920x1080) Monitor, 60Hz, IPS, 5ms, 99% sRGB, DisplayPort, HDMI, VGA, 5x USB, 6 MONTHS  Warranty, Black | Nairobi Computer Shop",
+          "sourceUrl": "https://nairobicomputershop.co.ke/catalogue/dell-p2222h-215-inch-full-hd-1920x1080-monitor-60hz-ips-5ms-99-srgb-displayport-hdmi-vga-5x-usb-6-months-warranty-black_1081/",
+          "imageUrl": "https://nairobicomputershop.co.ke/media/products/2024/11/DELL_P222H.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-602724EC70",
+      "productId": 102524,
+      "name": "Acer Nitro 31.5\" FHD 1920 x 1080 1500R Curved PC Gaming Monitor | AMD FreeSync™ Premium | Up to 165Hz Refresh | 1ms VRB",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Nitro 31.5” WQHD (2560 x 1440) 1500R Curved Gaming Monitor, AMD FreeSync Technology, Up to 180Hz, 1ms (VRB), Black, EDA323QU S3bmiiphx - Walmart.com",
+          "sourceUrl": "https://www.walmart.com/ip/16441757521",
+          "imageUrl": "https://i5.walmartimages.com/seo/Acer-Nitro-31-5-Curved-Full-HD-2560-x-1440-Widescreen-VA-Gaming-Monitor-with-AMD-FreeSync-Premium-Technology-180Hz-1ms-VRB-EDA323QU-S3bmiiphx_fa44e453-ff57-43f9-bd63-65e2bf6939ec.e801c4086e62a89a2b5dfba9ac863218.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-60774D2EB3",
+      "productId": 102540,
+      "name": "Dell UltraSharp U2724D 27\" Class WQHD LED Monitor - 16:9 - Platinum Silver",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Dell U2724D UltraSharp 27 Monitor, 27\" IPS Black QHD Display, 120Hz Refresh Rate, 5ms (Fast) Response Time, ComfortView Plus Technology, 1.07B Colors, Amti-Glare & 3H Hardness, Silver | U2724D Buy, Best Price in Saudi Arabia, Riyadh, Jeddah, Medina, Dammam, Mecca",
+          "sourceUrl": "https://saudi.microless.com/product/dell-u2724d-ultrasharp-27-monitor-27-ips-black-qhd-display-120hz-refresh-rate-5ms-fast-response-time-comfortview-plus-technology-1-07b-colors-amti-glare-3h-hardness-silver-u2724d/",
+          "imageUrl": "https://microless.com/cdn/products/bd38412f978db824310f2b296bd22dd4-hi.jpg"
+        },
+        {
+          "title": "Dell monitor U2724D / 27\" / LED / WQHD(2560x1440) / 1000:1 / 8ms / HDMI (MHL) / DP / USB 3.2 / USB-C / thin frame / black | U2724D, 210-BKVB | DELLSTORE",
+          "sourceUrl": "https://www.dellstore.cz/en/dell-ultrasharp-u2724d-27-w-ips-led-wqhd-2560x1440-1000-1-8ms-hdmi-mhl-dp-usb-3-2-usb-c-tenky-ramecek-cerny-u2724d-210-bkvb",
+          "imageUrl": "https://www.dellstore.cz/upload/prod/187000/210-bkvb_02.png"
+        },
+        {
+          "title": "Dell UltraSharp U2724D 27\" QHD 120Hz Business Monitor",
+          "sourceUrl": "https://www.pbtech.co.nz/product/MONDEL42726/Dell-UltraSharp-U2724D-27-QHD-120Hz-Business-Monit",
+          "imageUrl": "https://www.pbtech.co.nz/imgprod/M/O/MONDEL42726.jpg?h=3439897177"
+        },
+        {
+          "title": "Shop Dell UltraSharp U2723QE 27\" 4K UHD WLED LCD Monitor - 16:9 - Black, Silver - Dick Smith",
+          "sourceUrl": "https://www.dicksmith.com.au/da/buy/all-best-products-dell-ultrasharp-u2723qe-27-4k-uhd-wled-lcd-monitor-169-black-silver-kumwrdabt2231/",
+          "imageUrl": "https://assets.kogan.com/images/allbestproducts/BDQ-KUMWRDABT2231/6-61704548c9-91tuhzcszil_ac_sl1500.jpg?auto=webp&bg-color=fff&canvas=1200%2C800&dpr=1&enable=upscale&fit=bounds&height=800&quality=90&width=1200"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-PER-FFC1D3D729",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-PER-62226F7FAE",
+      "productId": 102553,
+      "name": "LG 32UR500K-B Ultrafine 32-inch 4K UHD (3840x2160) Computer Monitor HDR10 Built-in Speaker 5Wx2 OnScreen Control Reader",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "32\" UltraFine 4K HDR monitor - 32UR500K-B | LG PH",
+          "sourceUrl": "https://www.lg.com/ph/monitors/ultra-fine-uhd-4k/32ur500k-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/ph/images/monitors/32ur500k-b/gallery/ultrafine-32ur500k-gallery-01-2010.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-633EB75CCD",
+      "productId": 102567,
+      "name": "KOORUI 34-inch Ultrawide Curved WQHD 3440×1440 Gaming Monitor, 165Hz 144Hz Curved 1000R- PIP/PBP, 1ms(MPRT) with Display",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "KOORUI 34-inch Ultrawide Gaming Monitor Review UK (2026) - Tested & Calibrated",
+          "sourceUrl": "https://www.vividrepairs.co.uk/koorui-34-inch-ultrawide-gaming-monitor-review-uk-2026/",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71fvB7TBXdL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-64205A999A",
+      "productId": 102583,
+      "name": "ASUS ProArt Display PA248QV 24.1” WUXGA (1920 x 1200) 16:10 Monitor, 100% sRGB/Rec.709 ΔE < 2, IPS, DisplayPort HDMI D-S",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ProArt PA248QV - LED monitor - 24.1\" - 1920 x 1200 WUXGA - IPS - 350 cd/m² - 1000:1 - 5 ms - HDMI, VGA, DisplayPort - speakers - black - Hunt Office Ireland",
+          "sourceUrl": "https://www.huntoffice.ie/asus-proart-pa248qv-led-monitor-24-1-1920-x-1200-wuxga-ips-350-cd-m-1000-1-5-ms-hdmi-vga-displayport-speakers-black-pa248qv-5824370.html",
+          "imageUrl": "https://cdn.huntoffice.ie/images/D/auto_20201110171832_44327259_09_f0fd6af5-0afc-4120-aa51-11ae9307db93_PA248QV.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-67DF16A7F6",
+      "productId": 102598,
+      "name": "Acer KB252Q E0bi 24.5\" IPS Full HD (1920 x 1080) Zero-Frame Gaming Office Monitor AMD FreeSync Technology Up to 100Hz Re",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer KB252Q E0 24.5 inch monitor — model KB252Q E0",
+          "sourceUrl": "https://www.bestbuy.com/product/acer-kb252q-e0-24-5-lcd-monitor-100hz-1920x1080-full-hd-1ms-response-time-black/J2VJW3R363/sku/10197310",
+          "imageUrl": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/fe6545c8-4072-4b15-a98d-37043f9d301f.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-68A3CB04CD",
+      "productId": 102615,
+      "name": "Acer Predator XB273U V3bmiiprx 27\" WQHD 2560 x 1440 Gaming Monitor | AMD FreeSync Premium | Agile-Splendor IPS 400 | Up",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "PREDATOR Monitor XB273U V3 27'''/69cm - Conforama CH",
+          "sourceUrl": "https://www.conforama.ch/de/monitor-predator-xb273u-v3/product/616495",
+          "imageUrl": "https://cdn.conforama.ch/medias/600000/10000/6000/400/90/G_616495_A.webp"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6932F45FA2",
+      "productId": 102632,
+      "name": "AOC C27G2Z 27\" Curved Frameless Ultra-Fast Gaming Monitor, FHD 1080p, 0.5ms 240Hz, FreeSync, HDMI/DP/VGA, Height Adjusta",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "AOC C27G2Z 27 Curved Frameless Ultra-Fast Gaming Philippines | Ubuy",
+          "sourceUrl": "https://www.ubuy.com.ph/product/DRD18PA-aoc-c27g2z-27-curved-frameless-ultra-fast-gaming-monitor-fhd-1080p-0-5ms-240hz-freesync-hdmi-dp-vga-height-adjustable-3-year-zero-dead-pixel-guarantee?srsltid=AfmBOoq3C-7FenJRSBVCKPyW4hYEua9W33sl2ZU7rr-wZTq-_xFWnA8K",
+          "imageUrl": "https://m.media-amazon.com/images/I/819Qk8DsG0L._AC_SL1500_.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-69B1E61FCC",
+      "productId": 102648,
+      "name": "BenQ MOBIUZ EX2710Q Gaming Monitor 27\" QHD 1440p 165Hz 1ms | IPS | HDRi | DCI-P3 | Freesync Premium | Eye-Care Tech | Ad",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Información de producto EX2710Q  | BenQ México",
+          "sourceUrl": "https://www.benq.com/es-mx/monitor/gaming/ex2710q/buy.html",
+          "imageUrl": "https://www.benq.com/content/dam/b2c/en-eu/monitor/mobiuz-series/ex2710q/new-gallery-2022/ex2710q-front-1.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6CD1E4F92C",
+      "productId": 102665,
+      "name": "AOC CQ27G3Z 27\" Curved Gaming Monitor, QHD 2K 2560x1440, 1000R VA, 240Hz 0.5ms, FreeSync Premium, Height Adjustable Stan",
+      "representative": false,
+      "candidates": [
+        {
+          "title": " – Quadra Stores",
+          "sourceUrl": "https://quadrastores.com/products/aoc-cq27g3z-27-inch-240hz-qhd-hdmi-2-0-0-5ms-curved-gaming-monitor-black",
+          "imageUrl": "https://quadrastores.com/cdn/shop/files/08022a58b7196178fabaa9831e9c3235.png?v=1756054350"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6D7F0B8E96",
+      "productId": 102681,
+      "name": "Acer Nitro XV322QU Pbmiipprzx 31.5\" WQHD 2560 x 1440 IPS Gaming Monitor | AMD FreeSync Premium | Up to 165Hz | 1ms (VRB)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Desertcart Logo",
+          "sourceUrl": "https://www.desertcart.in/products/361444410-acer-nitro-xv322qu-pbmiipprzx-31-5-wqhd-2560-x-1440-ips-gaming-monitor-amd-freesync-premium-up-to-165hz-1ms-vrb-displayhdr400-99-srgb-2-x-display-port-1-4-2-x-hdmi-2-0",
+          "imageUrl": "https://m.media-amazon.com/images/I/71gBkPObFrL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6D83583D06",
+      "productId": 102698,
+      "name": "MSI MAG274UPF, 27\" 3840 x 2160 (UHD), 4K Rapid IPSGaming Monitor, 1 ms, 144Hz, FreeSync Premium, HDR400, G-Sync Compatib",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "MSI MAG 274UPF 27″ UHD 4K 144Hz IPS Gaming Monitor",
+          "sourceUrl": "https://www.hbc.com.pk/msi-mag-274upf-27-uhd-4k-144hz-ips-gaming-monitor",
+          "imageUrl": "https://static.webx.pk/files/4059/Images/71nzxj5efxl.-ac-sl1500--4059-0-190224061606483.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6EDEE276F0",
+      "productId": 102714,
+      "name": "KOORUI 24-inch Computer Monitor Full HD 1920 x 1080p VA Display 75Hz 3000:1 Contrast Ratio with HDMI, VGA, Frameless, 75",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "KOORUI 34-inch Ultrawide Gaming Monitor Review UK (2026) - Tested & Calibrated",
+          "sourceUrl": "https://www.vividrepairs.co.uk/koorui-34-inch-ultrawide-gaming-monitor-review-uk-2026/",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71fvB7TBXdL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6EF6B53E57",
+      "productId": 102730,
+      "name": "LG UltraWide QHD 34-Inch Curved Computer Monitor 34WQ73A-B, IPS with HDR 10 Compatibility, Built-In-KVM, and USB Type-C,",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Robot or human?",
+          "sourceUrl": "https://www.walmart.com/ip/LG-UltraWide-34WQ73A-B-LED-monitor-curved-34-34-14-viewable-3440-x-1440-UWQHD-60-Hz-IPS-300-cd-m-1000-1-HDR10-5-ms-2xHDMI-DisplayPort-USB-C/1592978361",
+          "imageUrl": "https://i5.walmartimages.com/asr/cf2aae05-6c64-4fdc-ae9f-a9218d96789d.4c0de36ab029d27c988703b5e6330de8.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-6FEB525198",
+      "productId": 102745,
+      "name": "LG 24MP60G-B 24\" Full HD (1920 x 1080) IPS Monitor with AMD FreeSync and 1ms MBR Response Time, and 3-Side Virtually Bor",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Pantalla Full HD IPS de 23.8'' con AMD FreeSync™ - 24MP60G-B | LG Colombia",
+          "sourceUrl": "https://www.lg.com/co/monitores/fhd-qhd/24mp60g-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/co/images/monitores/24mp60g-b_awp_escb_co_c/gallery/MP60G-1600_04.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-72598730ED",
+      "productId": 102760,
+      "name": "acer CB241Y Full HD LCD Monitor - 16:9 - Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer 23.8\" FHD USB-C Ergonomic Monitor CB241Y G-Synch excellent condition  | eBay Australia",
+          "sourceUrl": "https://www.ebay.com.au/itm/404917515081",
+          "imageUrl": "https://i.ebayimg.com/images/g/8bMAAOSwt3JmF7fi/s-l400.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-74F6085316",
+      "productId": 102773,
+      "name": "ASUS ProArt Display PA278QV 27” WQHD (2560 x 1440) Monitor, 100% sRGB/Rec. 709 ΔE < 2, IPS, DisplayPort HDMI DVI-D Mini",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ProArt Display PA278QV 27” WQHD (2560 x 1440) Monitor - Canada Computers & Electronics",
+          "sourceUrl": "https://www.canadacomputers.com/en/25-29-home-office-monitors/168391/asus-proart-display-pa278qv-27-wqhd-2560-x-1440-monitor-pa278qv.html",
+          "imageUrl": "https://ccimg1.canadacomputers.com/Products/297/1510/168391/48311.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-77A1D99974",
+      "productId": 102788,
+      "name": "MSI Modern MD271UL, 27\" Monitor, 3840 x 2160 (UHD), IPS, 60 Hz, 4ms, HDMI, DP Port, USB C, Tilt, Silver",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "MSI Modern MD271UL - 68.6cm (27\") - 3840 x 2160 pixels 4K UHD Monitor - Clove Technology",
+          "sourceUrl": "https://www.clove.co.uk/products/msi-modern-md271ul-27-inch-monitor-uhd-3840-x-2160-60hz-ips-4ms-adaptive-sync-2x-hdmi-displayport-usb-type-c-anti-glare",
+          "imageUrl": "https://www.clove.co.uk/cdn/shop/files/c8ad26b81aa7d8da4f9a8d8b13b1fc7c_2048x.jpg?v=1725266951"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-78624026BF",
+      "productId": 102805,
+      "name": "acer SB240Y G0bi 23.8\" IPS Full HD Ultra-Slim Edge-to-Edge Gaming Office Monitor | Adaptive-Sync Support (FreeSync Compa",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer SB240Y G0 23.8\" Widescreen LCD Monitor 1920x1080 120Hz HDMI VGA Refurbished | eBay",
+          "sourceUrl": "https://www.ebay.com/itm/277333172951",
+          "imageUrl": "https://i.ebayimg.com/images/g/rrgAAeSwaGtpYZFV/s-l1200.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-7AF65C9ED0",
+      "productId": 102822,
+      "name": "Acer 21.5 Inch Full HD (1920 x 1080) IPS Ultra-Thin Zero Frame Computer Monitor (HDMI & VGA Port), SB220Q bi",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer SB220Q bi 21.5\" Full HD (1920 x 1080) IPS Ultra-Thin Zero Frame Monitor (HDMI & VGA port) | Best Buy Canada",
+          "sourceUrl": "https://www.bestbuy.ca/en-ca/product/acer-sb220q-bi-21-5-full-hd-1920-x-1080-ips-ultra-thin-zero-frame-monitor-hdmi-vga-port/15046722",
+          "imageUrl": "https://multimedia.bbycastatic.ca/multimedia/products/500x500/150/15046/15046722_2.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-7CA9EE1E45",
+      "productId": 102837,
+      "name": "HP LED-Backlit LCD Monitor 42.5\" Black Pearl (1AA85A8#ABA)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP Z43 Ultra HD 4K LED Backlit IPS Monitor - Newegg.com",
+          "sourceUrl": "https://www.newegg.com/hp-1aa85a8-aba-43-uhd/p/1B4-001S-00B30",
+          "imageUrl": "https://c1.neweggimages.com/ProductImageCompressAll1280/V1DS_1_201911111700299789.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-7FFADAE95D",
+      "productId": 102850,
+      "name": "InnoView 2Pack 4k Portable Screen Nontouch & 10 Point Touch Screen Monitor 3840x2160P 350Nits USB C Monitor",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Mua InnoView Portable Touchscreen Monitor 15.6'' 4K 3840x2160 100% Adobe 10 Point Touch Screen USB C HDMI Ultra Slim for Laptop Mac Switch Xbox Tablet PC Phone trên Amazon Mỹ chính hãng 2025 | Fado",
+          "sourceUrl": "https://fado.vn/us/amazon/innoview-156-inch-portable-monitor-invpm003-3840x2160-touchscreen-10-point-adobe-usb-c-hdmi-B0CZ8JZWPX.html",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71t4FJP7dML.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-81011FDC31",
+      "productId": 102863,
+      "name": "ASUS ROG Strix 27” QHD (2560x1440) HDR400 USB-C Gaming Monitor (XG27ACS), 180Hz,1ms, Fast IPS, 133% sRGB, Extreme Low Mo",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ROG Strix XG27ACS USB Type-C Gaming Monitor – 27\" 2560x1440, 180Hz (Above 144Hz), 1ms (GTG), Fast IPS Monitor",
+          "sourceUrl": "https://www.pcthemes.com.sg/monitor/asus-rog-strix-xg27acs-usb-type-c-gaming-monitor-27-inch-2560x1440-180hz-above-144hz-1ms-gtg-fast-ips-monitor",
+          "imageUrl": "https://www.pcthemes.com.sg/image/cache/catalog/Product%20Picture/Monitor/ASUS/ROG%20Strix%20XG27ACS/ROG%20Strix%20XG27ACS%203-759x682.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-826C80385A",
+      "productId": 102880,
+      "name": "Kensington FS240 Snap2 Privacy Screen for 22-Inch to 24-Inch Widescreen 16:10 and 16:9 Monitors (K55315WW),Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Kensington FS240 Snap2 Privacy Screen for 22\"-24\" Widescreen Monitors",
+          "sourceUrl": "https://deploydepot.ca/products/kensington-fs240-snap2-privacy-screen-for-22-24-widescreen-monitors-16-9-16-10-k55315ww",
+          "imageUrl": "https://deploydepot.ca/cdn/shop/files/163669936.jpg?v=1715426938"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-83AB8CFC1F",
+      "productId": 102892,
+      "name": "Acer CB342CU semiphuzx 34\" QHD 3440 x 1440 Professional Docking Monitor | AMD FreeSync | Height Adjustable Stand with Sw",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Mua Acer CB342CU semiphuzx 34\" QHD 3440 x 1440 Professional Docking Monitor AMD FreeSync Height Adjustable Stand with Swivel, Tilt & Pivot (USB Type-C, Display Port 1.2, HDMI 2.0, RJ-45 & USB Ports) trên Amazon Mỹ chính hãng 2025 | Fado",
+          "sourceUrl": "https://fado.vn/us/amazon/acer-cb342cu-semiphuzx-34-qhd-3440-x-1440-professional-docking-monitor-amd-freesync-height-adjustable-stand-with-swivel-tilt-pivot-usb-type-c-display-port-12-hdmi-20-rj-45-usb-ports-B0CDM5MT23.html",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71IZil-EXaL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-862D3CFC28",
+      "productId": 102906,
+      "name": "Dell S2722DC Monitor - 27-inch WQHD (2560x1440) 75Hz 4Ms Display, AMD FreeSync, Built in Speaker, USB Type-C Connectivit",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "27\" (68,58cm) Dell S2722DC schwarz/grau 2560x1440 1xUSB-C mit DisplayPort 1.2 / 2xHDMI 1.4",
+          "sourceUrl": "https://www.mindfactory.de/product_info.php/27Zoll--68-58cm--Dell-S2722DC-schwarz-grau-2560x1440-1xUSB-C-mit-Displa_1433540.html",
+          "imageUrl": "https://image1280.macovi.de/images/product_images/1280/1433540_1__93617063_0738831516.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-8997993B9E",
+      "productId": 102922,
+      "name": "ASUS 27” 1080P Monitor (VA27DQ) - Full HD, IPS, 75Hz, Speakers, Adaptive-sync/FreeSync™, Low Blue Light, Flicker Free, V",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "VA27DQ｜Monitors｜ASUS USA",
+          "sourceUrl": "https://www.asus.com/us/displays-desktops/monitors/eye-care/va27dq/",
+          "imageUrl": "https://dlcdnwebimgs.asus.com/gain/a80c103e-2742-42ea-ae7f-f880a61cb7b6/"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-8A7FA220A2",
+      "productId": 102938,
+      "name": "LG 24CQ651W-BP - Thin Client - All-in-one - 1 x Pentium N6005 Monitor: LED 23.8\" 1920 x 1080 (Full HD)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG 24CQ651W-BP - Thin client | Overview, Specs, Details | SHI",
+          "sourceUrl": "https://www.shi.com/product/45541307/LG-24CQ651W-BP-Thin-client",
+          "imageUrl": "https://cdn.cs.1worldsync.com/8c/d5/8cd52568-4014-4d9c-bcbe-6aec90297eb9.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-941C761898",
+      "productId": 102951,
+      "name": "KOORUI Gaming Monitor 25-inch, 170Hz FHD 1080p Computer Monitor, 1ms GTG, Adaptive G-Sync, FreeSync Premium, 3 Sides Fra",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "KOORUI 34-inch Ultrawide Gaming Monitor Review UK (2026) - Tested & Calibrated",
+          "sourceUrl": "https://www.vividrepairs.co.uk/koorui-34-inch-ultrawide-gaming-monitor-review-uk-2026/",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71fvB7TBXdL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-98098B7BDA",
+      "productId": 102967,
+      "name": "BenQ Zowie XL2566K 24.5 Fast TN in 360Hz Gaming Monitor | Motion Clarity DyAc⁺ | 1080p | XL Setting to Share | Custom Qu",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "BenQ ZOWIE XL2566K 24.5\" LED FHD (Full HD) Gaming Monitor - Jarir Bookstore KSA | Jarir Bookstore",
+          "sourceUrl": "https://www.jarir.com/sa-en/benq-xl2566k-lcd-monitors-607104.html",
+          "imageUrl": "https://ak-asset.jarir.com/akeneo-prod/asset/8/4/1/3/8413a40afeed013e037a6e30a911454aff298d20_607104.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-98B22972BF",
+      "productId": 102982,
+      "name": "Acer EK220Q Abi 21.5\" Full HD (1920 x 1080) VA Monitor | 75Hz Refresh Rate | 5ms Response Time | 1 HDMI & 1 VGA Port (HD",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer 21.5” Monitor EK220Q Abi, VGA/HDMI, 75Hz, VA, Freesync, VESA Wallmount | Shopee Philippines",
+          "sourceUrl": "https://shopee.ph/Acer-21.5%E2%80%9D-Monitor-EK220Q-Abi-VGA-HDMI-75Hz-VA-Freesync-VESA-Wallmount-i.468151063.16034736882",
+          "imageUrl": "https://down-ph.img.susercontent.com/file/2de18b30682eb1b2b9648b654ec6ecf3"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-9A65D4595A",
+      "productId": 102999,
+      "name": "HP Series 5 24 inch FHD Monitor, Full HD Display (1920 x 1080), IPS Panel, 99% sRGB, 1500:1 Contrast Ratio, 300 nits, Ey",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "HP 15 FD0467TU [CI5-1334U 13TH GEN/16GB/512GB SSD/WIN11 HOME+MSO/15.6 – Vishal Peripherals",
+          "sourceUrl": "https://vishalperipherals.com/products/hp-15-fd0467tu-ci5-1334u-13th-gen-16gb-512gb-ssd-win11-home-mso-15-6-inch-integrated-graphics-1-years-silver?srsltid=AfmBOooN3e9OtspsY0GUNIDsKsPCS2MeG2fsqMGnFJ5UdJXRrqdRh4_k",
+          "imageUrl": "https://vishalperipherals.com/cdn/shop/files/c08510572_1_5_1.png?v=1763363082&width=533"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-9E66F87496",
+      "productId": 103013,
+      "name": "BenQ SW272U 27-Inch 4K 90W USB-C Photographer MacBook/Windows Compatible Monitor, 99% Adobe RGB, 100% sRGB, TUV Anti-Ref",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Monitor professionale per fotografi BenQ SW272U -  27",
+          "sourceUrl": "https://www.condor-foto.it/monitor_professionali_per_fotografi/monitor_professionale_per_fotografi_benq_sw272u_da_2723_991.aspx",
+          "imageUrl": "https://www.condor-foto.it/immaginiProdotti/con_monitor_professionale_per_fotografi_benq_sw272u_da_2723_3.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-A623AE5502",
+      "productId": 103027,
+      "name": "LG 32” 32SM5J-B Full HD Standard Signage Display with webOS™ 6.0 Smart Signage Platform, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "32” FHD LCD Digital Signage | 32SM5J-B | LG Business USA",
+          "sourceUrl": "https://solutions.lg.com/us/digital-signage/lg-32sm5j-b",
+          "imageUrl": "https://media.us.lg.com/transform/ecomm-PDPGallery-1100x730/fdb1766e-ef3d-4c85-be58-504431f0d8d1/32SM5J-Images?io=transform%3Afill%2Cwidth%3A596"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-A7566D72E5",
+      "productId": 103040,
+      "name": "GIGABYTE M32UC 32\" 144Hz (160Hz OC) 4K UHD Curved Gaming Monitor, SS VA, 3840x2160 Display, 1ms Response Time (MPRT), 1x",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Gigabyte M32UC-SA 32\" 4K UHD (3840 x 2160) 144Hz Gaming Monitor; FreeSync; HDR; HDMI DisplayPort; Blue Light Filter; - Micro Center",
+          "sourceUrl": "https://www.microcenter.com/product/653830/gigabyte-m32uc-sa-32-4k-uhd-%283840-x-2160%29-144hz-gaming-monitor",
+          "imageUrl": "https://90a1c75758623581b3f8-5c119c3de181c9857fcb2784776b17ef.ssl.cf2.rackcdn.com/653830_442053_06_package_zoom.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-A82E8ADF7B",
+      "productId": 103057,
+      "name": "Elo 1517L - 15\" Intellitouch Touchscreen Monitor with Stand, 1024 x 768, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "1517L 15\" Touchscreen Monitor | Elo® Official Website",
+          "sourceUrl": "https://www.elotouch.com/touchscreen-monitors-1517l.html",
+          "imageUrl": "https://www.elotouch.com/media/catalog/product/cache/458953dcda05a40e886ffc8fee59a045/1/5/1517_zb_right_nologo_hero_gallery_update_1400x800.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-AB92476F83",
+      "productId": 103070,
+      "name": "AOPEN by Acer 32SA2QK biip 31.5\" 4K UHD 3840x2160 ZeroFrame Gaming Office Monitor | AMD FreeSync | Ultra-Thin Stylish De",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "AOPEN 32SA2QK 31.5 inch 4K monitor",
+          "sourceUrl": "https://www.aopen.com/PL_en/products_info/32SA2QK",
+          "imageUrl": "https://www.aopen.com/front/images/test_img_05.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-AE6D18AC41",
+      "productId": 103085,
+      "name": "Dell S2240M 21.5-Inch Screen LED-lit Monitor",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Open Box: Dell S2240M Black 21.5\" Widescreen LED Backlight LCD Monitor, IPS Panel - Newegg.com",
+          "sourceUrl": "https://www.newegg.com/dell-s2240m-22/p/N82E16824260104R",
+          "imageUrl": "https://c1.neweggimages.com/productimage/nb1280/24-260-104-19.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-B061DF0E2D",
+      "productId": 103111,
+      "name": "ASUS TUF Gaming 27\" 1080P Monitor - Full HD, 165Hz (Supports 144Hz), 1ms, Extreme Low Motion Blur, FreeSync Premium, Sha",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Amazon.in: Buy ASUS TUF Gaming A15 AMD Ryzen 7 Octa Core 7435HS - (16 GB/512 GB SSD/Windows 11 Home/4 GB Graphics/NVIDIA GeForce RTX 2050) FA566NFR-HN259W Gaming Laptop (15.6 inch, Graphite Black, 2.30 Kg) Online at Low Prices in India | ASUS Reviews &amp; Ratings",
+          "sourceUrl": "https://www.amazon.in/ASUS-Gaming-Ryzen-Octa-7435HS/dp/B0DGQVYGX3",
+          "imageUrl": "https://m.media-amazon.com/images/I/61YSRbNJk9L.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-B1A1F3B373",
+      "productId": 103127,
+      "name": "Lenovo 23.8IN IPS 2560X1440 1000:1 THINKVISION P24H-30 HDMI DP USB BLK",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Lenovo ThinkVision P24h-30 23.8-inch 2560 x 1440p QHD 60Hz 4ms IPS LED",
+          "sourceUrl": "https://www.lenovo-online.co.za/products/lenovo-thinkvision-p24h-30-23-8-inch-2560-x-1440p-qhd-60hz-4ms-ips-led-monitor-63b3gat6sa-189891?srsltid=AfmBOop5bznuj0XvHG0rkZJ7TPUp6T2PbeBQ9TGLC2NbrEmE10cvyEE0",
+          "imageUrl": "https://www.lenovo-online.co.za/cdn/shop/files/shopify-favicon_b3dd3135-6ea5-4d03-8092-bdd7805213b9.png?v=1721746088&width=1024"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-B2B699F0E5",
+      "productId": 103142,
+      "name": "ASUS ROG Strix 27” 1440P OLED Gaming Monitor (XG27AQDMG) - QHD, Glossy OLED, 240Hz, 0.03ms, Custom Heatsink, Anti-flicke",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS ROG Strix XG27AQDMG OLED Gaming Monitor User Manual",
+          "sourceUrl": "https://manuals.plus/fr/asin/B0CZWM44QP",
+          "imageUrl": "https://m.media-amazon.com/images/I/71FEywsQmVL._AC_SL1500_.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-B33A5058F3",
+      "productId": 103158,
+      "name": "ASUS ROG Swift 27”1440P OLED DSC Gaming Monitor (PG27AQDM) - QHD (2560x1440), 240Hz, 0.03ms, G-SYNC Compatible, Anti-Gla",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUSのASUS 有機EL ゲーミングモニター ROG Swift OLED PG27AQDM 27インチ/WQHD/240Hz/0.03ms応答速度/ノングレア/G-Sync Compatible/99% DCI-P3/カスタムヒートシンク/HDR/国内正規品 | 価格比較・レビュー評価 - Best One（ベストワン）",
+          "sourceUrl": "https://bestone.allabout.co.jp/products/87678/",
+          "imageUrl": "https://imgcp.aacdn.jp/img-a/1200/auto/contents-commerce/batch/product/2023/08/30/64ef05f2edc88.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-B73A73A23A",
+      "productId": 103175,
+      "name": "Kensington SmartFit Ergonomic Dual Monitor Pivoting Arm Mount (K60273WW)",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Kensington K60273WW SmartFit Dual Monitor Arm 4Höhen Vesa 75 100",
+          "sourceUrl": "https://www.digitec.ch/de/s1/product/kensington-k60273ww-smartfit-dual-monitor-arm-4hoehen-vesa-75-100-tisch-24-1134-kg-monitor-halterung-10344587",
+          "imageUrl": "https://static01.galaxus.com/productimages/1/0/6/8/9/4/3/6/0/5/2/5/6/9/8/2/8/3/3/5b0dfc58-d456-45d7-982e-404e50094a18_cropped.jpg_sea.jpeg"
+        },
+        {
+          "title": "Kensington FS240 Snap2 Privacy Screen for 22\"-24\" Widescreen Monitors",
+          "sourceUrl": "https://deploydepot.ca/products/kensington-fs240-snap2-privacy-screen-for-22-24-widescreen-monitors-16-9-16-10-k55315ww",
+          "imageUrl": "https://deploydepot.ca/cdn/shop/files/163669936.jpg?v=1715426938"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-PER-826C80385A",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-PER-B79660CAA6",
+      "productId": 103188,
+      "name": "acer SB270 G0bi 27\" IPS Full HD (1920 x 1080) Ultra-Thin Zero-Frame Gaming Office Monitor | Adaptive-Sync Support (FreeS",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer 27\" SB0 Essential Monitor SB270 G0BI,UM.HS0AA.002 Widescreen LCD Full HD | eBay",
+          "sourceUrl": "https://www.ebay.com/itm/336373565771",
+          "imageUrl": "https://i.ebayimg.com/images/g/xz4AAeSwd~lof63K/s-l1200.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-BA6E45B2B2",
+      "productId": 103205,
+      "name": "LILLIPUT 7 Inch 719/T 1000 Nits IP65 1280×800 HDMI, VGA, USB-C 10-Points PCAP, IP65 Rating, Auto Dimming Touch Screen Mo",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "China 719-7 Inch 1000 Nits IP65 Touch Screen Monitor Manufacturer and Supplier | Lilliput",
+          "sourceUrl": "https://www.lilliput.com/719-7-inch-1000-nits-ip65-touch-screen-monitor-product/",
+          "imageUrl": "https://www.lilliput.com/uploads/719-1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-C0C397E130",
+      "productId": 103219,
+      "name": "acer Vero V7 V247Y H Full HD LCD Monitor - 16:9 - Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ACER VERO V7 V247Y E USER MANUAL Pdf Download | ManualsLib",
+          "sourceUrl": "https://www.manualslib.com/manual/3279056/Acer-Vero-V7-V247y-E.html",
+          "imageUrl": "https://static-data2.manualslib.com/product-images/3e6/3279056/acer-vero-v7-v247y-e-monitor.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-C36397271A",
+      "productId": 103232,
+      "name": "ASUS TUF Gaming 27” 1440P HDR Monitor (VG27AQ3A) – QHD (2560 x 1440), 180Hz, 1ms, Fast IPS, 130% sRGB, Extreme Low Motio",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS TUF VG27AQ3A Gaming 27\" Fast IPS 2K HDR QHD 180Hz 1ms HDR10 G-SYNC Compatible Variable Overdrive 130% sRGB w/ Speakers | CityCenter",
+          "sourceUrl": "https://citycenter.jo/asus-tuf-vg27aq3a-gaming-27-fast-ips-2k-hdr-qhd-180hz-1ms-hdr10-g-sync-compatible-variable-overdrive-130-srgb-w-speakers",
+          "imageUrl": "https://image.citycenter.jo/cache/catalog/002023/72023/aq3a5-1200x1200.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-C44FE4ADE2",
+      "productId": 103249,
+      "name": "MSI G27C4X 27\" Curved Gaming Monitor, 1920 x 1080 (FHD), 1ms, 250Hz, FreeSync, HDMI, DisplayPort, Anti-Flicker, Anti-Gla",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "MSI G27C4X 27\" LED FullHD 250Hz FreeSync Premium gebogen | PcComponentes.de",
+          "sourceUrl": "https://www.pccomponentes.de/msi-g27c4x-27-led-fullhd-250hz-freesync-premium-gebogen",
+          "imageUrl": "https://img.pccomponentes.com/articles/1066/10666933/1684-msi-g27c4x-27-led-fullhd-250hz-freesync-premium-curvo.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-C70F2D55A5",
+      "productId": 103265,
+      "name": "MSI PRO MP251 24.5-inch IPS 1920 x 1080 (FHD) Computer Monitor, 100Hz, Adaptive-Synch, HDMI, VGA Port, VESA Mountable, T",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "MSI PRO MP251 24.5\" 1080FHD 100Hz 4ms IPS Business Monitor-tpstech.in",
+          "sourceUrl": "https://www.tpstech.in/products/msi-pro-mp251-24-5-1080fhd-100hz-4ms-ips-business-monitor",
+          "imageUrl": "https://www.tpstech.in/cdn/shop/files/1024_f02a77ee-4977-4123-b64d-8e5ead89213b.png?v=1735304260"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-CE3300761E",
+      "productId": 103282,
+      "name": "ASUS VE278H 27\" Full HD 1920x1080 2ms HDMI VGA Back-lit LED Monitor",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus VE278H 27\" Class Full HD LCD Monitor - 16:9 - Black - Caretek IT Solutions",
+          "sourceUrl": "https://www.caretek.ca/product/1023416758",
+          "imageUrl": "https://content.etilize.com/FrontMaximum/1023416758.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-CF0173E708",
+      "productId": 103297,
+      "name": "MSI G255PF 25-inch 1920 x 1080 (FHD) Computer Monitor, 180Hz, Adaptive-Synch, HDMI, DisplayPort, VESA Mountable, Tilt, H",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "MSI G255PF E2 25\" FHD 180Hz Flat Gaming Monitor - MSI-US Official Store",
+          "sourceUrl": "https://us-store.msi.com/G255PF-E2?srsltid=AfmBOort2hkJtschWMP7kR-PUe91o5NmRVPE4PpyKA6x0CNHXdZyYpMl",
+          "imageUrl": "https://asset-us-store.msi.com/image/cache/catalog/Pd_page/Monitor/2023/G255PFE2/G255PFE2-1-1024x1024.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-D251F200AE",
+      "productId": 103313,
+      "name": "ASUS TUF Gaming VG279QM 27” HDR Monitor, 1080P Full HD (1920 x 1080), Fast IPS, 280Hz, G-SYNC Compatible, Extreme Low Mo",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ASUS TUF Gaming VG279QM HDR Gaming Monitor 27 inch Full-HD, IPS, 280Hz - Tech Bit Store",
+          "sourceUrl": "https://techbitstore.com/en/tuf-gaming-vg279qm/p1027415537",
+          "imageUrl": "https://cdn.salla.sa/KOPVE/awf6EcLRYB4umLRnQohDuyi0UBzUKKyak0XQ8XQq.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-D28BC92B4D",
+      "productId": 103329,
+      "name": "Dell Inspiron 24 5400 23.8\" FHD Touchscreen All-in-One Computer - 11th Gen Intel",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Sistem PC All in One DELL Inspiron 5400, Intel Core i5-1135G7 pana la 4.2GHz, 23.8\" Full HD, 8GB, SSD 512GB, NVIDIA GeForce MX330 2GB, Windows 10 Pro",
+          "sourceUrl": "https://altex.ro/sistem-pc-all-in-one-dell-inspiron-5400-intel-core-i5-1135g7-pana-la-4-2ghz-23-8-full-hd-8gb-ssd-512gb-nvidia-geforce-mx330-2gb-windows-10-pro/cpd/AIO5400I5512XWP/",
+          "imageUrl": "https://lcdn.altex.ro/media/catalog/product/I/n/Inspiron-All-In-One-24-5400-White_1.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-D3BA81D8A3",
+      "productId": 103342,
+      "name": "ASUS 27 Inch Monitor - 1080P, IPS, Full HD, Frameless, 100Hz, 1ms, Adaptive-Sync, for Working and Gaming, Low Blue Light",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Portátil ASUS Vivobook Pro 15 OLED N6506MV-MA101W, Intel Core Ultra 9-185H, 16GB, 1TB SSD, GeForce RTX 4060 8GB, 15,6\", W11 · Asus · El Corte Inglés",
+          "sourceUrl": "https://www.elcorteingles.es/electronica/A50810403-portatil-asus-vivobook-pro-15-oled-n6506mv-ma101w-intel-core-ultra-9-185h-16gb-1tb-ssd-geforce-rtx-4060-8gb-156-w11/",
+          "imageUrl": "https://cdn.grupoelcorteingles.es/SGFM/dctm/MEDIA03/202405/27/00115215597343____11__1200x1200.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-D605C6D7B1",
+      "productId": 103359,
+      "name": "LG 27MP400-B 27 Inch Monitor Full HD (1920 x 1080) IPS Display with 3-Side Virtually Borderless Design, AMD FreeSync and",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "27\" Full HD Monitor - 27MP400-B | LG ID",
+          "sourceUrl": "https://www.lg.com/id/monitor/fhd-qhd/27mp400-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/id/images/monitor/27mp400-b_ati_eain_id_c/27MP400-B_ATI_EAIN_ID_C-450x450.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-D7FDA1ADDA",
+      "productId": 103373,
+      "name": "MSI G273CQ, 27\" Gaming Monitor, 2560 x 1440 (QHD), VA, 170Hz, FreeSync Premium, HDR Ready, HDMI, Displayport, Tilt, Blac",
+      "representative": false,
+      "candidates": [
+        {
+          "title": " – iGeek Megastore",
+          "sourceUrl": "https://igeekjo.com/products/msi-g273cq-curved-1500r-27-2k-wqhd-170hz-1ms-black-gaming-monitor?srsltid=AfmBOopblJ32cLsat1xsad9Ozu7zztqL62aUhK9bgHB3ZQENavhhq1zd",
+          "imageUrl": "https://igeekjo.com/cdn/shop/files/3_b5fe0b57-2f0e-47de-b0b1-614395de290b.png?v=1700746498&width=1024"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-DCA69724B4",
+      "productId": 103389,
+      "name": "Acer KC242Y Hbi 23.8\" Full HD (1920 x 1080) Zero-Frame Gaming Office Monitor | AMD FreeSync Technology | 100Hz | 1ms (VR",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer KC242Y Hbi - KC2 Series | Overview, Specs, Details | SHI",
+          "sourceUrl": "https://www.publicsector.shidirect.com/product/45674751/Acer-KC242Y-Hbi-KC2-Series",
+          "imageUrl": "https://cdn.cs.1worldsync.com/f0/91/f091081f-6ec2-4c0e-9a56-3ca9909e8047.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-DCC5066C8C",
+      "productId": 103405,
+      "name": "LG ‎32GS95UE 32-inch Ultragear OLED Gaming Monitor UHD 240Hz 0.03ms DisplayHDR True Black 400 AMD FreeSync Premium Pro N",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "32\" OLED UltraGear Monitor - 32GS95UE-B | LG ID",
+          "sourceUrl": "https://www.lg.com/id/monitor/gaming/32gs95ue-b/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/id/monitor/gaming-ultragear/32gs95ue/gallery/gallery/ultragear-32gs95ue-gallery-01-2010.jpg/jcr%3Acontent/renditions/thum-1600x1062.jpeg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-DEC6C37E21",
+      "productId": 103422,
+      "name": "Dell Gaming Monitor SE2417HG 23.6\" TN LCD Monitor with 2ms Response Time,black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Mua Dell Gaming Monitor SE2417HG 23.6\" TN LCD Monitor with 2ms Response Time,black trên Amazon Mỹ chính hãng 2025 | Fado",
+          "sourceUrl": "https://fado.vn/us/amazon/dell-gaming-monitor-se2417hg-236-tn-lcd-monitor-with-2ms-response-B0197FRKCY.html",
+          "imageUrl": "https://images-na.ssl-images-amazon.com/images/I/71eZKmpQcuL.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-E368142BC2",
+      "productId": 103437,
+      "name": "LG FHD (1920 x 1080) 24 Inch Computer Monitor, IPS, AMD FreeSync, 3-Side Borderless Design, 75Hz, 5ms, Reader Mode, Smar",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Jual MONITOR LG 24GN60R-B UltraGear FHD IPS 24 INCH 1ms 144Hz HDR FreeSync | Shopee Indonesia",
+          "sourceUrl": "https://shopee.co.id/MONITOR-LG-24GN60R-B-UltraGear-FHD-IPS-24-INCH-1ms-144Hz-HDR-FreeSync-i.116335841.21693241997",
+          "imageUrl": "https://down-id.img.susercontent.com/file/id-11134207-7r98q-llu524xcx3u312"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-E4EE9B029E",
+      "productId": 103454,
+      "name": "acer Nitro XV240Y M3 24\" Class Full HD Gaming LED Monitor - 16:9 - Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Acer Nitro XV240Y M3 24\" Class Full HD Gaming LED Monitor - 16:9 - Black",
+          "sourceUrl": "https://www.pcnation.com/acer-um-qx0aa-301-ys7537",
+          "imageUrl": "https://content.etilize.com/Alternate-Image1/1077422041.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-E7F0CBA09C",
+      "productId": 103467,
+      "name": "ASUS VT229H 21.5\" Monitor 1080P IPS 10-Point Touch Eye Care with HDMI VGA, Black",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Monitor Profesional Táctil Asus VT229H 21.5\" Full HD Multimedia",
+          "sourceUrl": "https://www.discoazul.com/monitor-profesional-tactil-asus-vt229h-21-5-full-hd-multimedia-negro.html",
+          "imageUrl": "https://www.discoazul.com/uploads/media/images/monitor-profesional-tactil-asus-vt229h-21-5-full-hd-multimedia-negro-12.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-EA68409C22",
+      "productId": 103482,
+      "name": "GIGABYTE M28U 28\" 144Hz Gaming Monitor & Playstation DualSense Edge Wireless Controller",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "4KでHDMI 2.1対応でPS5もOK！ GIGABYTEの28型液晶「M28U」は万能選手だ (1/3)",
+          "sourceUrl": "https://ascii.jp/elem/000/004/060/4060491/",
+          "imageUrl": "https://ascii.jp/img/2021/06/25/3221178/l/7a5e69657f85858d.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-F82E50D240",
+      "productId": 103496,
+      "name": "Lenovo ThinkCentre Tiny-In-One 24 Gen3 Monitor A17TIO24 (10QY-PAR1-US) 23.8-in IPS LED LCD (1920x1080)",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Lenovo ThinkCentre Tiny-in-One 24 - Gen 3 - ecran LED - 23.8\" - 1920 x 1080 Full HD (1080p) @ 60 Hz - IPS - 250 cd/m? - 1000:1 - 4 ms - DisplayPort - haut-parleurs - noir - pour ThinkCentre M715q (2nd Gen) 10VK; M75q-1 11A4, 11A5; M75s-1 11AA, 11AV; M90n-1 IoT 11AJ (10QYPAR1US) | Catalogue | Inso.ca",
+          "sourceUrl": "https://shop.inso.ca/catalogue/item/4676584/Lenovo-ThinkCentre-Tiny-in-One-24/10QYPAR1US",
+          "imageUrl": "https://cdn.cs.1worldsync.com/88/31/8831efc8-d3de-4758-a14d-251c3a04a349.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-FBE0A31968",
+      "productId": 103510,
+      "name": "Lenovo ThinkVision M15 15.6\" Full HD WLED LCD Monitor - 16:9 - Raven Black",
+      "representative": true,
+      "candidates": [
+        {
+          "title": "Lenovo ThinkVision M15 - LED monitor - Full HD (1080p) - 15\" - 62CAUAR1US - Computer Monitors - CDWG.com",
+          "sourceUrl": "https://www.cdwg.com/product/lenovo-thinkvision-m15-led-monitor-full-hd-1080p-15/6576168",
+          "imageUrl": "https://webobjects2.cdw.com/is/image/CDW/6576168"
+        },
+        {
+          "title": "Lenovo L15 15.6\" 16:9 Full HD Portable USB-C IPS WLED LCD Monitor, Raven Black 66E4UCC1US",
+          "sourceUrl": "https://www.adorama.com/lel15lcdrvbk.html",
+          "imageUrl": "https://www.adorama.com/images/Large/LEL15LCDRVBK.jpg"
+        }
+      ],
+      "fallbackSourceSku": "TZ-TA-PER-48E9A3F159",
+      "matchScope": "NEAREST_AVAILABLE_IF_PRIMARY_UNREACHABLE"
+    },
+    {
+      "sku": "TZ-TA-PER-FD771F3D53",
+      "productId": 103523,
+      "name": "LG 29WP60G-B UltraWide Monitor 29\" 21:9 FHD (2560 x 1080) IPS Display, sRGB 99% Color Gamut, HDR 10, USB Type-C Connecti",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Màn hình LG 29WP60G-B 29\" IPS 75Hz FreeSync HDR UWFHD",
+          "sourceUrl": "https://hotgear.vn/products/man-hinh-lg-29wp60g-b-29-ips-75hz-freesync-hdr-uwfhd",
+          "imageUrl": "https://product.hstatic.net/1000333506/product/58472_man_hinh_lg_29wp60g_b_7_62849b57fe6f4a72a928ad770e1db4b5.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-FE73418793",
+      "productId": 103538,
+      "name": "GIGABYTE G24F 2-R, 24\" 1080P Gaming Monitor, 165Hz/180Hz(OC), 1920 x 1080 SS IPS Display, 1ms (MPRT) Response Time, 95%",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LED Monitor Gigabyte G24F 2 180Hz Gaming",
+          "sourceUrl": "https://www.mbizmarket.co.id/catalog/detail/led-monitor-gigabyte-g24f-2-180hz-gaming-3189451-6192283.html",
+          "imageUrl": "https://img.mbizmarket.co.id/products/thumbs/800x800/2023/02/07/3ae93aed587825a6f570f7acecb6099e.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PER-FFC1D3D729",
+      "productId": 103555,
+      "name": "Dell UltraSharp U2723QE 27\" 4K UHD WLED LCD Monitor - 16:9 - Black, Silver",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Shop Dell UltraSharp U2723QE 27\" 4K UHD WLED LCD Monitor - 16:9 - Black, Silver - Dick Smith",
+          "sourceUrl": "https://www.dicksmith.com.au/da/buy/all-best-products-dell-ultrasharp-u2723qe-27-4k-uhd-wled-lcd-monitor-169-black-silver-kumwrdabt2231/",
+          "imageUrl": "https://assets.kogan.com/images/allbestproducts/BDQ-KUMWRDABT2231/6-61704548c9-91tuhzcszil_ac_sl1500.jpg?auto=webp&bg-color=fff&canvas=1200%2C800&dpr=1&enable=upscale&fit=bounds&height=800&quality=90&width=1200"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-08C4313DED",
+      "productId": 103568,
+      "name": "View 2 2020 TD-LTE US 32GB B131DL",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Restored BLU View 2 [B131DL] 32GB | 3GB RAM – Black – Unlocked (Refurbished) - Walmart.com",
+          "sourceUrl": "https://www.walmart.com/ip/8720119293",
+          "imageUrl": "https://i5.walmartimages.com/seo/Restored-BLU-View-2-B131DL-32GB-3GB-RAM-Black-Unlocked-Refurbished_5e46e5f0-1a24-4a16-93d9-6ef4b316667f.9ab16789d2a5e1308ded799ed50e20d7.webp?odnBg=FFFFFF&odnHeight=768&odnWidth=768"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-19686C546E",
+      "productId": 103590,
+      "name": "ROG Phone 7 5G Top Edition Global Dual SIM TD-LTE Version A 512GB AI2205",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ROG Phone 7 (16GB-512GB) Mới Fullbox - MobileWorld",
+          "sourceUrl": "https://mobileworld.com.vn/rog-phone-7-16gb-512gb-moi-fullbox.html",
+          "imageUrl": "https://mobileworld.com.vn/uploads/product/ROG_Phone_7/rog_phone_7_trang.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-4ECD6616CD",
+      "productId": 103612,
+      "name": "LMQ617YB Q7 BTS Limited Edition Dual SIM TD-LTE APAC",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "LG Q7 BTS Edition - LG Q7 BTS Edition | LG Nederland",
+          "sourceUrl": "https://www.lg.com/nl/lg-mobile-phones/smartphones/q7-bts-edition/",
+          "imageUrl": "https://www.lg.com/content/dam/channel/wcms/nl/images/smartphones/lmq617em_adecbk_eebn_nl_c/gallery/desktop_zoom_02.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-63C7BF0781",
+      "productId": 103634,
+      "name": "Android One S9 5G TD-LTE JP S9-KC",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "ワイモバイルから5G対応の「Android One S9」、24日に発売 - ケータイ Watch",
+          "sourceUrl": "https://k-tai.watch.impress.co.jp/docs/news/1396038.html",
+          "imageUrl": "https://k-tai.watch.impress.co.jp/img/ktw/list/1396/038/03.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-A862E08C33",
+      "productId": 103656,
+      "name": "Arrows N 5G TD-LTE JP F-51C",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Fujitsu Arrows N F-51C 5G 128GB/8GB RAM Android Phone Unlocked White 6.24 docomo | eBay",
+          "sourceUrl": "https://www.ebay.com/itm/386973202430",
+          "imageUrl": "https://i.ebayimg.com/images/g/KNMAAOSwFjZmMhTC/s-l400.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-ACC5B1D5E5",
+      "productId": 103680,
+      "name": "Z61s Dual SIM TD-LTE IN",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Lava Z61s - Price in India, Specifications & Features | Mobile Phones",
+          "sourceUrl": "https://www.cashify.in/lava-z61s-price-in-india",
+          "imageUrl": "https://s3b.cashify.in/gpro/uploads/2021/03/27113802/lava-z61s-back.png"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    },
+    {
+      "sku": "TZ-TA-PHO-C0A93279C8",
+      "productId": 103702,
+      "name": "Asus Zenfone GO ZB500KG",
+      "representative": false,
+      "candidates": [
+        {
+          "title": "Asus ZenFone Go ZB500KG Black | F-mobil.cz",
+          "sourceUrl": "https://www.f-mobil.cz/telefon/asus-zenfone-go-zb500kg-black",
+          "imageUrl": "https://media.f-mobil.cz/produkty/46379/as.jpg"
+        }
+      ],
+      "matchScope": "MODEL_OR_SERIES"
+    }
+  ],
+  "usage": "Academic DEMO display: nearest available photo permitted; source references retained; no independent rights review or technical/configuration evidence asserted."
+}

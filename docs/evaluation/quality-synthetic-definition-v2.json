@@ -1,0 +1,170 @@
+{
+  "version": "QUALITY_SYNTHETIC_V2",
+  "description": "Local Piper speech, not human or production evidence; freeze utterances before ASR; filters explicit labels, never inferred by ASR",
+  "clips": [
+    {
+      "id": "S21",
+      "split": "calibration",
+      "reference": "Tôi muốn tìm máy tính Dell.",
+      "entities": [
+        "Dell"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "Dell"
+      }
+    },
+    {
+      "id": "S22",
+      "split": "calibration",
+      "reference": "Tìm điện thoại Asus.",
+      "entities": [
+        "Asus"
+      ],
+      "filters": {
+        "category": "Smartphone",
+        "brand": "Asus"
+      }
+    },
+    {
+      "id": "S23",
+      "split": "calibration",
+      "reference": "Màn hình LG độ phân giải bốn K.",
+      "entities": [
+        "LG"
+      ],
+      "filters": {
+        "category": "Peripheral",
+        "brand": "LG",
+        "spec": "DISPLAY_RESOLUTION=3840x2160"
+      }
+    },
+    {
+      "id": "S24",
+      "split": "calibration",
+      "reference": "Máy tính Lenovo có RAM 16 GB.",
+      "entities": [
+        "Lenovo"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "Lenovo",
+        "ramMin": "16GB"
+      }
+    },
+    {
+      "id": "S25",
+      "split": "calibration",
+      "reference": "Tìm Google Pixel 8.",
+      "entities": [
+        "Google Pixel 8"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      }
+    },
+    {
+      "id": "S26",
+      "split": "calibration",
+      "reference": "Máy tính có RAM 32 GB và ổ SSD 1 TB.",
+      "entities": [
+        "RAM",
+        "SSD"
+      ],
+      "filters": {
+        "category": "Computer",
+        "ramMin": "32GB",
+        "storageMin": "1TB"
+      }
+    },
+    {
+      "id": "S27",
+      "split": "test",
+      "reference": "Hãy tìm laptop HP.",
+      "entities": [
+        "HP"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "HP"
+      }
+    },
+    {
+      "id": "S28",
+      "split": "test",
+      "reference": "Tôi cần điện thoại Samsung Galaxy S24 Ultra.",
+      "entities": [
+        "Samsung Galaxy S24 Ultra"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      }
+    },
+    {
+      "id": "S29",
+      "split": "test",
+      "reference": "Tìm Apple iPhone 15.",
+      "entities": [
+        "Apple iPhone 15"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      }
+    },
+    {
+      "id": "S30",
+      "split": "test",
+      "reference": "Tìm Lenovo ThinkPad T14.",
+      "entities": [
+        "Lenovo ThinkPad T14"
+      ],
+      "filters": {
+        "category": "Computer"
+      }
+    },
+    {
+      "id": "S31",
+      "split": "test",
+      "reference": "Màn hình BenQ cho máy tính để bàn.",
+      "entities": [
+        "BenQ"
+      ],
+      "filters": {
+        "category": "Peripheral",
+        "brand": "BenQ"
+      }
+    },
+    {
+      "id": "S32",
+      "split": "test",
+      "reference": "TZ-ATLAS-32-1TB.",
+      "entities": [
+        "TZ-ATLAS-32-1TB"
+      ],
+      "filters": {}
+    },
+    {
+      "id": "S33",
+      "split": "test",
+      "reference": "Tôi muốn laptop dưới 20 triệu đồng.",
+      "entities": [],
+      "filters": {
+        "category": "Computer",
+        "maxPrice": "20000000"
+      }
+    },
+    {
+      "id": "S34",
+      "split": "test",
+      "reference": "Máy tính RAM 16 GB, ổ lưu trữ 512 GB.",
+      "entities": [
+        "RAM"
+      ],
+      "filters": {
+        "category": "Computer",
+        "ramMin": "16GB",
+        "storageMin": "512GB"
+      }
+    }
+  ]
+}

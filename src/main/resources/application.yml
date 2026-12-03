@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: techzone-shop
+  datasource:
+    url: ${TECHZONE_DB_URL:jdbc:postgresql://localhost:5432/techzone_dev}
+    username: ${TECHZONE_DB_USERNAME:techzone}
+    password: ${TECHZONE_DB_PASSWORD:techzone}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'
+      initialization-fail-timeout: -1
+      maximum-pool-size: ${TECHZONE_DB_POOL_SIZE:10}
+  sql:
+    init:
+      mode: never
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+      file-size-threshold: 0
+
+server:
+  port: ${PORT:8080}
+
+techzone:
+  discovery:
+    log-search-requests: ${TECHZONE_LOG_SEARCH_REQUESTS:false}
+  recommendation:
+    ranking-enabled: ${TECHZONE_RECOMMENDATION_RANKING_ENABLED:false}
+  catalog:
+    images:
+      root-dir: ${TECHZONE_CATALOG_IMAGE_DIR:out/catalog-images}
+    index:
+      output-dir: ${TECHZONE_CATALOG_INDEX_DIR:out/catalog-index}
+  security:
+    mode: ${TECHZONE_SECURITY_MODE:deny}
+    jwt:
+      issuer-uri: ${TECHZONE_JWT_ISSUER_URI:}
+  search:
+    semantic:
+      enabled: ${TECHZONE_SEMANTIC_SEARCH_ENABLED:false}
+    mode: ${TECHZONE_TEXT_SEARCH_MODE:HYBRID}
+    candidate-limit: ${TECHZONE_SEARCH_CANDIDATE_LIMIT:100}
+    embedding:
+      endpoint: ${TECHZONE_TEXT_EMBEDDING_URL:http://127.0.0.1:8091}
+      timeout-ms: ${TECHZONE_TEXT_EMBEDDING_TIMEOUT_MS:1500}
+      build-timeout-ms: ${TECHZONE_TEXT_BUILD_TIMEOUT_MS:60000}
+    vector:
+      path: ${TECHZONE_TEXT_VECTOR_PATH:${TECHZONE_CATALOG_INDEX_DIR:out/catalog-index}/text-vectors.json}
+      min-cosine: ${TECHZONE_TEXT_MIN_COSINE:0.82}
+      max-age-hours: ${TECHZONE_TEXT_INDEX_MAX_AGE_HOURS:24}
+  voice:
+    enabled: ${TECHZONE_VOICE_ENABLED:false}
+    endpoint: ${TECHZONE_VOICE_ASR_URL:http://127.0.0.1:8092}
+    timeout-ms: ${TECHZONE_VOICE_TIMEOUT_MS:50000}
+    max-bytes: ${TECHZONE_VOICE_MAX_BYTES:10485760}
+    max-seconds: ${TECHZONE_VOICE_MAX_SECONDS:30}
+    temp-dir: ${TECHZONE_VOICE_TEMP_DIR:out/voice-temp}
+  image:
+    enabled: ${TECHZONE_IMAGE_SEARCH_ENABLED:false}
+    temp-dir: ${TECHZONE_IMAGE_QUERY_TEMP_DIR:out/image-query-temp}
+    max-bytes: ${TECHZONE_IMAGE_MAX_BYTES:8388608}
+    max-pixels: ${TECHZONE_IMAGE_MAX_PIXELS:20000000}
+    candidate-limit: ${TECHZONE_IMAGE_CANDIDATE_LIMIT:100}
+    min-cosine: ${TECHZONE_IMAGE_MIN_COSINE:0.675}
+    max-age-hours: ${TECHZONE_IMAGE_INDEX_MAX_AGE_HOURS:24}
+    encoder:
+      endpoint: ${TECHZONE_IMAGE_ENCODER_URL:http://127.0.0.1:8093}
+      timeout-ms: ${TECHZONE_IMAGE_ENCODER_TIMEOUT_MS:20000}
+    vector:
+      path: ${TECHZONE_IMAGE_VECTOR_PATH:${TECHZONE_CATALOG_INDEX_DIR:out/catalog-index}/image-vectors.json}
+
+# Durable workers are disabled automatically for the catalog CLI.
+techzone.jobs.enabled: ${TECHZONE_JOBS_ENABLED:true}
+techzone.reconciliation.batch-size: ${TECHZONE_RECONCILIATION_BATCH_SIZE:50}
+techzone.reconciliation.delay-ms: ${TECHZONE_RECONCILIATION_DELAY_MS:5000}
+techzone.notification.batch-size: ${TECHZONE_NOTIFICATION_BATCH_SIZE:50}
+techzone.notification.retry-seconds: ${TECHZONE_NOTIFICATION_RETRY_SECONDS:60}
+techzone.notification.test-inbox: ${TECHZONE_NOTIFICATION_TEST_INBOX:out/notification-test-inbox}

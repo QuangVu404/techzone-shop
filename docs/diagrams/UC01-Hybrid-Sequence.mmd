@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor Customer
+    participant HTTP as SearchController
+    participant UC as SearchUseCase.executePage
+    participant Vector as UC01 LocalTextVectorIndex
+    participant Encoder as Local E5 encoder
+    participant DB as CatalogSearchReader / PostgreSQL
+    Customer->>HTTP: GET /api/products (query + hard filters + page)
+    HTTP->>UC: normalized SearchRequest
+    alt feature disabled / blank query / non-relevance sort
+        UC->>DB: repeatable-read keyword count + page
+        DB-->>UC: exact total and current items
+    else relevance with semantic enabled
+        UC->>Vector: nearest(query, candidateLimit)
+        Vector->>DB: current eligible TEXT snapshot fingerprint
+        Vector->>Encoder: query embedding (outside DB transaction)
+        Encoder-->>Vector: normalized vector + model fingerprint
+        Vector->>DB: recheck snapshot after encode
+        Vector-->>UC: bounded cosine-ranked variant IDs
+        UC->>DB: keyword candidate IDs
+        UC->>DB: deduplicated IDs, current gates + ALL hard filters
+        DB-->>UC: fresh eligible variants/specs/prices
+        UC->>UC: exact SKU first, RRF(60), stable ID ties, page
+        Note right of UC: total = null for capped candidate results
+    end
+    opt index missing / stale / corrupt / model mismatch / encoder unavailable or timeout
+        UC->>DB: original keyword request + filters + exact count/page
+        DB-->>UC: keyword fallback
+    end
+    UC-->>HTTP: CatalogSearchResult
+    HTTP-->>Customer: unchanged CatalogPage contract

@@ -1,0 +1,167 @@
+{
+  "version": "QUALITY_IMAGE_V2",
+  "selection": "Explicit model/file/license review before encoder; source-title/caption identity labels, not independent adjudication; same acquisition groups not split. Negatives strict same-model: unseen similar devices reported separately from non-device no-match.",
+  "queries": [
+    {
+      "id": "QI01",
+      "pageId": "142512511",
+      "model": "IP15",
+      "split": "calibration",
+      "acquisitionGroup": "ip15-front"
+    },
+    {
+      "id": "QI02",
+      "pageId": "138310310",
+      "model": "IP15",
+      "split": "test",
+      "acquisitionGroup": "ip15-store"
+    },
+    {
+      "id": "QI03",
+      "pageId": "138310311",
+      "model": "IP15",
+      "split": "test",
+      "acquisitionGroup": "ip15-store"
+    },
+    {
+      "id": "QI04",
+      "pageId": "146448757",
+      "model": "S24",
+      "split": "calibration",
+      "acquisitionGroup": "s24-dinkun"
+    },
+    {
+      "id": "QI05",
+      "pageId": "145808475",
+      "model": "S24",
+      "split": "calibration",
+      "acquisitionGroup": "s24-tgspot"
+    },
+    {
+      "id": "QI06",
+      "pageId": "144937171",
+      "model": "S24",
+      "split": "test",
+      "acquisitionGroup": "s24-vism"
+    },
+    {
+      "id": "QI07",
+      "pageId": "147421286",
+      "model": "S24",
+      "split": "test",
+      "acquisitionGroup": "s24-captain"
+    },
+    {
+      "id": "QI08",
+      "pageId": "152917755",
+      "model": "S24",
+      "split": "calibration",
+      "acquisitionGroup": "s24-box"
+    },
+    {
+      "id": "QI09",
+      "pageId": "140783744",
+      "model": "PX8",
+      "split": "test",
+      "acquisitionGroup": "pixel-rose"
+    },
+    {
+      "id": "QI10",
+      "pageId": "121262187",
+      "model": "MBA",
+      "split": "calibration",
+      "acquisitionGroup": "mba-starlight"
+    },
+    {
+      "id": "QI11",
+      "pageId": "143948848",
+      "model": "MBA",
+      "split": "test",
+      "acquisitionGroup": "mba-ports"
+    },
+    {
+      "id": "QI12",
+      "pageId": "153473632",
+      "model": null,
+      "split": "calibration",
+      "acquisitionGroup": "iphone14-back"
+    },
+    {
+      "id": "QI13",
+      "pageId": "123445826",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "iphone14-pro"
+    },
+    {
+      "id": "QI14",
+      "pageId": "130827848",
+      "model": null,
+      "split": "calibration",
+      "acquisitionGroup": "s23-lavender"
+    },
+    {
+      "id": "QI15",
+      "pageId": "130827878",
+      "model": null,
+      "split": "calibration",
+      "acquisitionGroup": "s23-lavender"
+    },
+    {
+      "id": "QI16",
+      "pageId": "129140267",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "s23-series"
+    },
+    {
+      "id": "QI17",
+      "pageId": "165151487",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "thinkpad-t470"
+    },
+    {
+      "id": "QI18",
+      "pageId": "11791101",
+      "model": null,
+      "split": "calibration",
+      "acquisitionGroup": "coffee-bold"
+    },
+    {
+      "id": "QI19",
+      "pageId": "51441016",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "coffee-tea"
+    },
+    {
+      "id": "QI20",
+      "pageId": "16180779",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "toy-car"
+    },
+    {
+      "id": "QI21",
+      "pageId": "16180827",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "toy-car"
+    },
+    {
+      "id": "QI22",
+      "pageId": "60866874",
+      "model": null,
+      "split": "calibration",
+      "acquisitionGroup": "book-cover"
+    },
+    {
+      "id": "QI23",
+      "pageId": "101204340",
+      "model": null,
+      "split": "test",
+      "acquisitionGroup": "cat-desk"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor Buyer
+    participant UI as Bootstrap
+    participant IdP as Keycloak PKCE
+    participant UC as CheckoutUseCase
+    participant DB as PostgreSQL DEMO
+    participant Pay as DemoPaymentGateway
+    participant Job as SD09 Scheduler
+    participant Mail as DemoNotificationGateway
+    Buyer->>UI: Sign in; search/compare; add SKU and approved accessory
+    UI->>IdP: Authorization Code + PKCE S256
+    IdP-->>UI: JWT access token
+    UI->>UC: Checkout + immutable payload + Idempotency-Key
+    UC->>DB: Atomic pending order/attempt/holds/cart lock/shipping snapshot
+    DB-->>UC: Commit
+    UC->>Pay: initiate(saved order, amount, provider key, method)
+    Pay->>DB: Read matching saved attempt
+    Pay-->>UC: PENDING; demo instructions (no money moves)
+    UC-->>UI: PENDING_PAYMENT + orderId
+    Note over Job,DB: After restart the same committed attempt remains recoverable
+    Job->>UC: reconcile bounded pending batch, advisory lock
+    UC->>Pay: lookup(saved attempt)
+    Pay->>DB: Read amount and original UTC created_at
+    Pay-->>UC: After 3s: simulated captured/confirmed evidence
+    UC->>DB: Lock all; sample time again; check deadline; confirm + outbox atomically
+    DB-->>UC: Commit
+    Job->>Mail: Dispatch due outbox, stable delivery key and recipient snapshot
+    Mail-->>Job: Atomic persistent local inbox (deduplicated)
+    Job->>DB: Mark SENT
+    UI->>UC: Poll owned order
+    UC-->>UI: Actual backend status; refresh cart

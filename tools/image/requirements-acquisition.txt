@@ -1,0 +1,2 @@
+# Optional acquisition CLI; runtime AI preprocessing keeps its existing lock.
+Pillow==12.3.0

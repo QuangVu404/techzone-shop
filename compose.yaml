@@ -1,0 +1,115 @@
+name: ${TECHZONE_STACK_NAME:-techzone-demo}
+x-owned: &owned
+  labels:
+    techzone.demo.root: ${TECHZONE_MAIN_ROOT:?Use start.ps1 or start.sh to generate private configuration}
+  restart: unless-stopped
+services:
+  postgres:
+    <<: *owned
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: techzone_owner
+      POSTGRES_PASSWORD: ${TECHZONE_POSTGRES_PASSWORD:?Generated private password missing}
+      TECHZONE_APP_DB_PASSWORD: ${TECHZONE_APP_DB_PASSWORD:?Generated private password missing}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:?Generated private password missing}
+      TZ: UTC
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U techzone_owner -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    volumes:
+      - demo-postgres:/var/lib/postgresql/data
+      - ./docker/databases.sh:/docker-entrypoint-initdb.d/00-databases.sh:ro
+    mem_limit: 1g
+  keycloak:
+    <<: *owned
+    image: techzone-main-keycloak:local
+    build:
+      context: .
+      dockerfile: docker/keycloak.Dockerfile
+    command: ["start","--optimized","--import-realm","--http-enabled=true","--hostname=${TECHZONE_AUTH_URL}"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_CACHE: local
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_OWNER_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_OWNER_PASSWORD}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:${TECHZONE_AUTH_PORT}:8080"
+    volumes:
+      - ${TECHZONE_MAIN_STATE}/realm.json:/opt/keycloak/data/import/techzone.json:ro
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/9000; printf 'GET /health/ready HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; IFS= read -r line <&3; [[ $$line == *200* ]]"]
+      interval: 15s
+      timeout: 5s
+      start_period: 120s
+      retries: 20
+    depends_on:
+      postgres: {condition: service_healthy}
+    mem_limit: 2g
+  text:
+    <<: *owned
+    image: techzone-main-text:local
+    build: {context: ., dockerfile: docker/workers.Dockerfile, target: text}
+    volumes:
+      - ${TECHZONE_MODEL_ROOT}/multilingual-e5-small:/models:ro
+    mem_limit: 2g
+  voice:
+    <<: *owned
+    image: techzone-main-voice:local
+    build: {context: ., dockerfile: docker/workers.Dockerfile, target: voice}
+    volumes:
+      - ${TECHZONE_MODEL_ROOT}/faster-whisper-small:/models:ro
+    mem_limit: 2g
+  image:
+    <<: *owned
+    image: techzone-main-image:local
+    build: {context: ., dockerfile: docker/workers.Dockerfile, target: image}
+    volumes:
+      - ${TECHZONE_MODEL_ROOT}/siglip-base-patch16-224:/models:ro
+    mem_limit: 3g
+  state-init:
+    image: techzone-main-app:local
+    build: {context: ., dockerfile: docker/backend.Dockerfile}
+    user: "0:0"
+    entrypoint: ["sh","-ec","mkdir -p /data/catalog-index /data/catalog-images /data/audio-temp /data/image-temp /data/notification-inbox; chown 10001:10001 /data /data/catalog-index /data/catalog-images /data/audio-temp /data/image-temp /data/notification-inbox"]
+    volumes: ["demo-runtime:/data"]
+    labels: {techzone.demo.root: "${TECHZONE_MAIN_ROOT}"}
+  app:
+    <<: *owned
+    image: techzone-main-app:local
+    build: {context: ., dockerfile: docker/backend.Dockerfile}
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      TECHZONE_DB_URL: jdbc:postgresql://postgres:5432/techzone_demo
+      TECHZONE_DB_USERNAME: techzone_app
+      TECHZONE_DB_PASSWORD: ${TECHZONE_APP_DB_PASSWORD}
+      TECHZONE_JWT_ISSUER_URI: ${TECHZONE_AUTH_URL}/realms/techzone
+      TECHZONE_JWT_JWK_SET_URI: http://keycloak:8080/realms/techzone/protocol/openid-connect/certs
+      TECHZONE_OIDC_URL: ${TECHZONE_AUTH_URL}
+    volumes:
+      - demo-runtime:/data
+      - ./data/catalog:/catalog/source:ro
+      - ./data/demo:/catalog/demo:ro
+      - ./docs/evaluation:/app/docs/evaluation:ro
+    ports: ["127.0.0.1:${TECHZONE_HTTP_PORT}:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      keycloak: {condition: service_healthy}
+      text: {condition: service_healthy}
+      voice: {condition: service_healthy}
+      image: {condition: service_healthy}
+      state-init: {condition: service_completed_successfully}
+    mem_limit: 1g
+volumes:
+  demo-postgres:
+    name: ${TECHZONE_STACK_NAME:-techzone-demo}-postgres-data
+    labels: {techzone.demo.root: "${TECHZONE_MAIN_ROOT}"}
+  demo-runtime:
+    name: ${TECHZONE_STACK_NAME:-techzone-demo}-runtime-data
+    labels: {techzone.demo.root: "${TECHZONE_MAIN_ROOT}"}

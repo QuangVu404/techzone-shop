@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "TECHZONE_FIXTURE_V1",
+  "collectedAt": "2026-11-23T09:00:00Z",
+  "items": [
+    {
+      "sourceItemKey": "atlas-14-16-512",
+      "brand": " tech zone ",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "imp-atlas-16-512",
+      "category": "laptop",
+      "variantName": "16 GB / 512 GB",
+      "description": "Approved internal fixture laptop used to verify the catalog import pipeline.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/16-512",
+      "imageUrls": ["/catalog/import/atlas-14.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "16", "unit": "GB"},
+        {"key": "STORAGE", "value": "512", "unit": "GB"},
+        {"key": "CPU", "value": "Intel Core Ultra 5"}
+      ]
+    },
+    {
+      "sourceItemKey": "atlas-14-32-1tb",
+      "brand": "TECHZONE",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "IMP-ATLAS-32-1TB",
+      "category": "notebook",
+      "variantName": "32 GB / 1 TB",
+      "description": "Updated source description; commercial fields remain TechZone-managed.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/32-1tb",
+      "imageUrls": ["/catalog/import/atlas-14.svg", "/catalog/import/atlas-14-side.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "32", "unit": "GB"},
+        {"key": "STORAGE", "value": "1", "unit": "TB"},
+        {"key": "CPU", "value": "Intel Core Ultra 7"}
+      ]
+    },
+    {
+      "sourceItemKey": "atlas-14-64-2tb",
+      "brand": "TechZone",
+      "productName": "TechZone Atlas Import 14",
+      "model": "Atlas Import 14",
+      "sku": "IMP-ATLAS-64-2TB",
+      "category": "computer",
+      "variantName": "64 GB / 2 TB",
+      "description": "New source configuration awaiting TechZone commercial approval.",
+      "sourceUrl": "https://fixture.techzone.invalid/products/atlas-import-14/64-2tb",
+      "imageUrls": ["/catalog/import/atlas-14.svg"],
+      "specifications": [
+        {"key": "RAM", "value": "64", "unit": "GB"},
+        {"key": "STORAGE", "value": "2", "unit": "TB"},
+        {"key": "CPU", "value": "Intel Core Ultra 9"}
+      ]
+    }
+  ]
+}

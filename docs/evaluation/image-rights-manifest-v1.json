@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "COMMONS_PRODUCT_PHOTOS_V1",
+  "collectedAt": "2026-11-25T13:50:15.171950+00:00",
+  "purpose": "SYNTHETIC_TEST",
+  "reviewedBy": "image-demo-rights-reviewer",
+  "reviewedAt": "2026-11-25T13:50:15.306305+00:00",
+  "images": [
+    {
+      "sourceItemKey": "C_IP15",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_IP15.jpg",
+      "expectedSha256": "e6b4fd9e4188df9550df753e8cf150a3452af61dd86fec14250717d36a249990",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Back_of_iPhone_15.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "ThePhotoGraphIc; File:Back of iPhone 15.jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1074885966; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-IP15-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_S24_FRONT",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_S24_FRONT.jpg",
+      "expectedSha256": "5bba8d4943024527c9f9e2c240b4cf6838b0f83ed01c76a9325479ee68157c86",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S24_Ultra.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Dinkun Chen; File:SAMSUNG Galaxy S24 Ultra.jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1026734218; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-S24-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_S24_ALT",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_S24_ALT.jpg",
+      "expectedSha256": "ee1e506bf1c0f035cda5e2348ea2897de464364017a728f9c9671cc62f903cc5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG_Galaxy_S24_Ultra_(2).jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Dinkun Chen; File:SAMSUNG Galaxy S24 Ultra (2).jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1178117399; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-S24-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_PX8_REAR",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_PX8_REAR.jpg",
+      "expectedSha256": "804cc41c95675715cdcbdecdabb28f67612dd6923adb88ee92cb72e4d00bc276",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Pixel_8_Rose_rear.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "IXTA9839; File:Google Pixel 8 Rose rear.jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1066005853; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-PX8-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_PX8_FRONT",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_PX8_FRONT.jpg",
+      "expectedSha256": "5e47f7c51b984999603740beddd9e76b383527d1c88a44eb8bc4fb496d26a5d6",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Pixel_8_Rose_front.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "IXTA9839; File:Google Pixel 8 Rose front.jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1275422998; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-PX8-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_MBA",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_MBA.jpg",
+      "expectedSha256": "50b952575ef509f39ccc1db4225b0413f177939d083c96a68b90ade399e19b82",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Midnight_model_-_1.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "KKPCW（Kyu3）; File:M2 Macbook Air Midnight model - 1.jpg; CC-BY-SA-4.0",
+      "rightsEvidence": "Commons page oldid=1264672346; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-MBA-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    },
+    {
+      "sourceItemKey": "C_TP14",
+      "resourceLocation": "file:./docs/evaluation/image-assets-v1/C_TP14.jpg",
+      "expectedSha256": "20a55bfda46a3b0f07003b60a0345111a35bf5cdd9870b2c83f4610a9359eefa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ThinkPad_T14.jpg",
+      "licenseCode": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Edvard10; File:ThinkPad T14.jpg; CC0-1.0",
+      "rightsEvidence": "Commons page oldid=1294415802; declared own-work author/license in imageinfo extmetadata; see commons-metadata.json. Acquired allowed thumbnail, EXIF orientation applied, resized <=960px, JPEG re-encoded; no configuration inferred.",
+      "bindings": [
+        {
+          "targetSku": "DEMO-PHOTO-TP14-A",
+          "scope": "PRODUCT"
+        }
+      ]
+    }
+  ]
+}

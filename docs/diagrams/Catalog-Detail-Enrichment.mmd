@@ -1,0 +1,24 @@
+flowchart TD
+    A[Catalog import and licensed-image baseline completed] --> B{Dedicated DEMO database?}
+    B -->|No| X[Reject; no catalog writes]
+    B -->|Yes| C[Check pinned snapshot SHA, source item, URL and imported batch]
+    C --> D[Allowlisted structured facts only; no inference from names or pixels]
+    R[Read-only research of existing source paths and manufacturer documents] --> S[Review and SHA-pin facts with exact SKU, model, units and source URLs]
+    D --> S
+    S --> E[Short transaction: lock current variants]
+    E --> V{Explicit accessory retractions still match old values, units and source; no verification or attestation?}
+    V -->|Conflict| Y[Rollback all enrichment; require new review]
+    V -->|Valid or no retractions| F[Insert missing specifications with verified_at NULL; keep qualified measurements]
+    F --> T[Apply only pinned accessory retractions and correct existing Peripheral String types]
+    T --> G[Fill empty subtype fields from unambiguous existing facts]
+    G --> H[Replace placeholder descriptions and configuration labels]
+    H --> I[Keep SKU identity, price, stock, compatibility, original evidence and source timestamps]
+    I --> J[Record enrichment version in provenance metadata; commit]
+    J --> K[Import reviewed licensed photographs through existing port; separate collection manifests and receipts]
+    K --> P[Receipt-backed correction for the one exact intermediate-run image timestamp; preserve all others]
+    P --> C2[Check pinned DEMO configuration manifest; exact SKU, product, existing configuration and source batch]
+    C2 --> C3[Lock variants; insert missing configured values with source and NULL verification; fill empty subtype attributes]
+    C3 --> C4[Require the declared technical fields on all 214 SKUs; reject drift or conflict and rollback]
+    C4 --> L[Check snapshot; refresh TEXT/IMAGE and atomically rebuild stale vectors]
+    L --> M[Product API maps existing subtype attributes; UI uses labels and source credits]
+    M --> N[Restart or replay repeats checks without resetting data]

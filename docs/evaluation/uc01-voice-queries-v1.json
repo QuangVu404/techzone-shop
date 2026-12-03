@@ -1,0 +1,18 @@
+{
+  "version": "UC01_VOICE_V1",
+  "language": "vi",
+  "annotation": "Agent-authored domain queries frozen before ASR measurement. No human domain-query recordings supplied; synthetic domain clips must be reported separately from licensed human FLEURS read speech.",
+  "synthetic": [
+    {"id":"S01","reference":"Tìm laptop Acer","entities":["Acer"],"filters":{"category":"Computer"}},
+    {"id":"S02","reference":"Tìm Lenovo ThinkPad T14","entities":["Lenovo","ThinkPad T14"],"filters":{"category":"Computer"}},
+    {"id":"S03","reference":"Tìm Samsung Galaxy S24 Ultra","entities":["Samsung","Galaxy S24 Ultra"],"filters":{"category":"Smartphone"}},
+    {"id":"S04","reference":"Máy tính RAM mười sáu ghi ga, ổ cứng năm trăm mười hai ghi ga","entities":[],"filters":{"category":"Computer","ramMin":"16GB","storageMin":"512GB"}},
+    {"id":"S05","reference":"Tìm laptop dưới hai mươi triệu đồng","entities":[],"filters":{"category":"Computer","maxPrice":"20000000"}},
+    {"id":"S06","reference":"Máy tính cho học tập và làm việc văn phòng","entities":[],"filters":{"category":"Computer"}},
+    {"id":"S07","reference":"Màn hình chơi game tần số quét cao","entities":[],"filters":{"category":"Peripheral"}},
+    {"id":"S08","reference":"TZ-TA-CMP-017D6F1605","entities":["TZ-TA-CMP-017D6F1605"],"filters":{"category":"Computer"}},
+    {"id":"S09","reference":"Tìm chuột Logitech","entities":["Logitech"],"filters":{"category":"Peripheral"}},
+    {"id":"S10","reference":"Tìm điện thoại Apple iPhone 15","entities":["Apple","iPhone 15"],"filters":{"category":"Smartphone"}}
+  ],
+  "humanSelection": "First three distinct sentence IDs encountered in the pinned vi_vn test archive with manifest duration <=15 seconds; no selection based on ASR outputs. General read speech, not TechZone domain-query evidence."
+}

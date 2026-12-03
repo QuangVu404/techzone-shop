@@ -1,0 +1,180 @@
+package techzone.application.service;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import techzone.domain.cart.ShoppingCart;
+import techzone.domain.catalog.CompatibilityRule;
+import techzone.domain.catalog.ProductVariant;
+import techzone.domain.discovery.RecommendationList;
+import techzone.infrastructure.CartRepository;
+import techzone.infrastructure.CatalogRepository;
+import techzone.infrastructure.DiscoveryRepository;
+import techzone.infrastructure.InventoryRepository;
+import techzone.infrastructure.RankingAdapter;
+
+@Service
+public class RecommendUseCase {
+	private static final Logger LOGGER = LoggerFactory.getLogger(RecommendUseCase.class);
+	private static final int MAX_LIMIT = 50;
+	private static final String RULE_STRATEGY = "RULES";
+	private static final String RANKING_STRATEGY = "RANKING";
+	private static final String FALLBACK_STRATEGY = "RULES_FALLBACK";
+
+	private final RankingAdapter _rankingAdapter;
+	private final CatalogRepository _catalogRepository;
+	private final DiscoveryRepository _discoveryRepository;
+	private final InventoryRepository _inventoryRepository;
+	private final CartRepository _cartRepository;
+
+	public RecommendUseCase(List<RankingAdapter> rankingAdapters, CatalogRepository catalogRepository,
+			DiscoveryRepository discoveryRepository, InventoryRepository inventoryRepository,
+			CartRepository cartRepository) {
+		Objects.requireNonNull(rankingAdapters, "rankingAdapters");
+		if (rankingAdapters.size() > 1) {
+			throw new IllegalStateException("Configure at most one RankingAdapter");
+		}
+		_rankingAdapter = rankingAdapters.isEmpty() ? null : rankingAdapters.getFirst();
+		_catalogRepository = catalogRepository;
+		_discoveryRepository = discoveryRepository;
+		_inventoryRepository = inventoryRepository;
+		_cartRepository = cartRepository;
+	}
+
+	public RecommendationList execute(long aPrimaryVariantId, long aCartId, int aLimit) {
+		requirePositive(aCartId, "cartId");
+		ShoppingCart cart = _cartRepository.findById(aCartId);
+		if (cart == null) {
+			throw new RecommendationNotFoundException("Cart was not found: " + aCartId);
+		}
+		if (cart.findItem(aPrimaryVariantId) == null) {
+			throw new RecommendationNotFoundException(
+					"Primary variant is not in the verified cart: " + aPrimaryVariantId);
+		}
+		return recommend(aPrimaryVariantId, cart, aLimit);
+	}
+
+	/**
+	 * Use the public catalogue and the selected primary variant. Apply the same compatibility and availability checks as the verified cart path.
+	 */
+	public RecommendationList execute(long aPrimaryVariantId, int aLimit) {
+		return recommend(aPrimaryVariantId, null, aLimit);
+	}
+
+	private RecommendationList recommend(long primaryVariantId, ShoppingCart cart, int limit) {
+		requirePositive(primaryVariantId, "primaryVariantId");
+		requireLimit(limit);
+		ProductVariant primary = requireActivePrimary(primaryVariantId);
+		List<CompatibilityRule> eligible = eligibleRules(primaryVariantId);
+		List<Long> preferredIds = eligible.stream()
+				.map(rule -> rule.getAccessoryVariant().getVariantId()).toList();
+		String strategy = RULE_STRATEGY;
+		String modelVersion = null;
+
+		if (_rankingAdapter != null && !eligible.isEmpty()) {
+			modelVersion = _rankingAdapter.modelVersion();
+			try {
+				preferredIds = rankedIds(eligible, rankingQuery(primary, cart), limit);
+				strategy = RANKING_STRATEGY;
+			} catch (RuntimeException exception) {
+				LOGGER.warn("Recommendation ranking failed validation; using stable rule order", exception);
+				strategy = FALLBACK_STRATEGY;
+			}
+		}
+
+		ProductVariant currentPrimary = requireActivePrimary(primaryVariantId);
+		List<CompatibilityRule> currentEligible = eligibleRules(primaryVariantId);
+		List<CompatibilityRule> finalRules = orderCurrentRules(preferredIds, currentEligible, limit);
+		RecommendationList recommendations = new RecommendationList(UUID.randomUUID(), strategy,
+				modelVersion, Instant.now(), cart == null ? null : cart.getCustomer(), currentPrimary, finalRules);
+		_discoveryRepository.saveRecommendationList(recommendations);
+		return recommendations;
+	}
+
+	private List<CompatibilityRule> eligibleRules(long primaryVariantId) {
+		Map<Long, CompatibilityRule> byAccessory = new LinkedHashMap<>();
+		for (CompatibilityRule rule : _catalogRepository.findApprovedRules(primaryVariantId)) {
+			long accessoryId = rule.getAccessoryVariant().getVariantId();
+			if (rule.hasVerifiedTechnicalEvidence()
+					&& _inventoryRepository.findSellableQuantity(accessoryId) > 0) {
+				byAccessory.putIfAbsent(accessoryId, rule);
+			}
+		}
+		return List.copyOf(byAccessory.values());
+	}
+
+	private List<Long> rankedIds(List<CompatibilityRule> eligible, String query, int limit) {
+		List<ProductVariant> candidates = eligible.stream()
+				.map(CompatibilityRule::getAccessoryVariant).toList();
+		List<ProductVariant> ranked = Objects.requireNonNull(
+				_rankingAdapter.rank(candidates, query, Math.min(limit, candidates.size())), "ranked");
+		if (ranked.isEmpty()) {
+			throw new IllegalStateException("Ranking returned no ordering for an eligible set");
+		}
+		Map<Long, Boolean> eligibleIds = new LinkedHashMap<>();
+		candidates.forEach(candidate -> eligibleIds.put(candidate.getVariantId(), Boolean.TRUE));
+		LinkedHashMap<Long, Boolean> ordered = new LinkedHashMap<>();
+		for (ProductVariant rankedCandidate : ranked) {
+			if (rankedCandidate == null || !eligibleIds.containsKey(rankedCandidate.getVariantId())) {
+				throw new IllegalStateException("Ranking returned a variant outside the eligible set");
+			}
+			if (ordered.putIfAbsent(rankedCandidate.getVariantId(), Boolean.TRUE) != null) {
+				throw new IllegalStateException("Ranking returned a duplicate variant");
+			}
+		}
+		eligibleIds.keySet().forEach(id -> ordered.putIfAbsent(id, Boolean.TRUE));
+		return ordered.keySet().stream().limit(limit).toList();
+	}
+
+	private static List<CompatibilityRule> orderCurrentRules(List<Long> preferredIds,
+			List<CompatibilityRule> currentEligible, int limit) {
+		Map<Long, CompatibilityRule> currentById = new LinkedHashMap<>();
+		currentEligible.forEach(rule -> currentById.putIfAbsent(
+				rule.getAccessoryVariant().getVariantId(), rule));
+		LinkedHashMap<Long, CompatibilityRule> ordered = new LinkedHashMap<>();
+		for (Long preferredId : preferredIds) {
+			CompatibilityRule rule = currentById.get(preferredId);
+			if (rule != null) {
+				ordered.putIfAbsent(preferredId, rule);
+			}
+		}
+		currentById.forEach(ordered::putIfAbsent);
+		return ordered.values().stream().limit(limit).toList();
+	}
+
+	private ProductVariant requireActivePrimary(long primaryVariantId) {
+		ProductVariant primary = _catalogRepository.findVariantById(primaryVariantId);
+		if (primary == null) {
+			throw new RecommendationNotFoundException(
+					"Primary variant is missing or its product is inactive: " + primaryVariantId);
+		}
+		return primary;
+	}
+
+	private static String rankingQuery(ProductVariant primary, ShoppingCart cart) {
+		StringBuilder query = new StringBuilder(primary.getSku());
+		if (cart != null) {
+			cart.getItems().stream().map(item -> item.getVariant().getSku())
+					.forEach(sku -> query.append(' ').append(sku));
+		}
+		return query.toString();
+	}
+
+	private static void requireLimit(int limit) {
+		if (limit <= 0 || limit > MAX_LIMIT) {
+			throw new IllegalArgumentException("limit must be between 1 and " + MAX_LIMIT);
+		}
+	}
+
+	private static void requirePositive(long value, String name) {
+		if (value <= 0) {
+			throw new IllegalArgumentException(name + " must be positive");
+		}
+	}
+}

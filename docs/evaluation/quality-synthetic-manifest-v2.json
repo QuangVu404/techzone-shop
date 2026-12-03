@@ -1,0 +1,268 @@
+{
+  "version": "QUALITY_SYNTHETIC_V2",
+  "modelSha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+  "clips": [
+    {
+      "id": "S21",
+      "split": "calibration",
+      "reference": "Tôi muốn tìm máy tính Dell.",
+      "entities": [
+        "Dell"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "Dell"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S21.wav",
+      "sha256": "9fe4b9308e9f8ae616d374f0025c0caf083fcd845184f5d52cea28164f7710f1",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.18421768707483
+    },
+    {
+      "id": "S22",
+      "split": "calibration",
+      "reference": "Tìm điện thoại Asus.",
+      "entities": [
+        "Asus"
+      ],
+      "filters": {
+        "category": "Smartphone",
+        "brand": "Asus"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S22.wav",
+      "sha256": "e63b0db675f9b60b1d436c75e759819285e009161f7e4f495bb5ff53ed1b4707",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 0.905578231292517
+    },
+    {
+      "id": "S23",
+      "split": "calibration",
+      "reference": "Màn hình LG độ phân giải bốn K.",
+      "entities": [
+        "LG"
+      ],
+      "filters": {
+        "category": "Peripheral",
+        "brand": "LG",
+        "spec": "DISPLAY_RESOLUTION=3840x2160"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S23.wav",
+      "sha256": "113bb4e8a788f5ed81114a6068e36bb016f37f52add7b9ddae72eed896783306",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.9156462585034013
+    },
+    {
+      "id": "S24",
+      "split": "calibration",
+      "reference": "Máy tính Lenovo có RAM 16 GB.",
+      "entities": [
+        "Lenovo"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "Lenovo",
+        "ramMin": "16GB"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S24.wav",
+      "sha256": "c034d1c680d04b152c3d33114e5163b7b9bc8af3e14a817aec9eec09fcb66e23",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 2.1942857142857144
+    },
+    {
+      "id": "S25",
+      "split": "calibration",
+      "reference": "Tìm Google Pixel 8.",
+      "entities": [
+        "Google Pixel 8"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S25.wav",
+      "sha256": "2bc474cdf09a598ccac98b05cb585225e03b893cbfaa17ce167e2e9583007e0b",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.8692063492063493
+    },
+    {
+      "id": "S26",
+      "split": "calibration",
+      "reference": "Máy tính có RAM 32 GB và ổ SSD 1 TB.",
+      "entities": [
+        "RAM",
+        "SSD"
+      ],
+      "filters": {
+        "category": "Computer",
+        "ramMin": "32GB",
+        "storageMin": "1TB"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S26.wav",
+      "sha256": "7c09297daae4aa379dcd0bcf9a9de99f931532c74b46f4627445a6a46d795c4d",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 3.4133333333333336
+    },
+    {
+      "id": "S27",
+      "split": "test",
+      "reference": "Hãy tìm laptop HP.",
+      "entities": [
+        "HP"
+      ],
+      "filters": {
+        "category": "Computer",
+        "brand": "HP"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S27.wav",
+      "sha256": "9959595581ac5e9ef3163d25a658593658a012e34b9030db7a4953b351361ce1",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 0.9171882086167801
+    },
+    {
+      "id": "S28",
+      "split": "test",
+      "reference": "Tôi cần điện thoại Samsung Galaxy S24 Ultra.",
+      "entities": [
+        "Samsung Galaxy S24 Ultra"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S28.wav",
+      "sha256": "f68db71a0de52a9550f0551ecef305cc01865be1651e62ad1d36ac3577195faa",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 2.681904761904762
+    },
+    {
+      "id": "S29",
+      "split": "test",
+      "reference": "Tìm Apple iPhone 15.",
+      "entities": [
+        "Apple iPhone 15"
+      ],
+      "filters": {
+        "category": "Smartphone"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S29.wav",
+      "sha256": "97c1aa6d63322e2d3e73e20ed551ae17c15b7971c50391e83bd44e414bd127e6",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.2770975056689342
+    },
+    {
+      "id": "S30",
+      "split": "test",
+      "reference": "Tìm Lenovo ThinkPad T14.",
+      "entities": [
+        "Lenovo ThinkPad T14"
+      ],
+      "filters": {
+        "category": "Computer"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S30.wav",
+      "sha256": "4f154ba072724039f81c03bed58352ab177f327f430a31478c67782e99c20bda",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.8459863945578232
+    },
+    {
+      "id": "S31",
+      "split": "test",
+      "reference": "Màn hình BenQ cho máy tính để bàn.",
+      "entities": [
+        "BenQ"
+      ],
+      "filters": {
+        "category": "Peripheral",
+        "brand": "BenQ"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S31.wav",
+      "sha256": "4313b6c8c573597d8c97a0c43ab3e470a78f1dd136abbabe8dbae1396acacfe2",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.8343764172335602
+    },
+    {
+      "id": "S32",
+      "split": "test",
+      "reference": "TZ-ATLAS-32-1TB.",
+      "entities": [
+        "TZ-ATLAS-32-1TB"
+      ],
+      "filters": {},
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S32.wav",
+      "sha256": "1fa9202573d29f0c2eabe387bc5ea678e0d3f51411c87f34ca47e86f5b39f9b6",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.787936507936508
+    },
+    {
+      "id": "S33",
+      "split": "test",
+      "reference": "Tôi muốn laptop dưới 20 triệu đồng.",
+      "entities": [],
+      "filters": {
+        "category": "Computer",
+        "maxPrice": "20000000"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S33.wav",
+      "sha256": "1f26989663da992249966c22d88103af60357666becf1ace5c4d04456e0026ec",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 1.6253968253968254
+    },
+    {
+      "id": "S34",
+      "split": "test",
+      "reference": "Máy tính RAM 16 GB, ổ lưu trữ 512 GB.",
+      "entities": [
+        "RAM"
+      ],
+      "filters": {
+        "category": "Computer",
+        "ramMin": "16GB",
+        "storageMin": "512GB"
+      },
+      "kind": "synthetic",
+      "audio": "docs/evaluation/quality-synthetic-audio-v2/S34.wav",
+      "sha256": "31be7fb4f6aee48d81696de6c1b487484f5a495c8fc7f8bad1f78b805ae171a3",
+      "source": "Piper vi_VN-vais1000-medium, seed20261126",
+      "sourceRevision": "5ec43b186ef915a195d3ddbcfd9916e76c503c3f",
+      "license": "CC-BY-4.0 source corpus; no voice weights redistributed",
+      "durationSeconds": 3.8080725623582765
+    }
+  ]
+}

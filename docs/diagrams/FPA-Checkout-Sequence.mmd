@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor Buyer
+    participant UI as Bootstrap
+    participant UC as CheckoutUseCase
+    participant DB as PostgreSQL/JDBC
+    participant PG as PaymentGateway
+    Buyer->>UI: Confirm checkout / retry frozen key + body
+    UI->>UC: POST checkout
+    UC->>DB: Short snapshot: find saved customer/key
+    alt Matching fingerprint exists
+        UC->>UC: Keep saved order and payment attempt
+    else New request
+        UC->>DB: Write TX: lock cart; require valid profile email; validate stock/price
+        UC->>DB: Commit order/payment/contact/items/holds/cart lock
+        UC->>PG: initiatePayment(saved provider key), outside DB TX
+        PG-->>UC: Payment observation
+        UC->>DB: Write TX: full locks, fresh deadline, outcome/outbox
+    end
+    UC->>DB: Short TX: lock/recheck pending attempt, owner/holds/deadline
+    UC->>PG: lookupContinuation(orderId,key,method), outside DB TX
+    Note over UC,PG: Read-only; no charge/new attempt/renewal; action + provider expiry
+    PG-->>UC: Live action or missing/unavailable/expired
+    UC->>DB: Short TX: recheck all locks/deadline/current attempt
+    UC-->>UI: Same order, nextAction only if valid; continuationStatus
+    UI-->>Buyer: AVAILABLE instructions or RECONCILING tracking
+    Buyer->>UI: Reload / poll owned order
+    UI->>UC: GET order
+    UC->>DB: Short read-only REPEATABLE_READ aggregate
+    Note over UC,DB: Header/payment/shipping/items one snapshot; no gateway under read TX
+    UC->>PG: Same read-only continuation lookup with pre/post guards
+    UC-->>UI: Current order + safe continuation
+    Note over UC,DB: Confirmation outbox after commit; invalid historical recipient FAILED; transient errors PENDING retry

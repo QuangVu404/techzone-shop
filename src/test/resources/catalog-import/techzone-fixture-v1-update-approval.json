@@ -1,0 +1,15 @@
+{
+  "purpose": "SYNTHETIC_TEST",
+    "sourceKey": "TECHZONE_FIXTURE_V1",
+  "contentHash": "08d9f76c0cf1b3d7939939680f7d73db9f46e4cb1c41a698b8bdd81fb1fb269b",
+  "approvals": [
+    {
+      "sourceItemKey": "atlas-14-32-1tb",
+      "approved": true
+    },
+    {
+      "sourceItemKey": "atlas-14-64-2tb",
+      "approved": false
+    }
+  ]
+}

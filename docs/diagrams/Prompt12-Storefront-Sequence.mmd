@@ -1,0 +1,45 @@
+sequenceDiagram
+  actor Customer
+  participant UI as Bootstrap5 / static ES modules
+  participant API as Presentation REST
+  participant UC as Existing application use cases
+  participant DB as PostgreSQL / current catalog
+  UI->>API: GET /api/storefront/config
+  API-->>UI: auth mode, test flag (no secrets)
+  alt Voice input
+    Customer->>UI: Record microphone or upload audio
+    UI->>API: POST voice/transcriptions (multipart audio)
+    API-->>UI: Editable transcript / typed error
+    Customer->>UI: Edit and explicitly confirm
+  else Image input
+    Customer->>UI: Drop/upload image + preview
+    UI->>API: POST search/image + current hard filters
+    API->>UC: Existing SD11 visual retrieval/current catalog validation
+    UC-->>UI: Similar Product groups / eligible SKU options / credits / total NULL
+  end
+  UI->>API: GET products + confirmed text/current filters/sort/page
+  API->>UC: SearchUseCase.executePage (existing Hybrid/fallback)
+  UC-->>UI: Current eligible SKU page / exact or unknown total
+  Customer->>UI: Detail / compare
+  UI->>API: GET product detail / compare selected SKU IDs
+  API->>UC: CatalogDisplayReader (short coherent detail snapshot)
+  UC->>DB: Existing gated catalog + stock + licensed bindings + provenance
+  UC-->>UI: Full specifications; known independent from verified
+  Customer->>UI: Connect configured identity; add SKU/accessory
+  UI->>API: Protected cart mutations / cart-context UC12
+  API->>UC: Existing owner/stock/compatibility guards
+  UC-->>UI: Authoritative cart items/subtotal
+  Customer->>UI: Recipient/address/payment method, submit
+  UI->>UI: Persist identity-scoped key + frozen request in tab session
+  UI->>API: POST checkout / Idempotency-Key / authenticated principal
+  API->>UC: Existing SD03/SD04 transaction/provider
+  UC-->>UI: Backend order/payment status, nextAction
+  opt Lost response / retry / reload + reconnect same identity
+    UI->>API: Same key + identical frozen request
+    UC-->>UI: Existing order (no duplicate)
+  end
+  loop Pending order while visible (bounded 5s / failure backoff 10s)
+    UI->>API: GET owned order
+    API->>UC: Existing owner check; SD09 scheduler reconciles independently
+    UC-->>UI: Actual persisted order/payment state
+  end

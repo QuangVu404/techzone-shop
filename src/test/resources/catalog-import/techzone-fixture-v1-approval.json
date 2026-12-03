@@ -1,0 +1,22 @@
+{
+  "purpose": "SYNTHETIC_TEST",
+    "sourceKey": "TECHZONE_FIXTURE_V1",
+  "contentHash": "53227f123f51448cbba4c42bcd356dc780c10b8e838475454914c34600e2fb59",
+  "approvals": [
+    {
+      "sourceItemKey": "atlas-14-16-512",
+      "approved": true,
+      "price": 21990000.00,
+      "salePrice": 20990000.00,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "atlas-14-32-1tb",
+      "approved": true,
+      "price": 27990000.00,
+      "warrantyMonths": 24,
+      "active": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1",
+  "sourceKey": "COMMONS_TECHAPI_DETAILS_V1",
+  "collectedAt": "2026-12-02T08:59:13.524945+00:00",
+  "purpose": "SYNTHETIC_TEST",
+  "reviewedBy": "image-demo-rights-reviewer",
+  "reviewedAt": "2026-12-02T08:59:55.412311+00:00",
+  "images": [
+    {
+      "sourceItemKey": "DELL_LATITUDE_5480",
+      "resourceLocation": "file:/catalog/demo/catalog-images/DELL_LATITUDE_5480.jpg",
+      "expectedSha256": "4bf8032c9c2ac2d45eee823a59a65156077ec6489267af90d7792b931570408f",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Dell_Latitude_5480.jpg",
+      "licenseCode": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "ChrisRebb; Black Dell Latitude 5480.jpg; CC BY-SA 4.0",
+      "rightsEvidence": "Commons own work/CC BY-SA 4.0, revision1294528909. Model appearance matched to Latitude5480; photographed keyboard/display options are not configuration evidence. Thumbnail bytes retained unchanged. See DELL_LATITUDE_5480.receipt.json.",
+      "bindings": [
+        {
+          "targetSku": "TZ-TA-CMP-E4149BBE7B",
+          "scope": "PRODUCT"
+        }
+      ]
+    }
+  ]
+}
