@@ -100,6 +100,32 @@ class RecommendUseCaseTest {
 		assertThat(result.getCandidateVariantIds()).containsExactly(30L, 20L);
 	}
 
+	@Test
+	void changedRulesAndStockAreRecheckedAfterRanking() {
+		ProductVariant primary = primary();
+		ProductVariant accessory = accessory(20, "ACC-20");
+		var approved = rule(100, primary, accessory);
+		stubEligibility(primary, List.of(approved));
+		RankingAdapter ranking = mock(RankingAdapter.class);
+		when(ranking.rank(anyList(), anyString(), anyInt())).thenReturn(List.of(accessory));
+		when(catalog.findApprovedRules(primary.getVariantId())).thenReturn(List.of(approved), List.of());
+		assertThat(useCase(ranking).execute(primary.getVariantId(), 10).getCandidateVariantIds()).isEmpty();
+		when(catalog.findApprovedRules(primary.getVariantId())).thenReturn(List.of(approved));
+		when(inventory.findSellableQuantity(20)).thenReturn(5, 0);
+		assertThat(useCase(ranking).execute(primary.getVariantId(), 10).getCandidateVariantIds()).isEmpty();
+	}
+
+	@Test
+	void modelMetadataFailureAlsoFallsBackToReviewedRules() {
+		ProductVariant primary = primary();
+		stubEligibility(primary, List.of(rule(100, primary, accessory(20, "ACC-20"))));
+		RankingAdapter ranking = mock(RankingAdapter.class);
+		when(ranking.modelVersion()).thenThrow(new IllegalStateException("metadata unavailable"));
+		var result = useCase(ranking).execute(primary.getVariantId(), 10);
+		assertThat(result.getStrategy()).isEqualTo("RULES_FALLBACK");
+		assertThat(result.getCandidateVariantIds()).containsExactly(20L);
+	}
+
 	private RecommendUseCase useCase(RankingAdapter ranking) {
 		return new RecommendUseCase(List.of(ranking), catalog, discovery, inventory, carts);
 	}
@@ -111,7 +137,7 @@ class RecommendUseCaseTest {
 	}
 
 	private static CompatibilityRule rule(long id, ProductVariant primary, ProductVariant accessory) {
-		return new CompatibilityRule(id, true, "TEST", "Verified compatibility", Instant.parse("2026-01-01T00:00:00Z"),
+		return new CompatibilityRule(id, true, "USB_C_PD", "Verified compatibility", Instant.parse("2026-01-01T00:00:00Z"),
 				primary, accessory);
 	}
 
@@ -119,7 +145,7 @@ class RecommendUseCaseTest {
 		Computer product = new Computer(1, "Primary", "TechZone", "Computer", "Primary", null, true);
 		ProductVariant variant = new ProductVariant(10, "PRIMARY-10", "Primary", new BigDecimal("100.00"),
 				null, 12, product);
-		variant.replaceTechnicalSpecs(List.of(spec(1, "CONNECTOR", "USB-C")));
+		variant.replaceTechnicalSpecs(List.of(spec(1, "PORTS", "USB-C Power Delivery")));
 		return variant;
 	}
 
@@ -128,7 +154,8 @@ class RecommendUseCaseTest {
 				"Accessory", null, true);
 		ProductVariant variant = new ProductVariant(id, sku, "Accessory", new BigDecimal("10.00"),
 				null, 3, product);
-		variant.replaceTechnicalSpecs(List.of(spec(id, "CONNECTOR", "USB-C")));
+		variant.replaceTechnicalSpecs(List.of(spec(id, "CONNECTOR", "USB-C"),
+				new TechnicalSpec(id + 100, "POWER_DELIVERY", "100", "W", "Verified test source", Instant.parse("2026-01-01T00:00:00Z"))));
 		return variant;
 	}
 

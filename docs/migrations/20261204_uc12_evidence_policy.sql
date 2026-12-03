@@ -1,0 +1,2 @@
+-- Policy documentation only; do not rewrite source facts, orders or historical timestamps.
+COMMENT ON TABLE compatibility_rule IS 'Reviewed SKU pairs. UC12 requires policy-specific attested facts: HID/HID_BLUETOOTH Bluetooth; USB_C_DOCK USB-C, DisplayPort, power; USB_C_PD USB-C and power; USB_C_CHARGER USB-C and sufficient W; MODEL_FIT exact reviewed fit facts. Unknown policies fail closed. Any rejected pair blocks UC08/UC12, including cart context. No compatibility is inferred from embeddings, configuration metadata or unverified source facts.';

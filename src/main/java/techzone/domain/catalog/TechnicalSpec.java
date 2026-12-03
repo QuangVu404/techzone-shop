@@ -22,7 +22,8 @@ public class TechnicalSpec {
 	public TechnicalSpec(long id, String specKey, String specValue, String unit,
 			String source, Instant verifiedAt) {
 		this(id, specKey, specValue, unit, source, verifiedAt,
-				!"TECHAPI_CC_BY_SA_V1".equals(source) && !"TECHZONE_FIXTURE_V1".equals(source));
+				!"TECHZONE_TGDD_V1".equals(source) && !"TECHAPI_CC_BY_SA_V1".equals(source)
+						&& !"TECHZONE_FIXTURE_V1".equals(source));
 	}
 
 	public TechnicalSpec(long id, String specKey, String specValue, String unit,

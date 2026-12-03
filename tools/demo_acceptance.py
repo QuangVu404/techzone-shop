@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--settings',type=Path,default=ROOT/'out/demo/settings.json',
                         help='Owned local demo settings; allows the clean-source reproduction harness')
     parser.add_argument('--catalog-sweep',action='store_true',help='Read/compare every visible SKU and exercise each cart line without checkout')
-    parser.add_argument('--catalog-checkout',action='store_true',help='Isolated reproduction only: purchase all 198 TechAPI SKUs in three UI checkouts')
+    parser.add_argument('--catalog-checkout',action='store_true',help='Isolated reproduction only: purchase all crawled SKUs in three UI checkouts')
     args=parser.parse_args();e=args.evidence_dir.resolve()
     if not e.is_relative_to(ROOT/'out/reports') or e.exists():raise ValueError('Use a NEW directory under out/reports')
     e.mkdir(parents=True)
@@ -62,11 +62,12 @@ def main():
         page.goto(base);ready()
         def catalog():
             config=ctx.request.get(base+'/api/storefront/config').json();assert config['deploymentMode']=='demo' and not config['testMode']
-            status=ctx.request.get(base+'/api/storefront/readiness').json();assert status['status']=='READY' and status['commerciallyEligibleVariants']>=200
+            status=ctx.request.get(base+'/api/storefront/readiness').json();assert status['status']=='READY' and status['commerciallyEligibleVariants']==292
             expect(page.locator('#environment')).not_to_be_visible();expect(page.locator('.product-card')).to_have_count(12)
             page.locator('#nextPage').click();ready();expect(page.locator('#pageLabel')).to_have_text('2')
-            query('TZ-ATLAS-16-512');expect(page.locator('.product-card').first).to_have_attribute('data-variant-id','3001')
-            page.locator('#ramMin').fill('32 GB');page.locator('#filterForm').evaluate('(f)=>f.requestSubmit()');ready();assert page.locator('[data-variant-id="3001"]').count()==0
+            query('TZ-CMP-5EC1B11CF6');expect(page.locator('.product-card').first.locator('.sku')).to_contain_text('TZ-CMP-5EC1B11CF6')
+            vid=page.locator('.product-card').first.get_attribute('data-variant-id')
+            page.locator('#ramMin').fill('32 GB');page.locator('#filterForm').evaluate('(f)=>f.requestSubmit()');ready();assert page.locator(f'[data-variant-id="{vid}"]').count()==0
             page.locator('#clearFilters').click();ready();shot('01-catalog')
             return status
         check('DEMO readiness, >200 SKU, Hybrid exact SKU, hard filters and paging',catalog)
@@ -94,7 +95,10 @@ def main():
                     if len(batch['items'])<100:break
                     number+=1
                 assert len(variants)>=200 and len({v['variantId'] for v in variants})==len(variants)
-                details={};cart_checks=[];categories={};all_ids={v['variantId'] for v in variants}
+                details={};cart_checks=[];recommendation_checks=[];categories={};all_ids={v['variantId'] for v in variants}
+                reviewed=[r for version in (1,2) for r in json.loads((ROOT/f'data/demo/compatibility-review-v{version}.json').read_text('utf8'))['rules']]
+                expected_pairs={}
+                for rule in reviewed:expected_pairs.setdefault(rule['primarySku'],set()).add(rule['accessorySku'])
                 for v in variants:
                     vid=v['variantId'];pid=v['product']['productId'];category=v['product']['category']
                     categories.setdefault(category,[]).append(vid)
@@ -102,6 +106,14 @@ def main():
                         r=api('/api/products/'+str(pid));assert r.status==200;details[pid]=r.json()
                     d=details[pid];assert any(x['variantId']==vid for x in d['variants'])
                     available=next(x['sellableQuantity'] for x in d['availability'] if x['variantId']==vid)
+                    recommendation=api(f'/api/products/variants/{vid}/recommendations')
+                    assert recommendation.status==200,recommendation.text()
+                    recommendation=recommendation.json()
+                    assert recommendation['strategy']=='RULES'
+                    assert {i['sku'] for i in recommendation['items']}==expected_pairs.get(v['sku'],set()),(v['sku'],recommendation)
+                    if category in ('Computer','Smartphone'):assert len(recommendation['items'])>=2,(v['sku'],recommendation)
+                    assert all(i['verifiedAt'] and i['reason'] for i in recommendation['items'])
+                    recommendation_checks.append(dict(sku=v['sku'],accessories=[i['sku'] for i in recommendation['items']],status='PASS'))
                     r=api('/api/cart/items','POST',dict(variantId=vid,quantity=1))
                     if available==0:
                         assert r.status==409,(v['sku'],r.status,r.text())
@@ -128,42 +140,47 @@ def main():
                     exact.append(v['sku'])
                 (e/'catalog-sweep.json').write_text(json.dumps(dict(status='PASS',skuCount=len(all_ids),
                     productCount=len(details),categories={k:len(v) for k,v in categories.items()},
-                    comparedPairs=comparisons,exactSkuChecks=exact,cartChecks=cart_checks),indent=2),encoding='utf8')
+                    comparedPairs=comparisons,exactSkuChecks=exact,cartChecks=cart_checks,recommendationChecks=recommendation_checks),indent=2),encoding='utf8')
                 return dict(skus=len(all_ids),products=len(details),comparedPairs=comparisons,cartChecks=len(cart_checks))
             check('Large catalog: every detail and cart line, compare pairs and exact SKU per category',sweep)
             page.reload();ready()
         def compare():
-            query('Atlas')
-            for vid in (3001,3002):page.locator(f'[data-variant-id="{vid}"] [data-compare-id]').check()
+            query('MacBook Air 13 inch M5')
+            cards=page.locator('.product-card')
+            assert cards.count()>=2
+            for idx in (0,1):cards.nth(idx).locator('[data-compare-id]').check()
             page.locator('#compareButton').click();expect(page.locator('#comparisonContent .compare-table')).to_be_visible()
             expect(page.locator('#comparisonContent')).to_contain_text('RAM');shot('02-comparison')
             page.get_by_role('button',name='Đóng so sánh',exact=True).click()
-            return 'Two different persisted variants, aligned technical specs and verification'
+            return 'Two different persisted TGDD variants, aligned technical specs and verification'
         check('UC02 compare',compare)
         def voice():
             page.locator('#category').select_option('Computer');page.locator('#voiceMode').click()
             page.locator('#audioFile').set_input_files(str(ROOT/'docs/evaluation/voice-audio-v1/S07.wav'))
             expect(page.locator('#transcriptForm')).to_be_visible(timeout=65000);raw=page.locator('#transcript').input_value();assert raw.strip()
-            page.locator('#transcript').fill('TZ-ATLAS-16-512');page.locator('#transcriptForm').evaluate('(f)=>f.requestSubmit()');ready()
-            ids=page.locator('.product-card').evaluate_all('(a)=>a.map(n=>n.dataset.variantId)');assert '3001' in ids
-            query('TZ-ATLAS-16-512');assert ids==page.locator('.product-card').evaluate_all('(a)=>a.map(n=>n.dataset.variantId)')
+            page.locator('#transcript').fill('TZ-CMP-5EC1B11CF6');page.locator('#transcriptForm').evaluate('(f)=>f.requestSubmit()');ready()
+            ids=page.locator('.product-card').evaluate_all('(a)=>a.map(n=>n.dataset.variantId)');assert len(ids)>=1
+            query('TZ-CMP-5EC1B11CF6');assert ids==page.locator('.product-card').evaluate_all('(a)=>a.map(n=>n.dataset.variantId)')
             page.locator('#clearFilters').click();ready();shot('03-voice')
             return dict(realWhisper=True,editableConfirmation=True,sameFilterAndRetrieval=True)
         check('SD10 real Whisper and confirmed transcript',voice)
         def image():
-            page.locator('#imageMode').click();page.locator('#imageFile').set_input_files(str(ROOT/'docs/evaluation/image-assets-v1/T_PX8.jpg'));page.locator('#searchImage').click();ready()
+            page.locator('#imageMode').click();page.locator('#imageFile').set_input_files(str(ROOT/'docs/evaluation/image-assets-v1/T_IP15.jpg'));page.locator('#searchImage').click();ready()
             expect(page.locator('#resultsTitle')).to_have_text('Sản phẩm tương tự');assert page.locator('.product-card').count()>0
             select=page.locator('.product-card select').first;assert select.locator('option').count()==2;select.select_option(index=1)
-            expect(page.locator('.product-card .credit').first).to_contain_text('Nguồn');shot('04-image')
+            assert 'Nguồn tham chiếu sản phẩm' not in page.locator('.product-card').first.inner_text();shot('04-image')
             page.locator('#textMode').click();ready()
-            return 'Real SigLIP, different-source Pixel query, grouped SKU options and licensed attribution'
+            return 'Real SigLIP, independent Commons iPhone 15 query matched to TGDD Apple iPhone 15 product with grouped SKU options'
         check('SD11 real image similarity',image)
         def cart():
-            query('Atlas');page.locator('[data-variant-id="3001"] .add-cart').click();expect(page.locator('#cartCount')).to_have_text('1')
-            page.locator('[data-variant-id="3001"]').get_by_role('button',name='Xem chi tiết').click()
-            card=page.locator('#productModalBody .recommendation-card').filter(has_text='Dock');expect(card).to_be_visible();card.get_by_role('button',name='Thêm phụ kiện').click();expect(page.locator('#cartCount')).to_have_text('2')
+            query('TZ-CMP-5EC1B11CF6')
+            primary_card=page.locator('.product-card').first
+            primary_vid=primary_card.get_attribute('data-variant-id')
+            primary_card.locator('.add-cart').click();expect(page.locator('#cartCount')).to_have_text('1')
+            primary_card.get_by_role('button',name='Xem chi tiết').click()
+            card=page.locator('#productModalBody .recommendation-card').filter(has_text='Logitech MX Master 4');expect(card).to_be_visible();card.get_by_role('button',name='Thêm phụ kiện').click();expect(page.locator('#cartCount')).to_have_text('2')
             page.get_by_role('button',name='Đóng chi tiết',exact=True).click();page.locator('header a[href="#cart"]').click()
-            expect(page.locator('#checkoutForm')).to_be_visible();line=page.locator('[data-cart-variant="3001"]');line.locator('input').fill('2');line.get_by_role('button',name='Cập nhật',exact=True).click();expect(page.locator('#cartCount')).to_have_text('3')
+            expect(page.locator('#checkoutForm')).to_be_visible();line=page.locator(f'[data-cart-variant="{primary_vid}"]');line.locator('input').fill('2');line.get_by_role('button',name='Cập nhật',exact=True).click();expect(page.locator('#cartCount')).to_have_text('3')
             line.locator('input').fill('999999');line.get_by_role('button',name='Cập nhật',exact=True).click();expect(page.locator('#notification')).to_have_class('notification error');expect(line.locator('input')).to_have_value('2')
             shot('05-cart');return api('/api/cart').json()['subtotal']
         check('UC03/UC08/UC12 cart, quantities, overstock and approved accessory',cart)
@@ -181,8 +198,9 @@ def main():
         check('UC04/UC09/SD09 card checkout, scheduler confirmation and replay',checkout)
         def other_methods():
             result=[]
+            phone_vid=ctx.request.get(base+'/api/products?query=TZ-PHO-5B50B48FB9').json()['items'][0]['variantId']
             for method in ('BANK_TRANSFER','E_WALLET'):
-                assert api('/api/cart/items','POST',dict(variantId=3003,quantity=1)).status==200
+                assert api('/api/cart/items','POST',dict(variantId=phone_vid,quantity=1)).status==200
                 cart=api('/api/cart').json();body=dict(recipientName=dict(displayName='Demo Buyer'),shippingContact=dict(phoneNumber='0900000001',addressLine='12 Demo',countryCode='VN'),paymentMethod=method,expectedTotal=cart['subtotal'])
                 r=api('/api/checkout','POST',body,'demo-accept-'+str(time.time_ns()));assert r.status==202,r.text();oid=r.json()['orderId'];orders.append(oid)
                 end=time.monotonic()+30
@@ -197,38 +215,38 @@ def main():
         if args.catalog_checkout:
             def catalog_checkout():
                 variants=[]
-                for number in range(3):
+                for number in range(5):
                     r=api('/api/products?sort=price_asc&size=100&page='+str(number));assert r.status==200
-                    variants+=r.json()['items']
-                sources=sorted([v for v in variants if v['sku'].startswith('TZ-TA-')],key=lambda v:v['sku'])
-                assert len(sources)==198 and len({v['variantId'] for v in sources})==198
+                    batch=r.json()['items'];variants+=batch
+                    if len(batch)<100:break
+                crawled_Prefixes=('TZ-CMP-','TZ-PHO-','TZ-MON-','TZ-MOU-','TZ-KEY-','TZ-PWB-','TZ-CHG-','TZ-CBL-')
+                sources=sorted([v for v in variants if v['sku'].startswith(crawled_Prefixes)],key=lambda v:v['sku'])
+                assert len(sources)==292 and len({v['variantId'] for v in sources})==292
                 stock={row['variantId']:row['available'] for row in json.loads((e/'catalog-sweep.json').read_text('utf8'))['cartChecks']}
                 results=[]
                 for index,method in enumerate(('CARD','BANK_TRANSFER','E_WALLET')):
-                    selected=sources[index::3];assert len(selected)==66
+                    selected=sources[index::3];line_count=len(selected)
                     assert api('/api/cart').json()['items']==[]
                     for v in selected:
                         assert api('/api/cart/items','POST',dict(variantId=v['variantId'],quantity=1)).status==200
-                    cart=api('/api/cart').json();assert len(cart['items'])==66
+                    cart=api('/api/cart').json();assert len(cart['items'])==line_count
                     expected=sum(Decimal(str(v['effectivePrice'])) for v in selected)
                     assert Decimal(str(cart['subtotal']))==expected
                     page.reload();ready();expect(page.locator('#authButton')).to_have_text('Đã kết nối',timeout=45000)
                     page.locator('header a[href="#cart"]').click()
                     new_request=page.get_by_role('button',name='Bắt đầu yêu cầu mới',exact=True)
                     expect(new_request).to_be_visible(timeout=15000)
-                    # A frozen previous request is intentionally retained for lost-response recovery.
-                    # Replaying it must return its original order and keep the new 66-line cart.
                     previous=int(page.locator('#orderId').input_value())
                     with page.expect_response(lambda r:r.request.method=='POST' and r.url==base+'/api/checkout',timeout=45000) as retried:
                         page.get_by_role('button',name='Gửi lại yêu cầu đã lưu',exact=True).click()
                     assert retried.value.status==200 and retried.value.json()['orderId']==previous
-                    assert len(api('/api/cart').json()['items'])==66
+                    assert len(api('/api/cart').json()['items'])==line_count
                     expect(page).to_have_url(base+'/#order/'+str(previous),timeout=15000)
                     expect(page.locator('#orderState')).to_have_text('Đã xác nhận',timeout=15000)
                     page.locator('header a[href="#cart"]').click()
                     expect(page).to_have_url(base+'/#cart')
                     new_request.click();expect(page.locator('#checkoutForm')).to_be_visible(timeout=15000)
-                    expect(page.locator('[data-cart-variant]')).to_have_count(66)
+                    expect(page.locator('[data-cart-variant]')).to_have_count(line_count)
                     for key,value in dict(displayName='Catalog Buyer',phoneNumber='0900000001',addressLine='12 Catalog',countryCode='VN').items():
                         page.locator('#'+key).fill(value)
                     page.locator('#paymentMethod').select_option(method)
@@ -257,15 +275,15 @@ def main():
                         available=next(x['sellableQuantity'] for x in detail['availability'] if x['variantId']==v['variantId'])
                         assert available==stock[v['variantId']]-1,(v['sku'],available)
                         after.append(dict(variantId=v['variantId'],sku=v['sku'],before=stock[v['variantId']],after=available))
-                    results.append(dict(orderId=oid,method=method,status=order['status'],items=66,total=str(expected),
+                    results.append(dict(orderId=oid,method=method,status=order['status'],items=line_count,total=str(expected),
                                         replaySameOrder=True,previousReplayPreservesNewCart=True,stock=after))
                     shot('catalog-checkout-'+method)
                     (e/'catalog-checkout.json').write_text(json.dumps(dict(status='PASS',completedOrders=results),indent=2),encoding='utf8')
-                assert len(results)==3 and sum(len(r['stock']) for r in results)==198
-                return dict(sourceSkus=198,orders=[r['orderId'] for r in results],linesPerOrder=66,methods=3)
-            check('Large catalog: all 198 TechAPI SKUs checked out by UI, replay and stock verified',catalog_checkout)
+                assert len(results)==3 and sum(len(r['stock']) for r in results)==292
+                return dict(sourceSkus=292,orders=[r['orderId'] for r in results],methods=3)
+            check('Large catalog: all 292 crawled SKUs checked out by UI, replay and stock verified',catalog_checkout)
         def mobile():
-            page.locator('a.brand').first.click();query('Atlas')
+            page.locator('a.brand').first.click();query('MacBook')
             for width in (768,390,360):
                 page.set_viewport_size(dict(width=width,height=844));page.wait_for_timeout(150)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

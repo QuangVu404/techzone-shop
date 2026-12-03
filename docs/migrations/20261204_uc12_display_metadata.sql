@@ -1,0 +1,2 @@
+-- Read DTO metadata only; no schema/data/history change.
+COMMENT ON TABLE recommendation_list IS 'Store candidate_variant_ids as JSON array text through the persistence adapter. The public UC12 DTO resolves productId and nullable licensed image metadata at read time; image URLs are not persisted in this list and never establish compatibility. Technical verification remains in technical_spec and its attestation; hiding UI badges does not change eligibility.';

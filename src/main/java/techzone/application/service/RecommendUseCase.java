@@ -71,15 +71,15 @@ public class RecommendUseCase {
 		requirePositive(primaryVariantId, "primaryVariantId");
 		requireLimit(limit);
 		ProductVariant primary = requireActivePrimary(primaryVariantId);
-		List<CompatibilityRule> eligible = eligibleRules(primaryVariantId);
+		List<CompatibilityRule> eligible = eligibleRules(primaryVariantId, cart);
 		List<Long> preferredIds = eligible.stream()
 				.map(rule -> rule.getAccessoryVariant().getVariantId()).toList();
 		String strategy = RULE_STRATEGY;
 		String modelVersion = null;
 
 		if (_rankingAdapter != null && !eligible.isEmpty()) {
-			modelVersion = _rankingAdapter.modelVersion();
 			try {
+				modelVersion = _rankingAdapter.modelVersion();
 				preferredIds = rankedIds(eligible, rankingQuery(primary, cart), limit);
 				strategy = RANKING_STRATEGY;
 			} catch (RuntimeException exception) {
@@ -89,7 +89,12 @@ public class RecommendUseCase {
 		}
 
 		ProductVariant currentPrimary = requireActivePrimary(primaryVariantId);
-		List<CompatibilityRule> currentEligible = eligibleRules(primaryVariantId);
+		ShoppingCart currentCart = cart == null ? null : _cartRepository.findById(cart.getCartId());
+		if (cart != null && (currentCart == null || currentCart.findItem(primaryVariantId) == null
+				|| currentCart.getCustomer().getCustomerId() != cart.getCustomer().getCustomerId())) {
+			throw new RecommendationNotFoundException("Primary variant is no longer in the verified cart");
+		}
+		List<CompatibilityRule> currentEligible = eligibleRules(primaryVariantId, currentCart);
 		List<CompatibilityRule> finalRules = orderCurrentRules(preferredIds, currentEligible, limit);
 		RecommendationList recommendations = new RecommendationList(UUID.randomUUID(), strategy,
 				modelVersion, Instant.now(), cart == null ? null : cart.getCustomer(), currentPrimary, finalRules);
@@ -97,12 +102,16 @@ public class RecommendUseCase {
 		return recommendations;
 	}
 
-	private List<CompatibilityRule> eligibleRules(long primaryVariantId) {
+	private List<CompatibilityRule> eligibleRules(long primaryVariantId, ShoppingCart cart) {
 		Map<Long, CompatibilityRule> byAccessory = new LinkedHashMap<>();
 		for (CompatibilityRule rule : _catalogRepository.findApprovedRules(primaryVariantId)) {
 			long accessoryId = rule.getAccessoryVariant().getVariantId();
 			if (rule.hasVerifiedTechnicalEvidence()
-					&& _inventoryRepository.findSellableQuantity(accessoryId) > 0) {
+					&& _inventoryRepository.findSellableQuantity(accessoryId) > 0
+					&& (cart == null || !_catalogRepository.hasRejectedCompatibilityPair(
+							java.util.stream.Stream.concat(cart.getItems().stream()
+									.map(item -> item.getVariant().getVariantId()), java.util.stream.Stream.of(accessoryId))
+									.distinct().toList()))) {
 				byAccessory.putIfAbsent(accessoryId, rule);
 			}
 		}

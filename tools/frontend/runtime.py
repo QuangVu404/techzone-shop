@@ -9,8 +9,8 @@ OUT=ROOT/'out/frontend'
 JAVA=None
 
 def catalog():
-    tech=['--techzone.catalog.source-key=TECHAPI_CC_BY_SA_V1','--techzone.catalog.source-location=classpath:catalog-import/techapi-products-v1-snapshot.json','--techzone.catalog.approval-location=classpath:catalog-import/techapi-products-v1-approval.json']
-    cli('techapi-preview','preview',tech);cli('techapi-import','import',tech);cli('techapi-replay','import',tech)
+    crawled=['--techzone.catalog.source-key=TECHZONE_TGDD_V1',f'--techzone.catalog.source-location={(ROOT/"data/catalog/techzone-crawled-v1-snapshot.json").as_uri()}',f'--techzone.catalog.approval-location={(ROOT/"data/demo/techzone-crawled-v1-approval.json").as_uri()}']
+    cli('crawled-preview','preview',crawled);cli('crawled-import','import',crawled);cli('crawled-replay','import',crawled)
     photo=['--techzone.catalog.source-key=TECHZONE_FIXTURE_V1',f'--techzone.catalog.source-location={(ROOT/"docs/evaluation/image-demo-feed-v1.json").as_uri()}',f'--techzone.catalog.approval-location={(ROOT/"docs/evaluation/image-demo-approval-v1.json").as_uri()}']
     cli('photo-preview','preview',photo);cli('photo-import','import',photo);cli('photo-replay','import',photo)
     sql("insert into app_user(user_id,created_at,updated_at) values(900001,now(),now()); insert into staff(staff_id,employee_code) values(900001,'FRONTEND-TEST'); insert into user_account(user_id,auth_subject,account_status) values(900001,'image-demo-rights-reviewer','ACTIVE'); insert into user_account_role(user_id,role_code) values(900001,'STORE_MANAGER'); select setval('techzone_id_seq',greatest((select last_value from techzone_id_seq),900001));")

@@ -1,7 +1,11 @@
 package techzone.domain.catalog;
 
 import java.time.Instant;
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 public class CompatibilityRule {
 	private long _ruleId;
@@ -38,13 +42,38 @@ public class CompatibilityRule {
 				&& _accessoryVariant.getVariantId() == aAccessoryId;
 	}
 
-	/**
-	 * The current schema has no mandatory-spec mapping. Treat a reviewed rule plus sourced,
-	 * verified facts on both variants as the minimum technical evidence for automatic display.
-	 */
+	/** A reviewed pair is necessary; unrelated verified facts cannot satisfy its technical policy. */
 	public boolean hasVerifiedTechnicalEvidence() {
-		return _isApproved && _verifiedAt != null && !isBlank(_rationale)
-				&& hasVerifiedSpec(_primaryVariant) && hasVerifiedSpec(_accessoryVariant);
+		if (!_isApproved || _verifiedAt == null || isBlank(_rationale) || isBlank(_ruleType)
+				|| _primaryVariant == null || _accessoryVariant == null
+				|| _primaryVariant.getVariantId() == _accessoryVariant.getVariantId()) return false;
+		return switch (_ruleType.trim().toUpperCase(Locale.ROOT)) {
+			case "HID", "HID_BLUETOOTH" -> fact(_primaryVariant, "BLUETOOTH",
+					v -> v.matches("(?i)(?:bluetooth\\s*)?[1-9][0-9]*(?:\\.[0-9]+)*"))
+					&& fact(_accessoryVariant, "CONNECTOR", v -> token(v, "bluetooth"));
+			case "USB_C_DOCK" -> usbHost(true) && usbAccessory();
+			case "USB_C_PD" -> usbHost(false) && usbAccessory();
+			case "USB_C_DATA" -> isAccessoryType("Cable")
+					&& fact(_primaryVariant, "USB_DATA_CONNECTOR", CompatibilityRule::usbC)
+					&& fact(_accessoryVariant, "CABLE_CONNECTORS", "USB-C - USB-C"::equalsIgnoreCase)
+					&& fact(_accessoryVariant, "DATA_TRANSFER_SUPPORTED", "Có"::equalsIgnoreCase);
+			case "USB_C_BASIC_CHARGER" -> _primaryVariant.getProduct() instanceof Smartphone && isAccessoryType("Charger")
+					&& fact(_primaryVariant, "CONNECTOR", CompatibilityRule::usbC)
+					&& outputUsbC(_accessoryVariant)
+					&& fact(_accessoryVariant, "BASIC_OUTPUT_VOLTAGE", "5"::equals)
+					&& "V".equalsIgnoreCase(verified(_accessoryVariant, "BASIC_OUTPUT_VOLTAGE").getUnit())
+					&& watts(_accessoryVariant, "POWER_DELIVERY") != null;
+			case "USB_C_CHARGER" -> fact(_primaryVariant, "CONNECTOR", CompatibilityRule::usbC)
+					&& outputUsbC(_accessoryVariant)
+					&& watts(_primaryVariant, "CHARGING_WIRED") != null
+					&& watts(_accessoryVariant, "POWER_DELIVERY") != null
+					&& watts(_accessoryVariant, "POWER_DELIVERY")
+							.compareTo(watts(_primaryVariant, "CHARGING_WIRED")) >= 0;
+			case "MODEL_FIT" -> verified(_primaryVariant, "DEVICE_MODEL") != null
+					&& fact(_accessoryVariant, "SUPPORTED_MODEL", v -> v.equalsIgnoreCase(
+							verified(_primaryVariant, "DEVICE_MODEL").getSpecValue().trim()));
+			default -> false;
+		};
 	}
 
 	public void approve(Instant aAt) {
@@ -86,10 +115,58 @@ public class CompatibilityRule {
 		return _accessoryVariant;
 	}
 
-	private static boolean hasVerifiedSpec(ProductVariant variant) {
-		return variant.getTechnicalSpecs().stream().anyMatch(specification ->
-				specification.hasIntentionalVerification() && !isBlank(specification.getSource())
-						&& !isBlank(specification.getSpecKey()) && !isBlank(specification.getSpecValue()));
+	private boolean usbHost(boolean display) {
+		return fact(_primaryVariant, "PORTS", v -> usbC(v) && token(v, "power delivery")
+				&& (!display || token(v, "displayport")));
+	}
+
+	private boolean isAccessoryType(String type) {
+		return _accessoryVariant.getProduct() instanceof MobileAccessory accessory
+				&& type.equals(accessory.getAccessoryType());
+	}
+
+	private boolean usbAccessory() {
+		return fact(_accessoryVariant, "CONNECTOR", CompatibilityRule::usbC)
+				&& watts(_accessoryVariant, "POWER_DELIVERY") != null;
+	}
+
+	private static TechnicalSpec verified(ProductVariant variant, String key) {
+		List<TechnicalSpec> facts = variant.getTechnicalSpecs().stream()
+				.filter(s -> key.equalsIgnoreCase(s.getSpecKey().trim())).toList();
+		// Ambiguous duplicate keys and unverified source values fail closed.
+		return facts.size() == 1 && facts.getFirst().hasIntentionalVerification() ? facts.getFirst() : null;
+	}
+
+	private static boolean fact(ProductVariant variant, String key, Predicate<String> accepts) {
+		TechnicalSpec spec = verified(variant, key);
+		return spec != null && accepts.test(spec.getSpecValue().trim());
+	}
+
+	private static BigDecimal watts(ProductVariant variant, String key) {
+		TechnicalSpec spec = verified(variant, key);
+		if (spec == null || !"W".equalsIgnoreCase(spec.getUnit())
+				|| !spec.getSpecValue().matches("[0-9]{1,4}(?:\\.[0-9]{1,3})?")) return null;
+		BigDecimal value = new BigDecimal(spec.getSpecValue());
+		return value.signum() > 0 ? value : null;
+	}
+
+	private static boolean usbC(String value) {
+		return !negated(value) && value.toLowerCase(Locale.ROOT).replace('\u2011', '-').replace('\u2010', '-')
+				.matches("(?s).*\\b(?:usb[ -]?(?:type[ -]?)?c|type[ -]?c)\\b.*");
+	}
+
+	private static boolean token(String value, String token) {
+		return !negated(value) && value.toLowerCase(Locale.ROOT).contains(token);
+	}
+
+	private static boolean negated(String value) {
+		return value.toLowerCase(Locale.ROOT).matches("(?s).*\\b(?:no|not|without|unsupported|không)\\b.*");
+	}
+
+	private static boolean outputUsbC(ProductVariant variant) {
+		boolean explicitOutput = variant.getTechnicalSpecs().stream()
+				.anyMatch(s -> "OUTPUT_CONNECTOR".equalsIgnoreCase(s.getSpecKey().trim()));
+		return fact(variant, explicitOutput ? "OUTPUT_CONNECTOR" : "CONNECTOR", CompatibilityRule::usbC);
 	}
 
 	private static boolean isBlank(String value) {

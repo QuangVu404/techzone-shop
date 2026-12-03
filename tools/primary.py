@@ -203,13 +203,13 @@ class Main:
         return json.loads(self.dc('exec', '-T', role, 'python', '-c', script, name='metadata-' + role, capture=True, timeout=15).stdout)
 
     def audit_source(self):
-        source=ROOT/'data/catalog/techapi-products-v1-snapshot.json'
+        source=ROOT/'data/catalog/techzone-crawled-v1-snapshot.json'
         journal=STATE/'source-audit.json'
         signature=dict(source=sha(source),app=json.loads((STATE/'images.json').read_text('utf8'))['app']['source'])
         if journal.exists() and json.loads(journal.read_text('utf8'))==signature:
             print('Technical source audit: CURRENT (no commercial approval)',flush=True);return
         result=self.dc('run','--rm','--no-deps','app','--techzone.catalog.command=quality-report',
-            '--techzone.catalog.source-key=TECHAPI_CC_BY_SA_V1','--techzone.catalog.source-location=file:/catalog/source/techapi-products-v1-snapshot.json',
+            '--techzone.catalog.source-key=TECHZONE_TGDD_V1','--techzone.catalog.source-location=file:/catalog/source/techzone-crawled-v1-snapshot.json',
             name='catalog-quality',capture=True)
         start=result.stdout.find('{\n  "sourceKey"')
         if start<0:raise Failure('Catalog quality report missing; no data promoted')
@@ -258,10 +258,9 @@ class Main:
             for key in ('modelId', 'revision', 'recipe'):
                 if metadata[key] != lock[key]: raise Failure('Unexpected model metadata: ' + role + '/' + key)
             save(STATE / ('metadata-' + role + '.json'), metadata)
-        from startup.demo_catalog import prepare
+        from startup.demo_catalog import prepare, prepare_compatibility
         prepare(self,ROOT,STATE,save,sha)
-        from startup.catalog_details import enrich
-        enrich(self,ROOT)
+        prepare_compatibility(self,ROOT,STATE,save,sha)
         for role in ('text', 'image'):
             result = self.dc('run', '--rm', '--no-deps', 'app', '--techzone.catalog.command=check-' + role + '-vectors',
                 name='check-' + role + '-index', check=False)

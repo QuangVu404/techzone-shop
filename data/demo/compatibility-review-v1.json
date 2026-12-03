@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "purpose": "SYNTHETIC_TEST",
+  "sourceKey": "TECHZONE_TGDD_V1",
+  "reviewedBy": "demo-tech-reviewer",
+  "reviewScope": "DEMO document review of explicitly listed model connectivity; not physical certification or production approval.",
+  "facts": [
+    {
+      "sku": "TZ-CMP-5EC1B11CF6",
+      "key": "PORTS",
+      "value": "2 x Thunderbolt 4.0 (hỗ trợ USB 4, USB Type-C, DisplayPort và Power Delivery), MagSafe 3, Jack tai nghe 3.5 mm",
+      "unit": null,
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "sku": "TZ-CMP-5EC1B11CF6",
+      "key": "BLUETOOTH",
+      "value": "6",
+      "unit": null,
+      "create": true,
+      "evidence": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "sku": "TZ-CMP-127260F596",
+      "key": "PORTS",
+      "value": "Jack tai nghe 3.5 mm, MagSafe 3, 2 x Thunderbolt 4.0 (hỗ trợ USB 4, USB Type-C, DisplayPort và Power Delivery)",
+      "unit": null,
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "sku": "TZ-CMP-127260F596",
+      "key": "BLUETOOTH",
+      "value": "6",
+      "unit": null,
+      "create": true,
+      "evidence": "https://support.apple.com/en-us/126320"
+    },
+    {
+      "sku": "TZ-PHO-5B50B48FB9",
+      "key": "CONNECTOR",
+      "value": "Type-C",
+      "unit": null,
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/111831"
+    },
+    {
+      "sku": "TZ-PHO-5B50B48FB9",
+      "key": "CHARGING_WIRED",
+      "value": "20",
+      "unit": "W",
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/111831"
+    },
+    {
+      "sku": "TZ-PHO-39E4C03415",
+      "key": "CONNECTOR",
+      "value": "Type-C",
+      "unit": null,
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/111831"
+    },
+    {
+      "sku": "TZ-PHO-39E4C03415",
+      "key": "CHARGING_WIRED",
+      "value": "20",
+      "unit": "W",
+      "create": false,
+      "evidence": "https://support.apple.com/en-us/111831"
+    },
+    {
+      "sku": "TZ-MOU-2C0C01A33E",
+      "key": "CONNECTOR",
+      "value": "Bluetooth, 2.4GHz Wireless, USB-A",
+      "unit": null,
+      "create": false,
+      "evidence": "https://www.logitech.com/en-us/products/mice/mx-master-4.html"
+    },
+    {
+      "sku": "TZ-CBL-908E396DFD",
+      "key": "CONNECTOR",
+      "value": "USB-C",
+      "unit": null,
+      "create": false,
+      "evidence": "https://www.thegioididong.com/cap-dien-thoai/cap-type-c-type-c-1m-100w-xmobile-ds1706c"
+    },
+    {
+      "sku": "TZ-CBL-908E396DFD",
+      "key": "POWER_DELIVERY",
+      "value": "100",
+      "unit": "W",
+      "create": false,
+      "evidence": "https://www.thegioididong.com/cap-dien-thoai/cap-type-c-type-c-1m-100w-xmobile-ds1706c"
+    },
+    {
+      "sku": "TZ-CHG-9A9C0E6F70",
+      "key": "OUTPUT_CONNECTOR",
+      "value": "USB-C",
+      "unit": null,
+      "create": true,
+      "evidence": "https://www.apple.com/vn/shop/product/mgtu4za/a/40w-dynamic-power-adapter-with-60w-max"
+    },
+    {
+      "sku": "TZ-CHG-9A9C0E6F70",
+      "key": "POWER_DELIVERY",
+      "value": "60",
+      "unit": "W",
+      "create": false,
+      "evidence": "https://www.apple.com/vn/shop/product/mgtu4za/a/40w-dynamic-power-adapter-with-60w-max"
+    }
+  ],
+  "rules": [
+    {
+      "primarySku": "TZ-CMP-5EC1B11CF6",
+      "accessorySku": "TZ-MOU-2C0C01A33E",
+      "type": "HID_BLUETOOTH",
+      "reason": "Chuột hỗ trợ macOS và kết nối Bluetooth của máy. Ghép nối chuột qua Bluetooth."
+    },
+    {
+      "primarySku": "TZ-CMP-5EC1B11CF6",
+      "accessorySku": "TZ-CBL-908E396DFD",
+      "type": "USB_C_PD",
+      "reason": "Kết nối USB-C để sạc với củ sạc phù hợp và truyền dữ liệu USB 2.0. Cáp không hỗ trợ xuất hình hoặc tốc độ Thunderbolt."
+    },
+    {
+      "primarySku": "TZ-CMP-127260F596",
+      "accessorySku": "TZ-MOU-2C0C01A33E",
+      "type": "HID_BLUETOOTH",
+      "reason": "Chuột hỗ trợ macOS và kết nối Bluetooth của máy. Ghép nối chuột qua Bluetooth."
+    },
+    {
+      "primarySku": "TZ-CMP-127260F596",
+      "accessorySku": "TZ-CBL-908E396DFD",
+      "type": "USB_C_PD",
+      "reason": "Kết nối USB-C để sạc với củ sạc phù hợp và truyền dữ liệu USB 2.0. Cáp không hỗ trợ xuất hình hoặc tốc độ Thunderbolt."
+    },
+    {
+      "primarySku": "TZ-PHO-5B50B48FB9",
+      "accessorySku": "TZ-CHG-9A9C0E6F70",
+      "type": "USB_C_CHARGER",
+      "reason": "Sạc qua cổng USB-C với cáp USB-C bán riêng. Điện thoại tự điều tiết công suất nhận; công suất tối đa của củ sạc là 60 W."
+    },
+    {
+      "primarySku": "TZ-PHO-39E4C03415",
+      "accessorySku": "TZ-CHG-9A9C0E6F70",
+      "type": "USB_C_CHARGER",
+      "reason": "Sạc qua cổng USB-C với cáp USB-C bán riêng. Điện thoại tự điều tiết công suất nhận; công suất tối đa của củ sạc là 60 W."
+    }
+  ],
+  "revocations": [
+    {
+      "sku": "TZ-CHG-9A9C0E6F70",
+      "key": "CONNECTOR",
+      "value": "Sạc nhanh Apple Dynamic 40W - 60W MGTU4",
+      "unit": null,
+      "reason": "The collected CONNECTOR is a product title, not a technical connector fact. Retain the raw value but revoke its legacy DEMO attestation; use separately reviewed OUTPUT_CONNECTOR."
+    }
+  ]
+}

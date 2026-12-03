@@ -49,7 +49,8 @@ def main():
         def crash_recovery():
             cart=api('/api/cart').json();assert cart['status']=='OPEN'
             for item in cart['items']:assert api('/api/cart/items/'+str(item['variantId']),'DELETE').status==200
-            assert api('/api/cart/items','POST',dict(variantId=3003,quantity=1)).status==200
+            phone_vid=page.request.get(stack.url('/api/products?query=TZ-PHO-5B50B48FB9')).json()['items'][0]['variantId']
+            assert api('/api/cart/items','POST',dict(variantId=phone_vid,quantity=1)).status==200
             body=dict(recipientName=dict(displayName='Recovery Demo'),shippingContact=dict(phoneNumber='0900000001',addressLine='12 Demo',countryCode='VN'),paymentMethod='BANK_TRANSFER',expectedTotal=api('/api/cart').json()['subtotal'])
             key='demo-crash-'+str(time.time_ns());r=api('/api/checkout','POST',body,key);assert r.status==202
             oid=r.json()['orderId'];stack.check_ownership();stack.dc('kill','-s','SIGKILL','app',name='acceptance-crash')
@@ -79,7 +80,7 @@ def main():
         check('FR12 durable local inbox deduplicates across restart',notification)
         def outages():
             stack.check_ownership();stack.dc('stop','text','voice','image',name='acceptance-ai-stop')
-            keyword=page.request.get(stack.url('/api/products?query=TZ-ATLAS-16-512'));assert keyword.status==200
+            keyword=page.request.get(stack.url('/api/products?query=TZ-CMP-5EC1B11CF6'));assert keyword.status==200
             data=keyword.json();assert data['total'] is not None
             audio=page.request.post(stack.url('/api/products/search/voice/transcriptions'),multipart={'audio':dict(name='query.wav',mimeType='audio/wav',buffer=(ROOT/'docs/evaluation/voice-audio-v1/S07.wav').read_bytes())},timeout=65000)
             image=page.request.post(stack.url('/api/products/search/image'),multipart={'image':dict(name='query.jpg',mimeType='image/jpeg',buffer=(ROOT/'docs/evaluation/image-assets-v1/T_PX8.jpg').read_bytes())},timeout=65000)

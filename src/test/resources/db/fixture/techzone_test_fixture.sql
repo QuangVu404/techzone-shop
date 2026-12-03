@@ -87,7 +87,12 @@ INSERT INTO technical_spec(technical_spec_id, spec_key, spec_value, unit, source
     (4011, 'CONNECTOR', 'Bluetooth', NULL, 'Orbit demo catalogue', timestamp '2026-01-10 01:00:00', 3005),
     (4012, 'MODEL', 'Nova X', NULL, 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3006),
     (4013, 'RAM', '8', 'GB', 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3007),
-    (4014, 'STORAGE', '256', 'GB', 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3007)
+    (4014, 'STORAGE', '256', 'GB', 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3007),
+    (4015, 'PORTS', 'USB-C DisplayPort Power Delivery', NULL, 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3001),
+    (4016, 'BLUETOOTH', '5.3', NULL, 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3001),
+    (4017, 'POWER_DELIVERY', '100', 'W', 'Orbit demo catalogue', timestamp '2026-01-10 01:00:00', 3004),
+    (4018, 'DEVICE_MODEL', 'Nova X', NULL, 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3003),
+    (4019, 'SUPPORTED_MODEL', 'Nova X', NULL, 'TechZone demo catalogue', timestamp '2026-01-10 01:00:00', 3006)
 ON CONFLICT (technical_spec_id) DO NOTHING;
 
 INSERT INTO compatibility_rule(rule_id, is_approved, rule_type, rationale, verified_at, primary_variant_id, accessory_variant_id) VALUES

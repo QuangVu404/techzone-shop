@@ -209,7 +209,7 @@ class Regression:
         probes=types.ModuleType('api_probes');exec(compile((ROOT/'tools/frontend/api_probes.py').read_text('utf8'),'api_probes.py','exec'),probes.__dict__);sys.modules['api_probes']=probes
         self.suite('browser_cart_queue_test')
         for port in (18091,18092,18093):self.stop_port(port)
-        self.suite('http_fault_smoke');runtime.serve('SUCCESS','SUCCESS','false');self.suite('browser_order_cart_test');self.suite('browser_auth_modal_test');self.suite('browser_dialog_test')
+        self.suite('http_fault_smoke');runtime.serve('SUCCESS','SUCCESS','false');self.suite('browser_order_cart_test');self.suite('browser_auth_modal_test');self.suite('browser_dialog_test');self.suite('browser_uc12_test')
         self.config['completed']=True;self.save()
 
     def stop(self):
