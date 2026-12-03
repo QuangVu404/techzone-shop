@@ -35,6 +35,7 @@ CREATE TABLE product (product_id int8 NOT NULL, product_name varchar(255) NOT NU
 CREATE TABLE product_variant (variant_id int8 NOT NULL, sku varchar(255) NOT NULL UNIQUE, variant_name varchar(255) NOT NULL, price numeric(19, 2) NOT NULL, sale_price numeric(19, 2), warranty_months int4 NOT NULL, product_id int8 NOT NULL, PRIMARY KEY (variant_id));
 CREATE TABLE technical_spec (technical_spec_id int8 NOT NULL, spec_key varchar(255) NOT NULL, spec_value varchar(255) NOT NULL, unit varchar(255), source varchar(255), verified_at timestamp, variant_id int8 NOT NULL, PRIMARY KEY (technical_spec_id));
 CREATE TABLE compatibility_rule (rule_id int8 NOT NULL, is_approved bool NOT NULL, rule_type varchar(255) NOT NULL, rationale varchar(2000), verified_at timestamp, primary_variant_id int8 NOT NULL, accessory_variant_id int8 NOT NULL, PRIMARY KEY (rule_id));
+COMMENT ON TABLE compatibility_rule IS 'Reviewed SKU pairs. UC12 requires policy-specific attested facts: HID/HID_BLUETOOTH Bluetooth; USB_C_DOCK USB-C, DisplayPort, power; USB_C_PD USB-C and power; USB_C_CHARGER USB-C and sufficient W; MODEL_FIT exact reviewed fit facts. Unknown policies fail closed. Any rejected pair blocks UC08/UC12, including cart context. No compatibility is inferred from embeddings, configuration metadata or unverified source facts. USB_C_DATA requires a verified data connector and reviewed data-capable USB-C cable ends; it does not establish PD or video. USB_C_BASIC_CHARGER requires a smartphone charging connector and reviewed 5 V charger output; it does not establish maximum fast-charge speed.';
 CREATE TABLE computer (product_id int8 NOT NULL, computer_type varchar(255), form_factor varchar(255), is_workstation bool NOT NULL, PRIMARY KEY (product_id));
 COMMENT ON TABLE computer IS 'Joined subtype of product. The primary key also references product.product_id.';
 CREATE TABLE smartphone (product_id int8 NOT NULL, operating_system_family varchar(255), form_factor varchar(255), biometric_methods varchar(4000), ip_rating varchar(255), PRIMARY KEY (product_id));
@@ -53,7 +54,7 @@ CREATE TABLE rma_request (rma_id int8 NOT NULL, customer_id int8 NOT NULL, probl
 CREATE TABLE interaction_event (event_id int8 NOT NULL, variant_id int8, event_type varchar(255) NOT NULL, event_source varchar(255), search_query varchar(255), consent_scope varchar(255), occurred_at timestamp NOT NULL, customer_id int8 NOT NULL, PRIMARY KEY (event_id));
 CREATE TABLE search_request (search_request_id int8 NOT NULL, request_id char(36) NOT NULL, query_text varchar(255), filters varchar(2000), sort_by varchar(255), page int4 NOT NULL, requested_at timestamp NOT NULL, page_size int4 NOT NULL, customer_id int8, PRIMARY KEY (search_request_id));
 CREATE TABLE recommendation_list (recommendation_list_id int8 NOT NULL, request_id char(36), candidate_variant_ids varchar(4000) NOT NULL, strategy varchar(255) NOT NULL, model_version varchar(255), generated_at timestamp NOT NULL, primary_variant_id int8 NOT NULL, customer_id int8, PRIMARY KEY (recommendation_list_id));
-COMMENT ON TABLE recommendation_list IS 'Store candidate_variant_ids as JSON array text through the persistence adapter.';
+COMMENT ON TABLE recommendation_list IS 'Store candidate_variant_ids as JSON array text through the persistence adapter. The public UC12 DTO resolves productId and nullable licensed image metadata at read time; image URLs are not persisted in this list and never establish compatibility. Technical verification remains in technical_spec and its attestation; hiding UI badges does not change eligibility.';
 CREATE TABLE catalog_import_batch (batch_id int8 NOT NULL, source_key varchar(100) NOT NULL, source_location varchar(2000) NOT NULL, content_hash char(64) NOT NULL, collected_at timestamp NOT NULL, previewed_at timestamp NOT NULL, imported_at timestamp, batch_status varchar(32) NOT NULL, item_count int4 NOT NULL, add_count int4 NOT NULL, update_count int4 NOT NULL, skip_count int4 NOT NULL, review_count int4 NOT NULL, error_message varchar(2000), PRIMARY KEY (batch_id), CONSTRAINT uq_catalog_import_batch_source_hash UNIQUE (source_key, content_hash));
 COMMENT ON TABLE catalog_import_batch IS 'Durable preview and import result for one immutable source payload. Reusing source_key and content_hash reuses the same batch.';
 CREATE TABLE catalog_import_item (item_id int8 NOT NULL, batch_id int8 NOT NULL, source_item_key varchar(255), identity_key varchar(500), proposed_action varchar(32) NOT NULL, review_reason varchar(1000), approval_status varchar(32) NOT NULL, normalized_payload varchar(16000) NOT NULL, record_hash char(64) NOT NULL, imported_variant_id int8, PRIMARY KEY (item_id));
@@ -355,15 +356,13 @@ CREATE TABLE IF NOT EXISTS catalog_image_binding (
 CREATE OR REPLACE FUNCTION catalog_variant_commercially_allowed(id bigint, synthetic_profile boolean)
 RETURNS boolean LANGUAGE sql STABLE AS $$
  SELECT
- -- Legacy TechAPI records require revalidation under the current normalization policy.
  NOT EXISTS(SELECT 1 FROM catalog_variant_provenance p JOIN catalog_import_batch b ON b.batch_id=p.last_batch_id
-            WHERE p.variant_id=id AND p.source_key='TECHAPI_CC_BY_SA_V1' AND b.normalization_version<>'8B2')
+            WHERE p.variant_id=id AND p.source_key IN ('TECHZONE_TGDD_V1','TECHAPI_CC_BY_SA_V1') AND b.normalization_version<>'8B2')
  AND COALESCE(
   (SELECT d.sellable AND (d.decision='APPROVED' OR (d.decision='SYNTHETIC_TEST' AND synthetic_profile
     AND EXISTS(SELECT 1 FROM catalog_environment WHERE singleton AND environment IN ('TEST','DEMO'))))
    FROM catalog_commercial_decision d WHERE d.variant_id=id),
-  NOT EXISTS(SELECT 1 FROM catalog_variant_provenance p WHERE p.variant_id=id
-             AND p.source_key IN ('TECHAPI_CC_BY_SA_V1','TECHZONE_FIXTURE_V1')))
+  NOT EXISTS(SELECT 1 FROM catalog_variant_provenance p WHERE p.variant_id=id))
 $$;
 
 -- 8B.3: apply after governance and quality. No historical timestamp or catalog rewrite.

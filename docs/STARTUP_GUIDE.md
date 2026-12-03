@@ -27,7 +27,7 @@ Xem log: `docker compose --env-file out/demo/runtime.env -p techzone-demo logs -
 
 ## Database và catalog
 
-Launcher chỉ dùng DB marker DEMO riêng và migration journal có hash. Database mới nạp [SQL chuẩn](reference/TechZone_PostgreSQL.sql); database cũ áp bốn migration theo thứ tự tên trong [migrations](migrations/), kiểm checksum và journal. Không áp lại seed theo cách reset tồn. DB cũ thiếu journal/khác marker bị từ chối; cần review trước khi nhận quản lý.
+Launcher chỉ dùng DB marker DEMO riêng và migration journal có hash. Database mới nạp [SQL chuẩn](reference/TechZone_PostgreSQL.sql); database cũ áp các migration theo thứ tự tên trong [migrations](migrations/), kiểm checksum và journal. Không áp lại seed theo cách reset tồn. DB cũ thiếu journal/khác marker bị từ chối; cần review trước khi nhận quản lý.
 
 Catalog cố định ở `data/catalog/`, dữ liệu trình diễn/rights ở `data/demo/`, corpus ở `docs/evaluation/`. Launcher import/replay lần đầu rồi bổ sung đúng manifest pinned; không crawl lại Internet mỗi lần start. Chi tiết [catalog](CATALOG_GOVERNANCE.md).
 
@@ -49,7 +49,7 @@ Rebuild ghi nguyên tử, giữ bản trước khi lỗi. Startup tự kiểm v�
 - Download/SHA lỗi: kiểm mạng/đĩa/log, chạy lại; không tải lại model hợp lệ.
 - AI worker lỗi: xem log và RAM. E5 lỗi fallback keyword; ASR/image lỗi giữ tìm văn bản. Index stale/missing được launcher kiểm/rebuild.
 - Seed/hash conflict: không sửa journal để ép import; review thay đổi dữ liệu/migration. Không xóa volume để che lỗi.
-- UC12: dùng Atlas14 + Orbit Dock hoặc NovaX + Case; chỉ rule/evidence hợp lệ mới xuất hiện.
+- UC12: toàn bộ 150 SKU máy tính/điện thoại có cặp được review; thử Asus Vivobook, Dell 15, SingPC, MacBook Neo/Air hoặc bất kỳ điện thoại. Gợi ý phân biệt cáp dữ liệu, Bluetooth và sạc điện thoại cơ bản; không tự cam kết xuất hình, sạc laptop hoặc tốc độ sạc nhanh. Review v1/v2 được áp nối tiếp với journal độc lập, giữ dữ liệu mua hàng.
 - Checkout: dùng một trong ba phương thức local; chờ SD09 vài giây, order CONFIRMED rồi FR12 vào inbox. Không chuyển tiền thật hoặc cần email provider.
 - Giữ lại private recovery data/cấu hình của volume cũ trong `out/retained-data/`; chúng không tham gia startup.
 

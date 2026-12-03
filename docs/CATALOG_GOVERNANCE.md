@@ -2,53 +2,51 @@
 
 ## Nguồn và phạm vi hiện hành
 
-Pipeline: crawl → snapshot → normalize → preview → review/approval manifest → import/replay → refresh TEXT/IMAGE → vector build. TechAPI cung cấp thông số; TechZone quản lý SKU, giá, tồn, bảo hành, active/commercial decision và compatibility. Source không tự tạo tồn hoặc rule.
+Pipeline: crawl (`tools/crawl_catalog.py`) → snapshot JSON (`schemaVersion: "1"`) → normalize (`CatalogImportNormalizer` v`8B2`) → preview → approval manifest → import/replay (`CatalogImportUseCase`) → import raster manifest (`LicensedCatalogImageImportService`) → refresh `TEXT`/`IMAGE` → build vector (`E5`/`SigLIP`).
 
-Snapshot tại `data/catalog/` có400record; identity gốc và revision `e7332b9dcbc7de2b094620dd4c6c20d254c77b6f` được giữ. 198 cấu hình chuẩn hóa (92 Computer/8 Smartphone/98 Peripheral),202REVIEW; watch/category chưa chốt không tự biến thành MobileAccessory. Catalog DEMO tổng215SKU/214active (198nguồn +7business gồm1inactive +10photo),208Product hiển thị.
+Snapshot hiện hành tại `data/catalog/techzone-crawled-v1-snapshot.json` (`sourceKey = TECHZONE_TGDD_V1`) chứa **292 SKU** thu thập thực tế từ `thegioididong.com`, đạt 100% trường thông số bắt buộc và thuộc tính subtype trên cả 4 danh mục:
 
-Catalog có4619technical_spec,2617ô core theo214SKU. Trong đó stage specifications thêm1276fact:1238cấu hình nội bộ và38quan sát modelApple. Đủ trường để trình diễn không đồng nghĩa tất cả là thông số hãng đúng từng SKU. Không đưa cấu hình nội bộ vào attestation. Quan sát hãng có điều kiện đo/model/source riêng; không suy upstream verified=true thành xác minh.
+- `Computer` (`Laptop`): 75 SKU (`CPU`, `RAM`, `STORAGE`, `DISPLAY_SIZE`, `DISPLAY_RESOLUTION`, `OS`, `WEIGHT`, cùng `GPU`, `PANEL_TYPE`, `REFRESH_RATE`, `BATTERY`, `PORTS`; subtype `computerType`, `formFactor`, `workstation`).
+- `Smartphone`: 75 SKU (`SOC`, `RAM`, `STORAGE`, `DISPLAY_SIZE`, `DISPLAY_RESOLUTION`, `OS`, `BATTERY`, `CAMERA_REAR`, `CAMERA_FRONT`, `WEIGHT`, cùng `PANEL_TYPE`, `REFRESH_RATE`, `IP_RATING`; subtype `operatingSystemFamily`, `formFactor`, `biometricMethods`, `ipRating`).
+- `Peripheral` (`Monitor`, `Mouse`, `Keyboard`): 82 SKU (40 màn hình đủ `DISPLAY_SIZE`, `DISPLAY_RESOLUTION`, `REFRESH_RATE`, `PANEL_TYPE`, `PORTS`, `RESPONSE_TIME`; 22 chuột và 20 bàn phím đủ `CONNECTOR`, `DPI`/`SWITCH_TYPE`; subtype `peripheralType`, `connectionTypes`).
+- `MobileAccessory` (`PowerBank`, `Charger`, `Cable`): 60 SKU (22 pin dự phòng, 20 củ sạc nhanh, 18 cáp sạc/dữ liệu đủ `MODEL`, `CONNECTOR`, `BATTERY`/`POWER_DELIVERY`; subtype `accessoryType`, `materials`).
 
-Giữ nguyên byte các snapshot/approval/rights/manifests tại `data/` và corpus `docs/evaluation/` vì bootstrap/checksum/identity phụ thuộc chúng. Có11raster có quyền/9Product/14SKU,200SKU chỉ illustration. Minh họa không vào image embedding.
+Catalog `DEMO` chứa **100% sản phẩm từ `thegioididong.com`** (**292 SKU hoạt động**, không pha trộn sản phẩm giả lập hay dữ liệu ngoài TGDD). Toàn bộ 292 SKU hiển thị đều có `sourceUrl` trỏ trực tiếp tới trang sản phẩm gốc trên `thegioididong.com` và có ảnh sản phẩm raster riêng đã kiểm mã băm SHA-256 (292 asset ảnh độc nhất trong `data/demo/crawled-images/`).
 
-## Thu thập và nghiên cứu
+## Công cụ thu thập và chuẩn bị ảnh
 
-- [crawl-techapi-catalog.ps1](../tools/crawl-techapi-catalog.ps1) tải snapshot có revision/hash; default ghi `out/catalog-crawl/`, không ghi đè source đã import. Identity dùng [techapi-source-identity.ps1](../tools/techapi-source-identity.ps1).
-- [catalog_research.py](../tools/catalog_research.py) là CLI read-only: refresh source/so sánh, metadata discovery Commons; dừng ngay429. Xem `python tools/catalog_research.py --help`. Không approve/import/tự chọn option tạo SKU hoặc crawl ảnh chưa có quyền.
-- `tools/image/prepare_corpus.py` thu thập corpus có license; `generate-catalog-image-fixture.py` tạo fixture kiểm thử, không dùng để tuyên bố chất lượng ảnh production.
-- [new-techapi-review-manifest.ps1](../tools/new-techapi-review-manifest.ps1) sinh template approval độc lập, mặc định PRODUCTION với approved=false; reviewer tự quyết định, không tự duyệt thương mại. [audit-techapi-catalog.sql](../tools/audit-techapi-catalog.sql) kiểm tra chỉ đọc.
+- [crawl_catalog.py](../tools/crawl_catalog.py) thu thập dữ liệu JSON-LD (`Product` / `ProductGroup`) và ảnh sản phẩm từ `thegioididong.com`, lọc nghiêm ngặt các mặt hàng đủ 100% trường bắt buộc theo danh mục, quy đổi `RAM`/`STORAGE` về `GB` thập phân, `WEIGHT` về `G`, chuẩn hóa ảnh về JPEG RGB ≤ 960 px và ghi biên nhận SHA-256 kèm `sourceUrl`/`collectedAt` vào `data/demo/crawled-images/`.
+- [acquire_catalog.py](../tools/image/acquire_catalog.py) hỗ trợ tải lại hoặc đóng gói manifest ảnh tham chiếu `SOURCE-REFERENCE` (`reviewedBy = AUTO_WEB_IMAGE_IMPORT`, `purpose = SYNTHETIC_TEST`, chỉ cho phép trong môi trường `DEMO`).
+- [prepare_corpus.py](../tools/image/prepare_corpus.py) quản lý bộ dữ liệu đánh giá độc lập `COMMONS_PRODUCT_PHOTOS_V1` từ Wikimedia Commons dùng cho hiệu chuẩn và đo kiểm `SD11`.
 
-## Bootstrap và enrichment
+## Bootstrap, preview, import và commercial gate
 
-`tools/startup/demo_catalog.py` nạp DEMO có journal; `catalog_details.py` bổ sung nested/nguồn hãng và sửa đúng7fact Kensington sai có review; `catalog_specifications.py` bổ sung bộ trường core từ manifest pinned. Chỉ database DEMO, đúngsource/SKU/model/batch/hash/value/unit; conflict rollback. Không reset stock/order/cart/approval, không sửa fact verified/attested hoặc tự gán verified_at. Timestamp correction ảnh chỉ đúngasset/hash/receipt đã chốt.
+`tools/startup/demo_catalog.py` khởi tạo catalog `DEMO` có đối chiếu chữ ký SHA-256 (`out/demo/demo-catalog.json`): nạp tài khoản/giỏ hàng mẫu (`business-seed.sql`), chạy `preview` → `import` → `import` (kiểm chứng replay idempotent) duy nhất cho nguồn `TECHZONE_TGDD_V1`, khởi tạo tồn kho `DEMO-LOCAL` (50 đơn vị/SKU), ghi nhận đối chiếu kỹ thuật của `TECHNICIAN` và quy tắc tương thích thực tế giữa các thiết bị TGDD (`MacBook Air M5` ↔ `Logitech MX Master 4` / `Cáp Type-C 100W Xmobile`, `iPhone 15` ↔ `Sạc nhanh Apple MGTU4`), nạp manifest ảnh `crawled-image-manifest.json` rồi `refresh-index`. Các lần chạy `start` tiếp theo giữ nguyên giỏ hàng, đơn hàng và tồn kho đã tiêu thụ.
 
-Nguồn giá/tồn/approval demo là `data/demo/`; inventory mới50/SKU cho fixture này, không suy từ crawl. Fixture Atlas/Dock/Nova có tồn/rule riêng phục vụ UC08/UC12. Chạy lại không reset tồn đã tiêu thụ. Journal đổi cần review, không ép chạy lại seed.
+Batch import bất biến theo `(source_key, content_hash, normalization_version)`. `CatalogImportRepository` đồng bộ trực tiếp các thuộc tính subtype (`computer`, `smartphone`, `peripheral`, `mobile_accessory`) từ `sourceMetadata` ngay trong giao dịch import. Hàm SQL `catalog_variant_commercially_allowed` đảm bảo mọi biến thể có `catalog_variant_provenance` đều bắt buộc phải có quyết định trong `catalog_commercial_decision`: `SYNTHETIC_TEST` chỉ hiển thị khi cả Spring profile và `catalog_environment` là `TEST`/`DEMO`; môi trường `PRODUCTION` bắt buộc quyết định `APPROVED` từ `SALES_STAFF` hoặc `STORE_MANAGER`.
 
-## Preview, import và gate
-
-Batch bất biến theo sourceKey/hash/normalizerVersion. Preview đồng thời lấy advisory transaction lock trước lookup/insert để cùng batchId; không query lại transaction đã aborted. Import khóa batch, kiểm live state/reviewer/manifest rồi ghi catalog+provenance một transaction. Product identity tách configuration/variant; category/subtype đổi hoặc conflict đi REVIEW. Replay không nhân đôi ID/dữ liệu.
-
-SYNTHETIC_TEST chỉ khi cả profile và DB là TEST/DEMO; production cần approval độc lập/sellable. Gate áp theovariant ở search/detail/compare/cart/checkout/UC12/index; không tắt product cha để che mộtSKU, không đổi lịch sửorder. Attribution/source/license giữ trong API/UI, không đưa vào dense content.
-
-CLI trên stack đã quản lý:
+CLI quản trị trên stack đang chạy:
 
 ```sh
-python tools/primary.py catalog --command preview --property techzone.catalog.source-key=TECHAPI_CC_BY_SA_V1 --property techzone.catalog.source-location=file:/catalog/source/techapi-products-v1-snapshot.json
-python tools/primary.py catalog --command import --property techzone.catalog.source-key=TECHAPI_CC_BY_SA_V1 --property techzone.catalog.source-location=file:/catalog/source/techapi-products-v1-snapshot.json --property techzone.catalog.approval-location=file:/catalog/demo/techapi-approval.json
+python tools/primary.py catalog --command preview --property techzone.catalog.source-key=TECHZONE_TGDD_V1 --property techzone.catalog.source-location=file:/catalog/source/techzone-crawled-v1-snapshot.json
+python tools/primary.py catalog --command import --property techzone.catalog.source-key=TECHZONE_TGDD_V1 --property techzone.catalog.source-location=file:/catalog/source/techzone-crawled-v1-snapshot.json --property techzone.catalog.approval-location=file:/catalog/demo/techzone-crawled-v1-approval.json
 python tools/primary.py catalog --command refresh-index
 ```
 
-`approve-commerce` cho batch IMPORTED và manifest PRODUCTION đúng source/hash/reviewer; không tự đổi inventory/compatibility/verification. `verify-spec` yêu cầu spec-id/expected-value/expected-unit/reviewer/evidence, timestamp server và biên bản khớp facts hiện hành. Đây là CLI tin cậy, không HTTP public.
+## Xác minh kỹ thuật và kiểm chứng
 
-## Xác minh kỹ thuật và ảnh
+`collected_at` là thời điểm thu thập nguồn; mọi thông số từ `TECHZONE_TGDD_V1` và `TECHZONE_FIXTURE_V1` luôn được nạp với `verified_at = NULL` và chỉ được coi là xác minh kỹ thuật khi có bản ghi đối chiếu của `TECHNICIAN` trong `technical_spec_verification`. Bảng chi tiết và so sánh chỉ hiển thị giá trị/đơn vị, “Chưa rõ” khi thiếu dữ liệu. Không hiển thị các nhãn xác minh, nguồn lặp theo từng thông số hoặc mục nguồn/thời gian thu thập trong chi tiết; provenance và cờ `verified` vẫn được lưu và trả qua API để kiểm tra UC12. Ghi công theo giấy phép ảnh/dữ liệu vẫn được giữ khi áp dụng.
 
-collected_at thuộc provenance; verified_at không được lấy từ thời điểmcrawl. Domain/API/UC12/TEXT dùng cùng điều kiện: key/value/source không rỗng hoặc Unicode whitespace, timestamp và evidence/attestation hợp lệ; feed cần đúngspec/value/unit/source. Known khác verified. UI giữ “Có thông tin” cho known/nonverified và “Đã xác minh” cho verified, không tự xác nhận cấu hình nội bộ.
+[remediate-techapi-verification.sql](../tools/remediate-techapi-verification.sql) là script phục hồi có kiểm soát (được kiểm thử tự động trong `CatalogImportPipelineIT`): chỉ xóa `verified_at` khi có bản ghi `catalog_verified_at_correction` hợp lệ và chưa có attestation kỹ thuật.
 
-LicensedCatalogImages chỉ nhận raster cóhash/mapping/source/license/reviewer; ảnh model dùng chungSKU không là evidence cấu hình. IMAGE manifest không lấy URLlegacy hoặc illustration. Catalog/query dùng cùng SigLIP; quy trình ở [AI_DESIGN](AI_DESIGN.md).
+Các công cụ kiểm tra độ đầy đủ của catalog trên stack thật: `tools/catalog_information_check.py`, `tools/catalog_specification_check.py` và `tools/catalog_specification_browser_check.py` (ghi bằng chứng vào thư mục mới dưới `out/reports/`).
 
-## Schema và kiểm tra
+## Dữ liệu UC12 đã đối chiếu
 
-SQL chuẩn46bảng/333cột/58FK;36ORM domain. Bốn [migration](migrations/) theo thứ tự tên, không đổi byte hoặc reapply governance sau quality để hạpolicy. `techapi-legacy-synthetic.csv` phục vụ audit nguồn lịch sử, vẫn cần cho toolaudit. Không bulk đổi timestamp/môi trường dữ liệu cũ. Dùng PostgreSQL độc lập theo [TESTING](TESTING.md).
+`data/demo/compatibility-review-v1.json` giữ nguyên 13 thông số và 6 cặp review ban đầu. `compatibility-review-v2.json` bổ sung 364 fact được đối chiếu và 570 cặp cụ thể; tổng **576 cặp, phủ 150/150 SKU Computer/Smartphone**, mỗi SKU có 2–5 phụ kiện. Chỉ áp trong DEMO với tài khoản TECHNICIAN đang hoạt động; đây là review tài liệu, không phải chứng nhận kiểm tra phần cứng thực tế hoặc phê duyệt production. Nguồn gốc v1: [Apple MacBook Air M5](https://support.apple.com/en-us/126320), [iPhone 15](https://support.apple.com/en-us/111831), [Logitech MX Master 4](https://www.logitech.com/en-us/products/mice/mx-master-4.html), [Apple MGTU4](https://www.apple.com/vn/shop/product/mgtu4za/a/40w-dynamic-power-adapter-with-60w-max), [cáp Xmobile DS1706C](https://www.thegioididong.com/cap-dien-thoai/cap-type-c-type-c-1m-100w-xmobile-ds1706c).
 
-[remediate-techapi-verification.sql](../tools/remediate-techapi-verification.sql) là công cụ recovery vẫn được regression test: chỉ clear timestamp của ID có hồ sơ `catalog_verified_at_correction` với reviewer ACTIVE đúng role, đầy đủ expected fields còn khớp và chưa có intentional attestation. Không có allowlist thì không đổi dòng nào; applied_at lưu vết, chạy lặp không áp lại. Không dùng nó như migration tự động hoặc sửa hàng loạt.
+V2 lưu định danh, URL cuối, SHA-256 và các trường quan sát từ 155 trang công bố đọc lại, cùng phạm vi đối chiếu từng cặp. Kết hợp thông tin cổng/Bluetooth từng SKU với tài liệu [USB-IF](https://www.usb.org/sites/default/files/usb_type-c_language_product_and_packaging_guidelines_20230320.pdf), [Intel Thunderbolt/USB-C](https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/thunderbolt-4-vs-usb-c.html), [Logitech K380s](https://support.logi.com/hc/en-001/articles/16170851777047-Getting-Started-Pebble-Keys-2-K380s), [Samsung EP-T2510](https://www.samsung.com/uk/mobile-accessories/25w-power-adapter-black-ep-t2510nbeggb/) và bảng đầu vào/đầu ra của hai cáp Xmobile. Chỉ gán các khả năng đã đối chiếu; không đổi trạng thái toàn bộ thông số crawl. Cổng Type-C chỉ truyền dữ liệu không được xem là Power Delivery; sạc Samsung 5 V cơ bản không đồng nghĩa sạc nhanh tối đa của OPPO/Xiaomi/vivo.
 
-`catalog_information_check.py`, `catalog_specification_check.py`, `catalog_specification_browser_check.py` kiểm completeness/API/UI; `demo_reproduction_test.py` xác minh DB/index mới, replay và invariant, không mua vàoDB đang sử dụng. Output dưới `out/reports/`.
+Launcher áp mỗi phiên bản review trong một transaction, kiểm giá trị/đơn vị/nguồn live khớp manifest; fact mới còn phải khớp guard thông số gốc dưới khóa variant. Giữ snapshot crawl và timestamp đã xác minh hiện có, không tự sửa CONNECTOR lỗi thu thập thành dữ liệu đã xác minh. Hai journal `out/demo/compatibility-review.json` và `compatibility-review-v2.json` độc lập seed catalog; DB hiện hữu giữ v1 rồi áp bổ sung v2, không đặt lại tồn/giỏ/đơn hoặc nới quy tắc từ chối. Review thay đổi cần phiên bản/migration được đối chiếu rõ ràng. Trường hợp không có cặp phù hợp trong 142 SKU màn hình/phụ kiện còn lại trả rỗng và ẩn khối rỗng ở chi tiết.
+
+Ngoại lệ thu hồi được khai báo chính xác trong `revocations`: CONNECTOR của MGTU4 chứa tên sản phẩm đã được seed cũ đánh dấu xác minh sai. Chỉ thu hồi khi SKU/key/value/unit/source và biên bản của `demo-tech-reviewer` khớp; lưu đầy đủ timestamp và biên bản trước đó vào `catalog_verified_at_correction` rồi xóa nhãn xác minh. Không đổi giá trị crawl hoặc dịch timestamp lịch sử.

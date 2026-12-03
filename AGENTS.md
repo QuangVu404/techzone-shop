@@ -14,14 +14,14 @@ Chỉ một source tại gốc repo, một Compose mặc định `techzone-demo`
 - SD09 bounded batch/per-order isolation/advisory lock. FR12 outbox atomic với CONFIRMED; gửi sau commit, key cố định, retry lỗi tạm thời; INVALID_RECIPIENT terminal, không tự đổi recipient lịch sử.
 - Compatibility có bất kỳ rule từ chối thì chặn cả UC08/UC12. Không suy compatibility hoặc verification từ embedding, ảnh, dữ liệu cấu hình hoặc upstream verified flag.
 - UC01 candidate → live catalog → active/commercial gate và mọi hard filter → exact SKU/RRF/stable page. Capped pool total=null. Non-relevance và fallback giữ keyword. Không giữ DB transaction qua encoder/gateway.
-- ASR chỉ trả transcript để sửa/xác nhận, rồi dùng GET UC01. Image chỉ dùng licensed raster, index riêng, lỗi index/encoder503 khác no-match200. Dọn query temp, không lưu/log raw media.
+- ASR chỉ trả transcript để sửa/xác nhận, rồi dùng GET UC01. Image chỉ dùng raster đã kiểm SHA-256 trong chỉ mục riêng (`SOURCE-REFERENCE` cho môi trường DEMO hoặc CC/owned đã duyệt), lỗi index/encoder 503 khác no-match 200. Dọn query temp, không lưu/log raw media.
 - UI text-safe, same-origin API, cart mutation queue/identity guard; giữ key+payload khi retry checkout, không tự tính trạng thái thanh toán hoặc đặt badge giỏ theo order cũ.
 
 ## Dữ liệu và vận hành
 
-Giữ snapshot/approval/identity/provenance, 202 REVIEW và commercial gate. Các enrichment pinned DEMO-only ở `tools/startup/` chỉ áp đúng manifest/ID/hash; conflict rollback. Không sửa stock/order/approval hoặc tự đặt verified_at. Dữ liệu có 214 SKU hoạt động, gồm cấu hình nội bộ phục vụ đồ án; quan sát nguồn và attestation vẫn phân biệt.
+Giữ snapshot/approval/identity/provenance và commercial gate (`SYNTHETIC_TEST` chỉ mở trong TEST/DEMO; production đòi `APPROVED`). 100% sản phẩm trong môi trường DEMO được thu thập thực tế từ `thegioididong.com` (`sourceKey = TECHZONE_TGDD_V1` qua `tools/crawl_catalog.py`), gồm **292 SKU** hoạt động thuộc đủ 4 danh mục (`Computer`: 75, `Smartphone`: 75, `Peripheral`: 82, `MobileAccessory`: 60) kèm 292 ảnh raster chuẩn hóa JPEG. Mọi SKU đều đủ 100% thông số bắt buộc và thuộc tính subtype; thông số thu thập tự động giữ trạng thái unverified (`verified_at = NULL`), tách biệt với các thông số được `TECHNICIAN` đối chiếu xác minh cho quy tắc tương thích (`UC12`).
 
-Không xóa `out/demo`, `out/models`, volume DB hoặc private recovery state khi dọn artifact. Không global Docker prune, không chạm dữ liệu development/production. Chỉ quản lý container có ownership đúng. Không in secret trong settings/runtime.env. Không tạo ZIP hoặc source thứ hai nếu không được yêu cầu.
+Không xóa `out/demo`, `out/models`, volume DB hoặc private recovery state khi dọn artifact thường ngày. Không global Docker prune, không chạm dữ liệu development/production. Chỉ quản lý container có ownership đúng. Không in secret trong settings/runtime.env. Không tạo ZIP hoặc source thứ hai nếu không được yêu cầu.
 
 Tài liệu hiện hành được gộp theo chủ đề; không tái tạo báo cáo giai đoạn. Kết quả kiểm thử sinh ở `out/reports/`, không dùng kết quả cũ thay chạy mới. Khi đổi contract, đồng bộ tài liệu/VPP/SQL và browser regression tương ứng.
 

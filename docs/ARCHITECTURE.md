@@ -29,6 +29,8 @@ Nguồn [Report](reference/TechZone_Report.docx), mục 4.4.1, 4.4.4, 4.4.5 và 
 
 UC01 đi qua `SearchController.searchProducts → SearchUseCase.executePage → CatalogRepository` để đếm và phân trang theo cùng bộ lọc. UC01 hiện bổ sung ứng viên ngữ nghĩa qua `VectorIndex` và đọc lại qua `CatalogSearchReader`/catalog hiện hành. UC02 dùng dữ liệu biến thể của catalog để so sánh. UC12 xác minh cặp được duyệt và tồn trước và sau ranking. Backend xác thực owner nếu gọi với ngữ cảnh giỏ. Chữ ký công khai dùng SKU chính và limit. Với `context=cart`, dùng overload nhận cart ID lấy từ principal đã xác thực. Hai chữ ký chia sẻ cùng bước kiểm tra tương thích và tồn. Xem [AI_DESIGN.md](AI_DESIGN.md).
 
+Sau UC12, Presentation ghép `productId` và ảnh vào DTO qua `CatalogDisplayReader.readImages`/`CatalogDisplayRepository.images`, chỉ cho tập SKU đã đủ điều kiện. Kho ảnh kiểm môi trường/quyền và hash trước khi trả metadata. Browser dùng URL ảnh local đã duyệt; bấm ảnh/tên gọi lại API chi tiết bằng productId/variantId của backend. Không dùng ảnh hoặc việc ẩn badge xác minh để thay đổi eligibility.
+
 ### Đầu vào ảnh và giọng nói trong UC01
 
 Giọng nói bổ sung một adapter ASR ở infrastructure. Presentation cho khách chỉnh bản chép lời rồi dùng lại API tìm kiếm. Ảnh dùng adapter trích đặc trưng và chỉ mục ảnh riêng ở infrastructure. Application lấy ID ứng viên rồi kiểm tra trạng thái sản phẩm cha và bộ lọc hiện hành qua catalog. Xử lý media và truy vấn chỉ mục diễn ra ngoài transaction catalog. Security hiện mở GET catalog và hai POST `/api/products/search/voice/transcriptions`, `/api/products/search/image`; các API giỏ/checkout/order vẫn yêu cầu principal hợp lệ. [Hợp đồng thiết kế và nghiệm thu](AI_DESIGN.md#7-api-trạng-thái-và-nghiệm-thu).

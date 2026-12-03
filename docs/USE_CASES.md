@@ -107,6 +107,24 @@ Nguồn [Report](reference/TechZone_Report.docx), mục 2.4.1, 4.4.2.3, 4.4.2.4,
 
 API công khai gọi `recommend(primaryVariantId, limit)` và đường đọc catalog. Với `context=cart`, backend xác thực owner, tìm giỏ hiện tại theo principal và gọi overload có `cartId`. SKU chính phải có trong giỏ đã xác minh. Hai nhánh yêu cầu SKU chính có sản phẩm cha đang hoạt động. Phụ kiện gợi ý cũng phải có sản phẩm cha hoạt động và tồn bán được dương. [Hình 7D — Activity](diagrams/Fig-07D-UC12-Recommendation.png) · [Hình 15 — SD02](diagrams/Fig-15-SD02-Recommendations.png).
 
+`CompatibilityRule.hasVerifiedTechnicalEvidence` áp chính sách theo `rule_type`; chỉ thông số có attestation khớp giá trị/đơn vị/nguồn/thời điểm mới được xét. Quy tắc lạ, bằng chứng thiếu hoặc trùng khóa không được gợi ý. Quy tắc duyệt cặp vẫn bắt buộc, không tự tạo cặp từ việc khớp thông số.
+
+| Loại quy tắc | Bằng chứng bắt buộc đã xác minh |
+| --- | --- |
+| `HID`, `HID_BLUETOOTH` | `BLUETOOTH` của thiết bị chính có phiên bản hợp lệ; `CONNECTOR` của phụ kiện có Bluetooth |
+| `USB_C_PD` | `PORTS` thiết bị chính có USB-C và Power Delivery; `CONNECTOR` phụ kiện là USB-C; `POWER_DELIVERY` phụ kiện dương, đơn vị W |
+| `USB_C_DATA` | `USB_DATA_CONNECTOR` chính là USB-C; phụ kiện subtype Cable có `CABLE_CONNECTORS=USB-C - USB-C` và `DATA_TRANSFER_SUPPORTED=Có`. Không yêu cầu hoặc suy ra Power Delivery/xuất hình |
+| `USB_C_BASIC_CHARGER` | Chính là Smartphone với `CONNECTOR` USB-C; phụ kiện subtype Charger có đầu ra USB-C, `BASIC_OUTPUT_VOLTAGE=5` V và `POWER_DELIVERY` dương theo W. Chỉ kết luận sạc cơ bản; không cam kết tốc độ sạc nhanh tối đa |
+| `USB_C_DOCK` | Như `USB_C_PD`, thêm DisplayPort trong `PORTS` thiết bị chính |
+| `USB_C_CHARGER` | `CONNECTOR` thiết bị chính và `OUTPUT_CONNECTOR` hoặc `CONNECTOR` phụ kiện là USB-C; `CHARGING_WIRED` chính và `POWER_DELIVERY` phụ kiện dương theo W, công suất phụ kiện đủ mức yêu cầu đã duyệt |
+| `MODEL_FIT` | `DEVICE_MODEL` chính khớp chính xác `SUPPORTED_MODEL` phụ kiện; không dùng metadata `MODEL` |
+
+Trong ngữ cảnh giỏ, loại phụ kiện có bất kỳ cặp từ chối với món đang có trong giỏ. Sau ranking, tải lại giỏ, kiểm SKU chính còn thuộc giỏ và kiểm lại bằng chứng/tồn/quy tắc. Ranking bị tắt hoặc lỗi cả bước đọc phiên bản model đều trở về thứ tự rule ổn định. UI chống phản hồi gợi ý cũ khi đổi SKU và chỉ gửi một lần khi bấm liên tiếp nút thêm; giỏ khóa không cho thêm.
+
+UC12 public trả danh sách rỗng khi chưa có cặp đủ điều kiện; UI chi tiết ẩn cả khối gợi ý rỗng, hiện lại khi chuyển sang SKU có gợi ý. Ngữ cảnh giỏ vẫn hiển thị thông báo khi tập đủ điều kiện rỗng. Các API lỗi vẫn hiển thị lỗi để khách biết cần thử lại. Độ phủ DEMO được kiểm riêng: mọi SKU Computer/Smartphone có ít nhất hai phụ kiện; không ép gợi ý cho màn hình/phụ kiện khi catalog không có món bổ sung được đối chiếu.
+
+Mỗi item UC12 có `productId` và `image` (nullable) để hiển thị ảnh và mở chi tiết đúng `variantId`. `CatalogDisplayReader.readImages` lấy metadata qua kho ảnh hiện hành, giữ kiểm quyền theo môi trường và SHA-256; thiếu/không hợp lệ trả `image=null`, không lấy `product.image_url` cũ. Metadata ảnh giữ `variantId`, `imageUrl`, `sha256`, `sourceUrl`, `license`, `licenseUrl`, `attribution`. Ảnh và tên gợi ý ở cả chi tiết/giỏ mở khung chi tiết hiện có, chọn đúng SKU và cuộn lên đầu; thao tác xem không sửa giỏ. Bảng chi tiết/so sánh không hiển thị badge xác minh; API và điều kiện UC12 vẫn giữ nguyên cờ/bằng chứng kỹ thuật.
+
 Với thông số từ TechAPI/feed fixture, timestamp cũ chỉ được coi là bằng chứng khi có `technical_spec_verification` khớp nội dung hiện hành. Quy trình xác minh kiểm tra TECHNICIAN/STORE_MANAGER ACTIVE và lưu thời điểm máy chủ. Attribution hoặc CC BY-SA không tự thỏa điều kiện xác minh. SKU còn chờ duyệt thương mại hoặc synthetic ở production bị loại khỏi catalog/giỏ/checkout/index. [Quy trình và nghiệm thu](CATALOG_GOVERNANCE.md).
 
 8B.2 giữ thông số chưa xác minh ở trạng thái đó; metadata nguồn, giấy phép, MODEL và danh sách tùy chọn dung lượng không làm bằng chứng kỹ thuật của SKU. UC02 vẫn hiển thị các giá trị nguồn có sẵn, có cờ `verified`, và trả “Chưa rõ”/`known=false` cho ô thiếu hoặc rỗng. Không suy ra compatibility từ SKU hoặc ảnh. Watch, Renewed/Used chưa có policy, cấu hình thiếu, đổi model/category đều đi REVIEW. Ảnh được duyệt quyền riêng, chỉ dùng làm đại diện; image index loại dữ liệu chưa có quyền hoặc file mất/hỏng. [Chi tiết 8B.2](CATALOG_GOVERNANCE.md).

@@ -7,7 +7,7 @@
 - [SQL PostgreSQL](reference/TechZone_PostgreSQL.sql), [migrations](migrations/): schema thực; CHECK/function/trigger/index lấy SQL làm chuẩn.
 - [Java](../src/main/java/), [Architecture](ARCHITECTURE.md), [Use cases](USE_CASES.md): implementation và hợp đồng chi tiết.
 
-Class Analysis24 khái niệm, Class Design36ORM, native115typeJava/13enum/58literal và implementation164file production là các mức khác nhau. 49helper viết tay không phải tất cả được formalmodel; future-use-case stubs ngoài coding được giữ. Không tuyên bố mọi chữ ký/nhánh đã được chứng minh bằng kiểm đếm tên.
+Class Analysis 24 khái niệm, Class Design 36 ORM, native 115 type Java / 13 enum / 58 literal và implementation 163 file production là các mức khác nhau. 48 helper viết tay không phải tất cả được formal model; future-use-case stubs ngoài coding được giữ. Không tuyên bố mọi chữ ký/nhánh đã được chứng minh bằng kiểm đếm tên.
 
 ERD nghiệp vụ33bảng/45FK +catalog12bảng/12FK +confirmation outbox1bảng/1FK =46bảng/333cột/58FK. Mô hình ORM là ánh xạ thiết kế; runtime dùng JDBC, không Hibernate/JPA. Joined inheritance Product/User; sharedPK/subtype và payment discriminator đối chiếu SQL.
 
@@ -46,6 +46,6 @@ SHA-256 được cập nhật cùng nội dung hiện hành; công cụ consiste
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `TechZone_Report.docx` | `05987eed3d1fb06c0d293849d8cbabb1c7d409fca28104d4a2c86f360f6a6c21` |
-| `TechZone_Design_ORM.vpp` | `bdb5a6b02e7ce2a8d8b3991b11180f4d90c45f0b06640fc86cb2c46282ae0cf9` |
-| `TechZone_PostgreSQL.sql` | `290043711578510a069dc5b04334d67b207cb22e7bf3e13d9053d2caf9f415af` |
+| `TechZone_Report.docx` | `54cb02085b7a09d958f96c398c4a3255442b8c8a76465e4462a0a7b872919396` |
+| `TechZone_Design_ORM.vpp` | `f3fb539386c63bd081b716e1e2d09f51c07bf98100809c53682362b9b2e33d03` |
+| `TechZone_PostgreSQL.sql` | `2abfb7d2f9cfac7be8e97d246fb6d70f36c7a1c6112e9592f159d9e644e27fd4` |

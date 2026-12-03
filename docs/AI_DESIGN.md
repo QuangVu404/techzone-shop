@@ -24,6 +24,8 @@ E5 cache query-vector RAM capacity128/TTL60s, capacity0 để tắt. Cache khôn
 
 Chỉ xếp hạng phụ kiện thuộc tập đủ rule/evidence, commercial gate và tồn hợp lệ. Có rule từ chối thì chặn dù tồn tại rule duyệt. Known khác verified; source/collected_at/ảnh/model không thay thế attestation. Không dùng text/image similarity làm điều kiện tương thích.
 
+Chính sách bằng chứng theo từng `rule_type` nằm trong `CompatibilityRule`, xem bảng [UC12](USE_CASES.md#uc12). Không dùng một thông số đã xác minh bất kỳ để thay cho bằng chứng Bluetooth/USB-C/công suất/model fit. Tải lại giỏ và tập đủ điều kiện sau ranking; chặn cả xung đột phụ kiện với món khác trong giỏ. Runtime mặc định dùng `RULES`; UC12 không tự dùng bean E5 của UC01. Ranking là tùy chọn, mọi lỗi ranking hoặc metadata dùng `RULES_FALLBACK` trên tập đã kiểm lại.
+
 ## 5. UC01 tìm kiếm bằng giọng nói
 
 `SpeechRecognizer`/`LocalWhisperRecognizer` → `tools/voice/asr_server.py`: model `Systran/faster-whisper-small`, revision `536b0662742c02347bc0e980a01041f333bce120`, CPU int8, tiếng Việt, beam5/VAD. Recipe `vi-int8-beam5-vad-v1`; không fine-tune/hotword tự sửa nội dung.
