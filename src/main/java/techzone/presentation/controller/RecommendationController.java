@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import techzone.application.service.CartNotFoundException;
 import techzone.application.service.CartUseCase;
+import techzone.application.service.CatalogDisplayReader;
 import techzone.application.service.RecommendUseCase;
 import techzone.application.service.RecommendationAccessDeniedException;
 import techzone.application.service.RecommendationNotFoundException;
@@ -30,12 +31,14 @@ public class RecommendationController {
 	private final RecommendUseCase _useCase;
 	private final CartUseCase _cartUseCase;
 	private final CustomerRepository _customerRepository;
+	private final CatalogDisplayReader display;
 
 	public RecommendationController(RecommendUseCase useCase, CartUseCase cartUseCase,
-			CustomerRepository customerRepository) {
+			CustomerRepository customerRepository, CatalogDisplayReader display) {
 		_useCase = useCase;
 		_cartUseCase = cartUseCase;
 		_customerRepository = customerRepository;
+		this.display = display;
 	}
 
 	public RecommendationList recommend(long aPrimaryVariantId, long aCartId, int aLimit) {
@@ -70,7 +73,7 @@ public class RecommendationController {
 			}
 			default -> throw new IllegalArgumentException("context must be public or cart");
 		};
-		return RecommendationView.from(recommendations);
+		return RecommendationView.from(recommendations, display.readImages(recommendations.getCandidateVariantIds()));
 	}
 
 	private Customer authenticatedCustomer(Authentication authentication) {
@@ -87,23 +90,28 @@ public class RecommendationController {
 
 	public record RecommendationView(UUID requestId, long primaryVariantId, String strategy,
 			String modelVersion, Instant generatedAt, List<AccessoryView> items) {
-		private static RecommendationView from(RecommendationList recommendations) {
+		private static RecommendationView from(RecommendationList recommendations,
+				List<techzone.infrastructure.CatalogDisplayRepository.Image> images) {
+			var byVariant = new java.util.HashMap<Long, techzone.infrastructure.CatalogDisplayRepository.Image>();
+			images.forEach(image -> byVariant.putIfAbsent(image.variantId(), image));
 			return new RecommendationView(recommendations.getRequestId(),
 					recommendations.getPrimaryVariant().getVariantId(), recommendations.getStrategy(),
 					recommendations.getModelVersion(), recommendations.getGeneratedAt(),
-					recommendations.getRules().stream().map(AccessoryView::from).toList());
+					recommendations.getRules().stream().map(rule -> AccessoryView.from(rule,
+							byVariant.get(rule.getAccessoryVariant().getVariantId()))).toList());
 		}
 	}
 
-	public record AccessoryView(long variantId, String sku, String productName, String variantName,
+	public record AccessoryView(long variantId, long productId, String sku, String productName, String variantName,
 			BigDecimal price, BigDecimal salePrice, BigDecimal effectivePrice,
-			long ruleId, String ruleType, String reason, Instant verifiedAt) {
-		private static AccessoryView from(CompatibilityRule rule) {
+			long ruleId, String ruleType, String reason, Instant verifiedAt,
+			techzone.infrastructure.CatalogDisplayRepository.Image image) {
+		private static AccessoryView from(CompatibilityRule rule, techzone.infrastructure.CatalogDisplayRepository.Image image) {
 			ProductVariant accessory = rule.getAccessoryVariant();
-			return new AccessoryView(accessory.getVariantId(), accessory.getSku(),
+			return new AccessoryView(accessory.getVariantId(), accessory.getProduct().getProductId(), accessory.getSku(),
 					accessory.getProduct().getProductName(), accessory.getVariantName(), accessory.getPrice(),
 					accessory.getSalePrice(), accessory.effectivePrice(), rule.getRuleId(),
-					rule.getRuleType(), rule.getRationale(), rule.getVerifiedAt());
+					rule.getRuleType(), rule.getRationale(), rule.getVerifiedAt(), image);
 		}
 	}
 }

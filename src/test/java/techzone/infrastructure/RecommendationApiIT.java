@@ -75,6 +75,7 @@ class RecommendationApiIT {
 				.andExpect(jsonPath("$.strategy").value("RULES"))
 				.andExpect(jsonPath("$.items.length()").value(1))
 				.andExpect(jsonPath("$.items[0].variantId").value(3004))
+				.andExpect(jsonPath("$.items[0].productId").value(2003))
 				.andExpect(jsonPath("$.items[0].ruleType").value("USB_C_DOCK"))
 				.andExpect(jsonPath("$.items[0].reason")
 						.value("Atlas 14 exposes USB-C DisplayPort and Power Delivery."))
@@ -159,6 +160,39 @@ class RecommendationApiIT {
 		mockMvc.perform(get("/api/products/variants/3001/recommendations"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.items").isEmpty());
+	}
+
+	@Test
+	@org.springframework.transaction.annotation.Transactional
+	void unrelatedVerifiedPrimaryFactsCannotReplaceTheRequiredDockFacts() throws Exception {
+		jdbc.update("update technical_spec set verified_at=null where variant_id=3001 and spec_key='PORTS'");
+		mockMvc.perform(get("/api/products/variants/3001/recommendations"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
+	}
+
+	@Test
+	void approvedPairIsExcludedWhenAnotherCartItemExplicitlyRejectsTheAccessory() throws Exception {
+		TestCustomer owner = customerWithEmptyCart();
+		for (long id : List.of(3001L, 3003L)) {
+			jdbc.update("insert into cart_item values (?,1,10,now(),?,?)", database.nextId(), owner.cartId(), id);
+		}
+		long rule = database.nextId();
+		jdbc.update("insert into compatibility_rule values (?,false,'USB_C_DOCK','Conflicts with second item',now(),3003,3004)", rule);
+		try {
+			mockMvc.perform(get("/api/products/variants/3001/recommendations"))
+					.andExpect(status().isOk()).andExpect(jsonPath("$.items[0].variantId").value(3004));
+			mockMvc.perform(get("/api/products/variants/3001/recommendations").param("context", "cart")
+					.header(SUBJECT_HEADER, owner.subject()))
+					.andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
+		} finally { jdbc.update("delete from compatibility_rule where rule_id=?", rule); }
+	}
+
+	@Test
+	@org.springframework.transaction.annotation.Transactional
+	void rejectedPairWinsOverAnApprovedRuleInThePublicApi() throws Exception {
+		jdbc.update("insert into compatibility_rule values (?,false,'USB_C_DOCK','Review rejected',now(),3001,3004)", database.nextId());
+		mockMvc.perform(get("/api/products/variants/3001/recommendations"))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
 	}
 
 	private TestCustomer customerWithEmptyCart() {

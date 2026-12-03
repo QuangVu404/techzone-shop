@@ -38,12 +38,8 @@ export function photo(url,alt,cls='') {
   image.addEventListener('error',()=>image.replaceWith(placeholder()),{once:true});return image;
 }
 export function credit(info) {
-	if(info.license==='SOURCE-REFERENCE')
-		return el('div',{class:'credit mt-2'},info.attribution || 'Nguồn ảnh',' · ',safeLink(info.sourceUrl,'Nguồn ảnh'));
+  if(!info || info.license==='SOURCE-REFERENCE') return null;
   return el('div',{class:'credit mt-2'},info.attribution || 'Nguồn ảnh', ' · ',safeLink(info.sourceUrl,'Nguồn'), ' · ',safeLink(info.licenseUrl,info.license || 'Giấy phép'));
-}
-export function verification(known,verified) {
-  return el('span',{class:`verification ${!known?'unknown':verified===true?'verified':'unverified'}`},!known?'Chưa rõ':verified===true?'Đã xác minh':'Có thông tin');
 }
 export function notice(message,error=false) {
   $('#notificationText').textContent=message;$('#notification').classList.toggle('error',error);show($('#notification'));

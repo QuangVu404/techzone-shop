@@ -20,6 +20,11 @@ public class CatalogDisplayReader {
         var ids=product.getVariants().stream().map(v -> v.getVariantId()).toList();
         return new Details(product,display.availability(ids),display.images(ids),display.sources(ids));
     }
+    /** Only current eligible IDs from a catalog use case may request public image metadata. */
+    @Transactional(readOnly=true)
+    public List<CatalogDisplayRepository.Image> readImages(List<Long> eligibleVariantIds) {
+        return display.images(eligibleVariantIds);
+    }
     public record Details(Product product,List<CatalogDisplayRepository.Availability> availability,
             List<CatalogDisplayRepository.Image> images,List<CatalogDisplayRepository.Source> sources) {}
 }
