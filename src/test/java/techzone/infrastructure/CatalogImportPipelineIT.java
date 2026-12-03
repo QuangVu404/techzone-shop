@@ -51,9 +51,9 @@ class CatalogImportPipelineIT {
 	private static final String NEWER_SOURCE = "classpath:catalog-import/techzone-fixture-v1-race-newer.json";
 	private static final String NEWER_APPROVAL = "classpath:catalog-import/techzone-fixture-v1-race-newer-approval.json";
 	private static final String CATEGORY_SOURCE = "classpath:catalog-import/techzone-fixture-v1-category-change.json";
-	private static final String TECHAPI_SOURCE_KEY = "TECHAPI_CC_BY_SA_V1";
-	private static final String TECHAPI_SOURCE = "classpath:catalog-import/techapi-products-v1-snapshot.json";
-	private static final String TECHAPI_APPROVAL = "classpath:catalog-import/techapi-products-v1-approval.json";
+	private static final String CRAWLED_SOURCE_KEY = "TECHZONE_TGDD_V1";
+	private static final String CRAWLED_SOURCE = "classpath:catalog-import/techzone-crawled-v1-snapshot.json";
+	private static final String CRAWLED_APPROVAL = "classpath:catalog-import/techzone-crawled-v1-approval.json";
 
 	@Autowired
 	private CatalogImportUseCase imports;
@@ -175,10 +175,12 @@ class CatalogImportPipelineIT {
 
 	@Test
 	void syntheticCommerceRequiresBothProfileAndDatabaseAndCannotLeakThroughCartOrIndex() {
-		var preview = imports.preview(TECHAPI_SOURCE_KEY, TECHAPI_SOURCE);
-		var manifest = imports.loadApproval(TECHAPI_APPROVAL);
+		var preview = imports.preview(CRAWLED_SOURCE_KEY, CRAWLED_SOURCE);
+		var manifest = imports.loadApproval(CRAWLED_APPROVAL);
 		imports.importApproved(preview.batchId(), manifest);
-		long variant = jdbc.queryForObject("select variant_id from product_variant where sku='TZ-TA-CMP-228FB7AB07'", Long.class);
+		String sampleSku = manifest.approvals().getFirst().assignedSku();
+		String sampleBrand = preview.items().getFirst().normalized().brand();
+		long variant = jdbc.queryForObject("select variant_id from product_variant where sku=?", Long.class, sampleSku);
 		jdbc.update("insert into cart_item(cart_item_id,quantity,unit_price_snapshot,added_at,cart_id,variant_id) values (?,1,19700000,now(),1301,?)",
 				database.nextId(), variant);
 		var productionPolicy = new CatalogApprovalPolicy(database, new MockEnvironment());
@@ -187,7 +189,7 @@ class CatalogImportPipelineIT {
 		assertThat(productionCatalog.findVariantsByIds(List.of(variant))).isEmpty();
 		assertThat(productionCatalog.findProductDetails(jdbc.queryForObject(
 				"select product_id from product_variant where variant_id=?", Long.class, variant))).isNull();
-		assertThat(productionCatalog.countVariants(SearchRequest.forCatalog("Acer Chromebook 14", Map.of(), "name_asc", 0, 10))).isZero();
+		assertThat(productionCatalog.countVariants(SearchRequest.forCatalog(sampleBrand, Map.of(), "name_asc", 0, 10))).isZero();
 		try {
 			jdbc.update("update catalog_environment set environment='PRODUCTION'");
 			assertThatThrownBy(() -> imports.importApproved(preview.batchId(), manifest))
@@ -200,10 +202,10 @@ class CatalogImportPipelineIT {
 			jdbc.update("update catalog_environment set environment='TEST'");
 			jdbc.update("delete from cart_item where variant_id=?", variant);
 		}
-		assertThat(jdbc.queryForObject("select count(*) from catalog_commercial_decision where decision='SYNTHETIC_TEST'", Integer.class)).isEqualTo(198);
+		assertThat(jdbc.queryForObject("select count(*) from catalog_commercial_decision where decision='SYNTHETIC_TEST'", Integer.class)).isEqualTo(292);
 		assertThat(jdbc.queryForObject("select count(*) from catalog_commercial_decision where decision='APPROVED'", Integer.class)).isZero();
 		jdbc.update("delete from catalog_commercial_decision where variant_id=?", variant);
-		assertThat(catalog.findVariantById(variant)).isNull(); // Legacy TechAPI without a decision is REVIEW even in demo.
+		assertThat(catalog.findVariantById(variant)).isNull();
 	}
 
 	@Test
@@ -235,8 +237,8 @@ class CatalogImportPipelineIT {
 
 	@Test
 	void independentCommercialApprovalValidatesReviewerAndCanApproveOnlySelectedExistingSkus() {
-		var preview = imports.preview(TECHAPI_SOURCE_KEY, TECHAPI_SOURCE);
-		var synthetic = imports.loadApproval(TECHAPI_APPROVAL);
+		var preview = imports.preview(CRAWLED_SOURCE_KEY, CRAWLED_SOURCE);
+		var synthetic = imports.loadApproval(CRAWLED_APPROVAL);
 		imports.importApproved(preview.batchId(), synthetic);
 		var first = synthetic.approvals().getFirst();
 		var decision = new CatalogApprovalManifest.Approval(first.sourceItemKey(), true, first.assignedSku(),
@@ -254,7 +256,7 @@ class CatalogImportPipelineIT {
 			assertThat(new CatalogRepository(database, new CatalogApprovalPolicy(database, new MockEnvironment())).findVariantById(variant)).isNotNull();
 			assertThat(jdbc.queryForObject("select price from product_variant where variant_id=?", BigDecimal.class, variant)).isEqualByComparingTo("25000000");
 			assertThat(jdbc.queryForObject("select count(*) from catalog_commercial_decision where decision='APPROVED'", Integer.class)).isEqualTo(1);
-			assertThat(jdbc.queryForObject("select count(*) from technical_spec where source=? and verified_at is not null", Integer.class, TECHAPI_SOURCE_KEY)).isZero();
+			assertThat(jdbc.queryForObject("select count(*) from technical_spec where source=? and verified_at is not null", Integer.class, CRAWLED_SOURCE_KEY)).isZero();
 		} finally {
 			jdbc.update("delete from user_account_role where user_id=1001 and role_code='SALES_STAFF'");
 		}
@@ -512,95 +514,83 @@ class CatalogImportPipelineIT {
 	}
 
 	@Test
-	void importsOnlyQualityEligibleTechApiVariantsAndPreservesReviewedSourceRecords() throws Exception {
-		CatalogImportPreview preview = imports.preview(TECHAPI_SOURCE_KEY, TECHAPI_SOURCE);
+	void importsCompleteCrawledVariantsWithSubtypesAndPreservesProvenance() throws Exception {
+		CatalogImportPreview preview = imports.preview(CRAWLED_SOURCE_KEY, CRAWLED_SOURCE);
 
-		assertThat(preview.addCount()).isEqualTo(198);
+		assertThat(preview.addCount()).isEqualTo(292);
 		assertThat(preview.updateCount()).isZero();
 		assertThat(preview.skipCount()).isZero();
-		assertThat(preview.reviewCount()).isEqualTo(202);
-		assertThat(preview.items()).filteredOn(item -> "Computer".equals(item.normalized().category())).hasSize(100);
-		assertThat(preview.items()).filteredOn(item -> "Smartphone".equals(item.normalized().category())).hasSize(100);
-		assertThat(preview.items()).filteredOn(item -> "Peripheral".equals(item.normalized().category())).hasSize(100);
-		assertThat(preview.items()).filteredOn(item -> "MobileAccessory".equals(item.normalized().category())).isEmpty();
-		CatalogImportPreview.PreviewItem chromebook = preview.items().stream()
-				.filter(item -> "techapi-laptop-228fb7ab0740ed8f29b5".equals(item.sourceItemKey()))
-				.findFirst().orElseThrow();
-		assertThat(chromebook.normalized().category()).isEqualTo("Computer");
-		assertThat(chromebook.normalized().specifications())
-				.anySatisfy(spec -> {
-					assertThat(spec.key()).isEqualTo("DATA_LICENSE");
-					assertThat(spec.value()).isEqualTo("CC-BY-SA-4.0");
-				});
+		assertThat(preview.reviewCount()).isZero();
+		assertThat(preview.items()).filteredOn(item -> "Computer".equals(item.normalized().category())).hasSize(75);
+		assertThat(preview.items()).filteredOn(item -> "Smartphone".equals(item.normalized().category())).hasSize(75);
+		assertThat(preview.items()).filteredOn(item -> "Peripheral".equals(item.normalized().category())).hasSize(82);
+		assertThat(preview.items()).filteredOn(item -> "MobileAccessory".equals(item.normalized().category())).hasSize(60);
 
-		CatalogApprovalManifest approval = imports.loadApproval(TECHAPI_APPROVAL);
+		CatalogApprovalManifest approval = imports.loadApproval(CRAWLED_APPROVAL);
 		CatalogImportResult imported = imports.importApproved(preview.batchId(), approval);
 		CatalogImportResult replay = imports.importApproved(preview.batchId(), approval);
 
-		assertThat(imported.addedCount()).isEqualTo(198);
-		assertThat(imported.reviewCount()).isEqualTo(202);
+		assertThat(imported.addedCount()).isEqualTo(292);
+		assertThat(imported.reviewCount()).isZero();
 		assertThat(replay.batchId()).isEqualTo(preview.batchId());
 		assertThat(replay.replay()).isTrue();
-		assertThat(jdbc.queryForObject("select count(*) from product_variant where sku like 'TZ-TA-%'",
-				Integer.class)).isEqualTo(198);
-		assertThat(jdbc.queryForObject("select count(distinct sku) from product_variant where sku like 'TZ-TA-%'",
-				Integer.class)).isEqualTo(198);
-		assertThat(jdbc.queryForObject("""
-				select count(*) from computer c join product_variant v on v.product_id=c.product_id
-				where v.sku like 'TZ-TA-CMP-%'
-				""", Integer.class)).isEqualTo(92);
-		assertThat(jdbc.queryForObject("""
-				select count(*) from smartphone s join product_variant v on v.product_id=s.product_id
-				where v.sku like 'TZ-TA-PHO-%'
-				""", Integer.class)).isEqualTo(8);
-		assertThat(jdbc.queryForObject("""
-				select count(*) from peripheral p join product_variant v on v.product_id=p.product_id
-				where v.sku like 'TZ-TA-PER-%'
-				""", Integer.class)).isEqualTo(98);
-		assertThat(jdbc.queryForObject("""
-				select count(*) from mobile_accessory m join product_variant v on v.product_id=m.product_id
-				where v.sku like 'TZ-TA-ACC-%'
-				""", Integer.class)).isZero();
-		assertThat(jdbc.queryForObject("""
-				select count(*) from inventory_balance where variant_id in
-				(select variant_id from product_variant where sku like 'TZ-TA-%')
-				""", Integer.class)).isZero();
-		assertThat(jdbc.queryForObject("""
-				select count(*) from compatibility_rule where primary_variant_id in
-				(select variant_id from product_variant where sku like 'TZ-TA-%')
-				or accessory_variant_id in
-				(select variant_id from product_variant where sku like 'TZ-TA-%')
-				""", Integer.class)).isZero();
 		assertThat(jdbc.queryForObject("""
 				select count(*) from catalog_variant_provenance where source_key=? and collected_at=?
-				""", Integer.class, TECHAPI_SOURCE_KEY, Timestamp.from(preview.collectedAt()))).isEqualTo(198);
-		assertThat(search.execute(SearchRequest.forCatalog(
-				"Acer Chromebook 14", Map.of(), "name_asc", 0, 10)))
+				""", Integer.class, CRAWLED_SOURCE_KEY, Timestamp.from(preview.collectedAt()))).isEqualTo(292);
+		assertThat(jdbc.queryForObject("""
+				select count(*) from computer c join product_variant v on v.product_id=c.product_id
+				join catalog_variant_provenance cp on cp.variant_id=v.variant_id
+				where cp.source_key=? and c.computer_type='Laptop' and c.form_factor is not null
+				""", Integer.class, CRAWLED_SOURCE_KEY)).isEqualTo(75);
+		assertThat(jdbc.queryForObject("""
+				select count(*) from smartphone s join product_variant v on v.product_id=s.product_id
+				join catalog_variant_provenance cp on cp.variant_id=v.variant_id
+				where cp.source_key=? and s.operating_system_family is not null
+				""", Integer.class, CRAWLED_SOURCE_KEY)).isEqualTo(75);
+		assertThat(jdbc.queryForObject("""
+				select count(*) from peripheral p join product_variant v on v.product_id=p.product_id
+				join catalog_variant_provenance cp on cp.variant_id=v.variant_id
+				where cp.source_key=? and p.peripheral_type is not null
+				""", Integer.class, CRAWLED_SOURCE_KEY)).isEqualTo(82);
+		assertThat(jdbc.queryForObject("""
+				select count(*) from mobile_accessory m join product_variant v on v.product_id=m.product_id
+				join catalog_variant_provenance cp on cp.variant_id=v.variant_id
+				where cp.source_key=? and m.accessory_type is not null
+				""", Integer.class, CRAWLED_SOURCE_KEY)).isEqualTo(60);
+		assertThat(jdbc.queryForObject("""
+				select count(*) from inventory_balance where variant_id in
+				(select variant_id from catalog_variant_provenance where source_key=?)
+				""", Integer.class, CRAWLED_SOURCE_KEY)).isZero();
+		assertThat(jdbc.queryForObject("""
+				select count(*) from compatibility_rule where primary_variant_id in
+				(select variant_id from catalog_variant_provenance where source_key=?)
+				or accessory_variant_id in
+				(select variant_id from catalog_variant_provenance where source_key=?)
+				""", Integer.class, CRAWLED_SOURCE_KEY, CRAWLED_SOURCE_KEY)).isZero();
+		String firstSku = approval.approvals().getFirst().assignedSku();
+		assertThat(search.execute(SearchRequest.forCatalog(firstSku, Map.of(), "name_asc", 0, 10)))
 				.extracting(ProductVariant::getSku)
-				.contains("TZ-TA-CMP-228FB7AB07");
-		assertThat(preview.items()).filteredOn(item -> item.normalized().category()==null).hasSize(100);
-		assertThat(preview.items()).filteredOn(item -> item.reviewReason()!=null && item.reviewReason().contains("CONDITION_POLICY_REVIEW")).hasSize(2);
-		assertThat(jdbc.queryForObject("select count(*) from technical_spec where source=? and verified_at is not null",Integer.class,TECHAPI_SOURCE_KEY)).isZero();
-		var output=java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("target"),"techapi-quality-index-");
-		var adapter=new FileCatalogIndexAdapter(importRepository,objectMapper,output.toString());
-		assertThat(adapter.rebuild("TEXT").documentCount()).isEqualTo(204); // 198 TechAPI + six business fixture SKUs.
-		int exportedTechApi=0;
-		for(String line:java.nio.file.Files.readAllLines(output.resolve("text-index.jsonl"))) {
-			var doc=objectMapper.readTree(line);
-			if (!TECHAPI_SOURCE_KEY.equals(doc.at("/dataSources/0/sourceKey").asText())) continue;
-			exportedTechApi++;
+				.contains(firstSku);
+		assertThat(jdbc.queryForObject("select count(*) from technical_spec where source=? and verified_at is not null",
+				Integer.class, CRAWLED_SOURCE_KEY)).isZero();
+		var output = java.nio.file.Files.createTempDirectory(java.nio.file.Path.of("target"), "crawled-quality-index-");
+		var adapter = new FileCatalogIndexAdapter(importRepository, objectMapper, output.toString());
+		assertThat(adapter.rebuild("TEXT").documentCount()).isEqualTo(298); // 292 crawled + six active business fixture SKUs.
+		int exportedCrawled = 0;
+		for (String line : java.nio.file.Files.readAllLines(output.resolve("text-index.jsonl"))) {
+			var doc = objectMapper.readTree(line);
+			if (!CRAWLED_SOURCE_KEY.equals(doc.at("/dataSources/0/sourceKey").asText())) continue;
+			exportedCrawled++;
 			assertThat(doc.at("/dataSources/0/sourceContentHash").asText()).isEqualTo(preview.contentHash());
-			assertThat(doc.at("/dataSources/0/metadata/license").asText()).isEqualTo("CC-BY-SA-4.0");
-			assertThat(doc.at("/dataSources/0/metadata/changes").asText()).contains("normalized by TechZone");
-			assertThat(doc.at("/dataSources/0/metadata/revision").asText()).hasSize(40);
-			assertThat(doc.at("/dataSources/0/metadata/sourceUrls").asText()).isNotBlank();
+			assertThat(doc.at("/dataSources/0/sourceUrl").asText()).startsWith("https://www.thegioididong.com/");
 			doc.get("technicalSpecifications").forEach(spec -> assertThat(spec.get("verified").asBoolean()).isFalse());
 		}
-		assertThat(exportedTechApi).isEqualTo(198);
-		var imageRefresh=new CatalogIndexRefreshService(importRepository,adapter).refresh("IMAGE").getFirst();
-		assertThat(imageRefresh.documentCount()).isZero(); assertThat(imageRefresh.note()).contains("NO_APPROVED_LICENSED_RASTER");
-		assertThat(jdbc.queryForObject("select result_note from catalog_index_refresh where refresh_id=?",String.class,imageRefresh.refreshId())).isEqualTo(imageRefresh.note());
-
+		assertThat(exportedCrawled).isEqualTo(292);
+		var imageRefresh = new CatalogIndexRefreshService(importRepository, adapter).refresh("IMAGE").getFirst();
+		assertThat(imageRefresh.documentCount()).isZero();
+		assertThat(imageRefresh.note()).contains("NO_APPROVED_LICENSED_RASTER");
+		assertThat(jdbc.queryForObject("select result_note from catalog_index_refresh where refresh_id=?",
+				String.class, imageRefresh.refreshId())).isEqualTo(imageRefresh.note());
 	}
 
 	@Test
@@ -628,42 +618,35 @@ class CatalogImportPipelineIT {
 	}
 
 	private void clean() {
-		jdbc.update("delete from compatibility_rule where primary_variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?)) or accessory_variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, TECHAPI_SOURCE_KEY, SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from inventory_balance where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from cart_item where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from technical_spec_verification where technical_spec_id in (select technical_spec_id from technical_spec where source in (?,?))", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from catalog_verified_at_correction where expected_source in (?,?)", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from catalog_commercial_decision where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, TECHAPI_SOURCE_KEY);
+		List<Long> importedProducts = jdbc.queryForList("""
+				select distinct product_id from catalog_product_identity where source_key in (?,?)
+				union
+				select product_id from product where product_name='TechZone Atlas Import 14'
+				""", Long.class, SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from compatibility_rule where primary_variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?)) or accessory_variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, CRAWLED_SOURCE_KEY, SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from inventory_balance where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from cart_item where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from technical_spec_verification where technical_spec_id in (select technical_spec_id from technical_spec where source in (?,?))", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from catalog_verified_at_correction where expected_source in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from catalog_commercial_decision where variant_id in (select variant_id from catalog_variant_provenance where source_key in (?,?))", SOURCE_KEY, CRAWLED_SOURCE_KEY);
 		jdbc.update("delete from catalog_index_refresh");
-		jdbc.update("delete from catalog_image where source_key in (?,?)", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from technical_spec where source in (?,?)", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from catalog_variant_provenance where source_key in (?,?)", SOURCE_KEY, TECHAPI_SOURCE_KEY);
+		jdbc.update("delete from catalog_image where source_key in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from technical_spec where source in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from catalog_variant_provenance where source_key in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
 		jdbc.update("""
 				delete from catalog_import_item where batch_id in
 				(select batch_id from catalog_import_batch where source_key in (?,?))
-				""", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from catalog_import_batch where source_key in (?,?)", SOURCE_KEY, TECHAPI_SOURCE_KEY);
-		jdbc.update("delete from product_variant where sku like 'IMP-ATLAS-%' or sku like 'TZ-TA-%'");
-		jdbc.update("""
-				delete from peripheral where product_id in (select product_id from product
-				where product_name='TechZone Atlas Import 14' or description like 'Data from TechAPI:%')
-				""");
-		jdbc.update("""
-				delete from computer where product_id in (select product_id from product
-				where product_name='TechZone Atlas Import 14' or description like 'Data from TechAPI:%')
-				""");
-		jdbc.update("""
-				delete from smartphone where product_id in (select product_id from product
-				where description like 'Data from TechAPI:%')
-				""");
-		jdbc.update("""
-				delete from mobile_accessory where product_id in (select product_id from product
-				where description like 'Data from TechAPI:%')
-				""");
-		jdbc.update("""
-				delete from product where product_name='TechZone Atlas Import 14'
-				or description like 'Data from TechAPI:%'
-				""");
+				""", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from catalog_import_batch where source_key in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		jdbc.update("delete from catalog_product_identity where source_key in (?,?)", SOURCE_KEY, CRAWLED_SOURCE_KEY);
+		for (Long pid : importedProducts) {
+			jdbc.update("delete from product_variant where product_id=?", pid);
+			jdbc.update("delete from peripheral where product_id=?", pid);
+			jdbc.update("delete from computer where product_id=?", pid);
+			jdbc.update("delete from smartphone where product_id=?", pid);
+			jdbc.update("delete from mobile_accessory where product_id=?", pid);
+			jdbc.update("delete from product where product_id=?", pid);
+		}
 	}
 
 	private CatalogImportPreview importBaseFeed() {

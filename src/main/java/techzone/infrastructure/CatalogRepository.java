@@ -296,7 +296,7 @@ public class CatalogRepository {
 
 	static String verificationAttestationSql() {
 		return """
-				(coalesce(s.source,'') not in ('TECHAPI_CC_BY_SA_V1','TECHZONE_FIXTURE_V1') or exists(
+				(coalesce(s.source,'') not in ('TECHZONE_TGDD_V1','TECHAPI_CC_BY_SA_V1','TECHZONE_FIXTURE_V1') or exists(
 				 select 1 from technical_spec_verification a where a.technical_spec_id=s.technical_spec_id
 				 and a.spec_key=s.spec_key and a.spec_value=s.spec_value and a.unit is not distinct from s.unit
 				 and a.source=s.source and a.verified_at=s.verified_at))

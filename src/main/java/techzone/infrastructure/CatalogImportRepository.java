@@ -458,16 +458,70 @@ public class CatalogImportRepository {
 				where product_id=?
 				""", item.productName(), item.brand(), item.description(),
 				item.imageUrls().isEmpty() ? null : item.imageUrls().getFirst(), productId);
+		upsertSubtype(productId, item);
 	}
 
 	private void insertSubtype(long productId, CatalogImportItem item) {
+		upsertSubtype(productId, item);
+	}
+
+	private void upsertSubtype(long productId, CatalogImportItem item) {
 		String category = item.category();
+		Map<String, String> meta = item.sourceMetadata() == null ? Map.of() : item.sourceMetadata();
 		switch (category) {
-			case "Computer" -> jdbc.update("insert into computer(product_id,computer_type,is_workstation) values (?,?,false)", productId, "laptop".equals(item.sourceMetadata().get("sourceCategory")) ? "Laptop" : "Computer");
-			case "Smartphone" -> jdbc.update("insert into smartphone(product_id) values (?)", productId);
-			case "Peripheral" -> jdbc.update("insert into peripheral(product_id,peripheral_type) values (?,?)", productId, "monitor".equals(item.sourceMetadata().get("sourceCategory")) ? "Monitor" : null);
-			case "MobileAccessory" -> jdbc.update("insert into mobile_accessory(product_id) values (?)", productId);
+			case "Computer" -> {
+				String computerType = meta.getOrDefault("computerType",
+						"laptop".equals(meta.get("sourceCategory")) ? "Laptop" : "Computer");
+				String formFactor = meta.get("formFactor");
+				boolean workstation = Boolean.parseBoolean(meta.getOrDefault("workstation", "false"));
+				jdbc.update("""
+						insert into computer(product_id,computer_type,form_factor,is_workstation)
+						values (?,?,?,?)
+						on conflict (product_id) do update set
+						 computer_type=coalesce(excluded.computer_type,computer.computer_type),
+						 form_factor=coalesce(excluded.form_factor,computer.form_factor),
+						 is_workstation=excluded.is_workstation
+						""", productId, computerType, formFactor, workstation);
+			}
+			case "Smartphone" -> jdbc.update("""
+					insert into smartphone(product_id,operating_system_family,form_factor,biometric_methods,ip_rating)
+					values (?,?,?,cast(? as jsonb),?)
+					on conflict (product_id) do update set
+					 operating_system_family=coalesce(excluded.operating_system_family,smartphone.operating_system_family),
+					 form_factor=coalesce(excluded.form_factor,smartphone.form_factor),
+					 biometric_methods=coalesce(excluded.biometric_methods,smartphone.biometric_methods),
+					 ip_rating=coalesce(excluded.ip_rating,smartphone.ip_rating)
+					""", productId, meta.get("operatingSystemFamily"), meta.get("formFactor"),
+					jsonArrayOrNull(meta.get("biometricMethods")), meta.get("ipRating"));
+			case "Peripheral" -> {
+				String peripheralType = meta.getOrDefault("peripheralType",
+						"monitor".equals(meta.get("sourceCategory")) ? "Monitor" : null);
+				jdbc.update("""
+						insert into peripheral(product_id,peripheral_type,connection_types)
+						values (?,?,cast(? as jsonb))
+						on conflict (product_id) do update set
+						 peripheral_type=coalesce(excluded.peripheral_type,peripheral.peripheral_type),
+						 connection_types=coalesce(excluded.connection_types,peripheral.connection_types)
+						""", productId, peripheralType, jsonArrayOrNull(meta.get("connectionTypes")));
+			}
+			case "MobileAccessory" -> jdbc.update("""
+					insert into mobile_accessory(product_id,accessory_type,materials)
+					values (?,?,cast(? as jsonb))
+					on conflict (product_id) do update set
+					 accessory_type=coalesce(excluded.accessory_type,mobile_accessory.accessory_type),
+					 materials=coalesce(excluded.materials,mobile_accessory.materials)
+					""", productId, meta.get("accessoryType"), jsonArrayOrNull(meta.get("materials")));
 			default -> throw new IllegalArgumentException("Unsupported normalized category: " + category);
+		}
+	}
+
+	private String jsonArrayOrNull(String raw) {
+		if (raw == null || raw.isBlank()) return null;
+		try {
+			var parsed = objectMapper.readTree(raw);
+			return parsed.isArray() ? objectMapper.writeValueAsString(parsed) : null;
+		} catch (JsonProcessingException ignored) {
+			return null;
 		}
 	}
 

@@ -63,10 +63,21 @@ public class TechZoneFixtureFeedSource {
 								nullableText(spec, "unit")));
 					}
 				}
+				java.util.Map<String, String> metadata = new java.util.LinkedHashMap<>();
+				JsonNode metadataNode = item.get("sourceMetadata");
+				if (metadataNode != null && metadataNode.isObject()) {
+					metadataNode.fields().forEachRemaining(entry -> {
+						JsonNode value = entry.getValue();
+						if (value != null && !value.isNull()) {
+							metadata.put(entry.getKey(), value.isContainerNode() ? value.toString() : value.asText());
+						}
+					});
+				}
 				items.add(new RawItem(nullableText(item, "sourceItemKey"), nullableText(item, "brand"),
 						nullableText(item, "productName"), nullableText(item, "model"), nullableText(item, "sku"),
 						nullableText(item, "category"), nullableText(item, "variantName"),
-						nullableText(item, "description"), nullableText(item, "sourceUrl"), images, specs));
+						nullableText(item, "description"), nullableText(item, "sourceUrl"), images, specs,
+						java.util.Map.copyOf(metadata)));
 			}
 			return new LoadedFeed(sourceKey, location, contentHash, collectedAt, List.copyOf(items), payload);
 		} catch (CatalogSourceFormatException exception) {

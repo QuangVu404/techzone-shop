@@ -6,24 +6,17 @@ import org.springframework.stereotype.Component;
 @Component
 public class CatalogSourceRouter {
 	private final TechZoneFixtureFeedSource fixtureSource;
-	private final TechApiCatalogSource techApiSource;
 
-	public CatalogSourceRouter(TechZoneFixtureFeedSource fixtureSource,
-			TechApiCatalogSource techApiSource) {
+	public CatalogSourceRouter(TechZoneFixtureFeedSource fixtureSource) {
 		this.fixtureSource = fixtureSource;
-		this.techApiSource = techApiSource;
 	}
 
 	public TechZoneFixtureFeedSource.LoadedFeed load(String sourceKey, String location) {
-		return TechApiCatalogSource.SOURCE_KEY.equals(sourceKey)
-				? techApiSource.load(sourceKey, location)
-				: fixtureSource.load(sourceKey, location);
+		return fixtureSource.load(sourceKey, location);
 	}
 
 	public String fingerprint(String sourceKey, String location) {
-		return TechApiCatalogSource.SOURCE_KEY.equals(sourceKey)
-				? techApiSource.fingerprint(location)
-				: fixtureSource.fingerprint(location);
+		return fixtureSource.fingerprint(location);
 	}
 
 	public TechZoneFixtureFeedSource.CatalogApprovalPayload loadApproval(String location) {

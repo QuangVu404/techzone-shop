@@ -36,9 +36,11 @@ POSIX: `./start.sh status`, `./start.sh inbox`, `./start.sh stop`. Dừng giữ 
 
 ## Dữ liệu và giới hạn
 
-214 SKU hoạt động, có bộ thông số theo loại sản phẩm. Dữ liệu gồm quan sát nguồn và cấu hình TechZone cho trình diễn; không phải mọi giá trị đều được hãng xác nhận. 202 record nguồn vẫn REVIEW. Có 11 ảnh có quyền cho 9 Product/14 SKU; 200 SKU dùng hình minh họa.
+Toàn bộ **292 SKU** hoạt động trong môi trường `DEMO` (100% danh mục) đều được thu thập thực tế từ `thegioididong.com` (`sourceKey = TECHZONE_TGDD_V1` qua `tools/crawl_catalog.py`) trên đủ 4 danh mục (`Computer`: 75, `Smartphone`: 75, `Peripheral`: 82, `MobileAccessory`: 60). Mọi sản phẩm đều có đường dẫn nguồn `https://www.thegioididong.com/...`, đầy đủ trường thông số bắt buộc theo loại thiết bị, thuộc tính subtype, giá VND thực tế và ảnh sản phẩm chuẩn hóa JPEG (≤ 960 px) kèm biên nhận SHA-256 trong chỉ mục ảnh SigLIP; thông số thu thập tự động không tự gán xác minh kỹ thuật của hãng (`verified_at = NULL`) trừ các thông số kết nối đã được `TECHNICIAN` đối chiếu cho quy tắc tương thích `UC12`.
 
 Keycloak và ba model AI là thật. Ba phương thức thanh toán dùng adapter local; SD09 tự đối soát, FR12 lưu inbox local. Không thu tiền hoặc gửi email Internet. Đây là cấu hình đồ án, chưa nghiệm thu production hay tải lớn. Các UC ngoài phạm vi coding chỉ được giữ ở phân tích/thiết kế.
+
+UC12 kiểm đúng thông số đã xác minh theo loại quy tắc và chặn xung đột với toàn bộ giỏ hàng. DEMO có 576 cặp được review tài liệu, phủ **150/150 SKU máy tính và điện thoại** với 2–5 lựa chọn mỗi SKU: cáp truyền dữ liệu, thiết bị nhập liệu Bluetooth hoặc sạc điện thoại phù hợp. Phân biệt cáp dữ liệu với xuất hình/Power Delivery và sạc cơ bản với sạc nhanh tối đa. Chi tiết sản phẩm ẩn khối gợi ý khi không có phụ kiện đủ điều kiện. Xem [catalog](docs/CATALOG_GOVERNANCE.md#dữ-liệu-uc12-đã-đối-chiếu).
 
 ## Cấu trúc và tài liệu
 

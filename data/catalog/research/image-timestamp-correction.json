@@ -1,9 +1,0 @@
-{
-  "sourceKey": "COMMONS_TECHAPI_DETAILS_V1",
-  "sourceItemKey": "DELL_LATITUDE_5480",
-  "contentSha256": "4bf8032c9c2ac2d45eee823a59a65156077ec6489267af90d7792b931570408f",
-  "oldManifestHash": "3d3ed025670dbeb6c096bcd4f94c2143477a1ce4b109a31db436af22f47e4db7",
-  "oldCollectedAt": "2026-11-30T09:13:54.568108+00:00",
-  "collectedAt": "2026-12-02T08:59:13.524945+00:00",
-  "evidence": "One newly acquired image was appended to an older manifest in this run. The downloaded receipt proves the new collection time; fix only this exact hash/item/previous manifest/timestamp in DEMO, preserve all unrelated timestamps."
-}

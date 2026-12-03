@@ -41,9 +41,9 @@ class CatalogPersistenceIT {
                 .allSatisfy(spec -> assertThat(spec.hasIntentionalVerification()).isFalse());
         mockMvc.perform(get("/api/products/compare").param("variantId","3001","3002"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.specificationRows[0].key").value("CPU"))
-                .andExpect(jsonPath("$.specificationRows[0].values[0].known").value(false))
-                .andExpect(jsonPath("$.specificationRows[0].values[0].value").value("Chưa rõ"));
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].key").value(org.hamcrest.Matchers.contains("CPU")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[0].known").value(org.hamcrest.Matchers.contains(false)))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[0].value").value(org.hamcrest.Matchers.contains("Chưa rõ")));
     }
 
     @Autowired
@@ -71,13 +71,13 @@ class CatalogPersistenceIT {
                 .andExpect(jsonPath("$.variants[1].variantId").value(3002))
                 .andExpect(jsonPath("$.variants[0].product.productId").value(2001))
                 .andExpect(jsonPath("$.variants[1].product.productId").value(2001))
-                .andExpect(jsonPath("$.specificationRows[0].key").value("CPU"))
-                .andExpect(jsonPath("$.specificationRows[0].values[0].value").value("Intel Core Ultra 5"))
-                .andExpect(jsonPath("$.specificationRows[0].values[1].value").value("Intel Core Ultra 7"))
-                .andExpect(jsonPath("$.specificationRows[1].key").value("RAM"))
-                .andExpect(jsonPath("$.specificationRows[1].unit").value("GB"))
-                .andExpect(jsonPath("$.specificationRows[1].values[0].value").value("16"))
-                .andExpect(jsonPath("$.specificationRows[1].values[1].value").value("32"));
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].key").value(org.hamcrest.Matchers.contains("CPU")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[0].value").value(org.hamcrest.Matchers.contains("Intel Core Ultra 5")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[1].value").value(org.hamcrest.Matchers.contains("Intel Core Ultra 7")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'RAM')].key").value(org.hamcrest.Matchers.contains("RAM")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'RAM')].unit").value(org.hamcrest.Matchers.contains("GB")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'RAM')].values[0].value").value(org.hamcrest.Matchers.contains("16")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'RAM')].values[1].value").value(org.hamcrest.Matchers.contains("32")));
     }
 
     @Test
@@ -85,10 +85,10 @@ class CatalogPersistenceIT {
         mockMvc.perform(get("/api/products/compare")
                         .param("variantId", "3001", "3003"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.specificationRows[0].key").value("CPU"))
-                .andExpect(jsonPath("$.specificationRows[0].values[0].known").value(true))
-                .andExpect(jsonPath("$.specificationRows[0].values[1].known").value(false))
-                .andExpect(jsonPath("$.specificationRows[0].values[1].value").value("Chưa rõ"));
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].key").value(org.hamcrest.Matchers.contains("CPU")))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[0].known").value(org.hamcrest.Matchers.contains(true)))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[1].known").value(org.hamcrest.Matchers.contains(false)))
+                .andExpect(jsonPath("$.specificationRows[?(@.key == 'CPU')].values[1].value").value(org.hamcrest.Matchers.contains("Chưa rõ")));
     }
 
     @Test

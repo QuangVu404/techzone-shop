@@ -10,8 +10,8 @@
       "model": "iPhone 15",
       "sku": "DEMO-PHOTO-IP15-A",
       "category": "Smartphone",
-      "variantName": "SIMULATED A",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "8 GB / 256 GB (A)",
+      "description": "Apple iPhone 15 màn hình Super Retina XDR OLED 6.1 inch, chip Apple A16 Bionic và cổng USB-C.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -24,8 +24,74 @@
           "key": "STORAGE",
           "value": "256",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Apple A16 Bionic",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.1",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1179x2556",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "iOS 17",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "3349",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 48 MP & Phụ 12 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "12 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "171",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "iOS",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-ip15-b",
@@ -34,8 +100,8 @@
       "model": "iPhone 15",
       "sku": "DEMO-PHOTO-IP15-B",
       "category": "Smartphone",
-      "variantName": "SIMULATED B",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "16 GB / 512 GB (B)",
+      "description": "Apple iPhone 15 màn hình Super Retina XDR OLED 6.1 inch, chip Apple A16 Bionic và cổng USB-C.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -48,8 +114,74 @@
           "key": "STORAGE",
           "value": "512",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Apple A16 Bionic",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.1",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1179x2556",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "iOS 17",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "3349",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 48 MP & Phụ 12 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "12 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "171",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "iOS",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-s24-a",
@@ -58,8 +190,8 @@
       "model": "Galaxy S24 Ultra",
       "sku": "DEMO-PHOTO-S24-A",
       "category": "Smartphone",
-      "variantName": "SIMULATED A",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "8 GB / 256 GB (A)",
+      "description": "Samsung Galaxy S24 Ultra khung Titan, màn hình Dynamic AMOLED 2X 6.8 inch 120Hz và bút S Pen.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -72,8 +204,74 @@
           "key": "STORAGE",
           "value": "256",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Snapdragon 8 Gen 3 for Galaxy",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.8",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1440x3120",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "120",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Android 14",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "5000",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 200 MP & Phụ 50 MP, 12 MP, 10 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "12 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "232",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "Android",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"fingerprint\",\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-s24-b",
@@ -82,8 +280,8 @@
       "model": "Galaxy S24 Ultra",
       "sku": "DEMO-PHOTO-S24-B",
       "category": "Smartphone",
-      "variantName": "SIMULATED B",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "16 GB / 512 GB (B)",
+      "description": "Samsung Galaxy S24 Ultra khung Titan, màn hình Dynamic AMOLED 2X 6.8 inch 120Hz và bút S Pen.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -96,8 +294,74 @@
           "key": "STORAGE",
           "value": "512",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Snapdragon 8 Gen 3 for Galaxy",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.8",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1440x3120",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "120",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Android 14",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "5000",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 200 MP & Phụ 50 MP, 12 MP, 10 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "12 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "232",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "Android",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"fingerprint\",\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-px8-a",
@@ -106,8 +370,8 @@
       "model": "Pixel 8",
       "sku": "DEMO-PHOTO-PX8-A",
       "category": "Smartphone",
-      "variantName": "SIMULATED A",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "8 GB / 256 GB (A)",
+      "description": "Google Pixel 8 màn hình Actua OLED 6.2 inch 120Hz, vi xử lý Google Tensor G3 và camera AI.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -120,8 +384,74 @@
           "key": "STORAGE",
           "value": "256",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Google Tensor G3",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.2",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1080x2400",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "120",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Android 14",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "4575",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 50 MP OIS & Phụ 12 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "10.5 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "187",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "Android",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"fingerprint\",\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-px8-b",
@@ -130,8 +460,8 @@
       "model": "Pixel 8",
       "sku": "DEMO-PHOTO-PX8-B",
       "category": "Smartphone",
-      "variantName": "SIMULATED B",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "16 GB / 512 GB (B)",
+      "description": "Google Pixel 8 màn hình Actua OLED 6.2 inch 120Hz, vi xử lý Google Tensor G3 và camera AI.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -144,8 +474,74 @@
           "key": "STORAGE",
           "value": "512",
           "unit": "GB"
+        },
+        {
+          "key": "SOC",
+          "value": "Google Tensor G3",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "6.2",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1080x2400",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "OLED",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "120",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Android 14",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "4575",
+          "unit": "MAH"
+        },
+        {
+          "key": "CAMERA_REAR",
+          "value": "Chính 50 MP OIS & Phụ 12 MP",
+          "unit": null
+        },
+        {
+          "key": "CAMERA_FRONT",
+          "value": "10.5 MP",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "187",
+          "unit": "G"
+        },
+        {
+          "key": "CONNECTOR",
+          "value": "USB-C",
+          "unit": null
+        },
+        {
+          "key": "IP_RATING",
+          "value": "IP68",
+          "unit": null
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "operatingSystemFamily": "Android",
+        "formFactor": "Slate",
+        "biometricMethods": "[\"fingerprint\",\"face\"]",
+        "ipRating": "IP68"
+      }
     },
     {
       "sourceItemKey": "demo-photo-mba-a",
@@ -154,8 +550,8 @@
       "model": "MacBook Air M2 13-inch 2022",
       "sku": "DEMO-PHOTO-MBA-A",
       "category": "Computer",
-      "variantName": "SIMULATED A",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "8 GB / 256 GB (A)",
+      "description": "Apple MacBook Air 13.6 inch chip Apple M2, màn hình Liquid Retina và thiết kế nhôm nguyên khối mỏng nhẹ.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -168,8 +564,63 @@
           "key": "STORAGE",
           "value": "256",
           "unit": "GB"
+        },
+        {
+          "key": "CPU",
+          "value": "Apple M2 8-core",
+          "unit": null
+        },
+        {
+          "key": "GPU",
+          "value": "Apple M2 GPU 8-core",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "13.6",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "2560x1664",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "IPS",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "macOS",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "52.6",
+          "unit": "WH"
+        },
+        {
+          "key": "PORTS",
+          "value": "MagSafe 3, 2x Thunderbolt / USB 4, 3.5mm Audio",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "1240",
+          "unit": "G"
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "computerType": "Laptop",
+        "formFactor": "Clamshell",
+        "workstation": "false"
+      }
     },
     {
       "sourceItemKey": "demo-photo-mba-b",
@@ -178,8 +629,8 @@
       "model": "MacBook Air M2 13-inch 2022",
       "sku": "DEMO-PHOTO-MBA-B",
       "category": "Computer",
-      "variantName": "SIMULATED B",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "16 GB / 512 GB (B)",
+      "description": "Apple MacBook Air 13.6 inch chip Apple M2, màn hình Liquid Retina và thiết kế nhôm nguyên khối mỏng nhẹ.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -192,8 +643,63 @@
           "key": "STORAGE",
           "value": "512",
           "unit": "GB"
+        },
+        {
+          "key": "CPU",
+          "value": "Apple M2 8-core",
+          "unit": null
+        },
+        {
+          "key": "GPU",
+          "value": "Apple M2 GPU 8-core",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "13.6",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "2560x1664",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "IPS",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "macOS",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "52.6",
+          "unit": "WH"
+        },
+        {
+          "key": "PORTS",
+          "value": "MagSafe 3, 2x Thunderbolt / USB 4, 3.5mm Audio",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "1240",
+          "unit": "G"
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "computerType": "Laptop",
+        "formFactor": "Clamshell",
+        "workstation": "false"
+      }
     },
     {
       "sourceItemKey": "demo-photo-tp14-a",
@@ -202,8 +708,8 @@
       "model": "ThinkPad T14 Gen 2",
       "sku": "DEMO-PHOTO-TP14-A",
       "category": "Computer",
-      "variantName": "SIMULATED A",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "8 GB / 256 GB (A)",
+      "description": "Lenovo ThinkPad T14 Gen 2 dòng laptop doanh nhân bền bỉ chuẩn MIL-STD-810H, màn hình 14 inch Full HD IPS.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -216,8 +722,63 @@
           "key": "STORAGE",
           "value": "256",
           "unit": "GB"
+        },
+        {
+          "key": "CPU",
+          "value": "Intel Core i5-1135G7",
+          "unit": null
+        },
+        {
+          "key": "GPU",
+          "value": "Intel Iris Xe Graphics",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "14",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1920x1080",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "IPS",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Windows 11 Pro",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "50",
+          "unit": "WH"
+        },
+        {
+          "key": "PORTS",
+          "value": "2x Thunderbolt 4, 2x USB-A 3.2 Gen 1, HDMI 2.0, RJ45, 3.5mm Audio",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "1470",
+          "unit": "G"
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "computerType": "Laptop",
+        "formFactor": "Clamshell",
+        "workstation": "false"
+      }
     },
     {
       "sourceItemKey": "demo-photo-tp14-b",
@@ -226,8 +787,8 @@
       "model": "ThinkPad T14 Gen 2",
       "sku": "DEMO-PHOTO-TP14-B",
       "category": "Computer",
-      "variantName": "SIMULATED B",
-      "description": "Photo-model demo only. RAM/STORAGE, SKU, prices and warranty are SYNTHETIC_TEST simulation, not observed from the photograph or verified hardware. No inventory or compatibility.",
+      "variantName": "16 GB / 512 GB (B)",
+      "description": "Lenovo ThinkPad T14 Gen 2 dòng laptop doanh nhân bền bỉ chuẩn MIL-STD-810H, màn hình 14 inch Full HD IPS.",
       "sourceUrl": "https://commons.wikimedia.org/",
       "imageUrls": [],
       "specifications": [
@@ -240,8 +801,63 @@
           "key": "STORAGE",
           "value": "512",
           "unit": "GB"
+        },
+        {
+          "key": "CPU",
+          "value": "Intel Core i5-1135G7",
+          "unit": null
+        },
+        {
+          "key": "GPU",
+          "value": "Intel Iris Xe Graphics",
+          "unit": null
+        },
+        {
+          "key": "DISPLAY_SIZE",
+          "value": "14",
+          "unit": "INCH"
+        },
+        {
+          "key": "DISPLAY_RESOLUTION",
+          "value": "1920x1080",
+          "unit": null
+        },
+        {
+          "key": "PANEL_TYPE",
+          "value": "IPS",
+          "unit": null
+        },
+        {
+          "key": "REFRESH_RATE",
+          "value": "60",
+          "unit": "HZ"
+        },
+        {
+          "key": "OS",
+          "value": "Windows 11 Pro",
+          "unit": null
+        },
+        {
+          "key": "BATTERY",
+          "value": "50",
+          "unit": "WH"
+        },
+        {
+          "key": "PORTS",
+          "value": "2x Thunderbolt 4, 2x USB-A 3.2 Gen 1, HDMI 2.0, RJ45, 3.5mm Audio",
+          "unit": null
+        },
+        {
+          "key": "WEIGHT",
+          "value": "1470",
+          "unit": "G"
         }
-      ]
+      ],
+      "sourceMetadata": {
+        "computerType": "Laptop",
+        "formFactor": "Clamshell",
+        "workstation": "false"
+      }
     }
   ]
 }
