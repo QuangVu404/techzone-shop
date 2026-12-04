@@ -61,6 +61,7 @@ public class RecommendationController {
 				? "public" : context.trim().toLowerCase(Locale.ROOT);
 		RecommendationList recommendations = switch (normalizedContext) {
 			case "public" -> recommend(primaryVariantId, limit);
+			case "personalized" -> _useCase.executePersonalized(primaryVariantId,authenticatedCustomer(authentication).getCustomerId(),limit);
 			case "cart" -> {
 				Customer customer = authenticatedCustomer(authentication);
 				ShoppingCart cart;
@@ -71,7 +72,7 @@ public class RecommendationController {
 				}
 				yield recommend(primaryVariantId, cart.getCartId(), limit);
 			}
-			default -> throw new IllegalArgumentException("context must be public or cart");
+			default -> throw new IllegalArgumentException("context must be public, personalized or cart");
 		};
 		return RecommendationView.from(recommendations, display.readImages(recommendations.getCandidateVariantIds()));
 	}
@@ -89,7 +90,7 @@ public class RecommendationController {
 	}
 
 	public record RecommendationView(UUID requestId, long primaryVariantId, String strategy,
-			String modelVersion, Instant generatedAt, List<AccessoryView> items) {
+			String modelVersion, Instant generatedAt, boolean personalized,String personalizationSource,List<AccessoryView> items) {
 		private static RecommendationView from(RecommendationList recommendations,
 				List<techzone.infrastructure.CatalogDisplayRepository.Image> images) {
 			var byVariant = new java.util.HashMap<Long, techzone.infrastructure.CatalogDisplayRepository.Image>();
@@ -97,6 +98,7 @@ public class RecommendationController {
 			return new RecommendationView(recommendations.getRequestId(),
 					recommendations.getPrimaryVariant().getVariantId(), recommendations.getStrategy(),
 					recommendations.getModelVersion(), recommendations.getGeneratedAt(),
+					recommendations.isPersonalized(),recommendations.getPersonalizationSource(),
 					recommendations.getRules().stream().map(rule -> AccessoryView.from(rule,
 							byVariant.get(rule.getAccessoryVariant().getVariantId()))).toList());
 		}

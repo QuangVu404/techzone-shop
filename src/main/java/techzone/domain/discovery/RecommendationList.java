@@ -21,6 +21,7 @@ public class RecommendationList {
 	private java.lang.String _modelVersion;
 	private Instant _generatedAt;
 	private List<CompatibilityRule> _rules = List.of();
+	private String _personalizationSource = "NONE";
 	public Customer _customer;
 	public ProductVariant _primaryVariant;
 
@@ -76,6 +77,13 @@ public class RecommendationList {
 	public String getModelVersion() {
 		return _modelVersion;
 	}
+	public void markPersonalized(String source) {
+		if(!java.util.Set.of("LIVE","DEMO_SYNTHETIC").contains(source)
+				|| !java.util.Set.of("HYBRID","COLLABORATIVE").contains(_strategy))throw new IllegalArgumentException("Invalid personalization provenance");
+		_personalizationSource=source;
+	}
+	public boolean isPersonalized(){return !"NONE".equals(_personalizationSource);}
+	public String getPersonalizationSource(){return _personalizationSource;}
 
 	public Instant getGeneratedAt() {
 		return _generatedAt;

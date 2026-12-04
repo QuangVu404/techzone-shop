@@ -17,12 +17,19 @@ public class CartUseCase {
 	private final CartRepository _cartRepository;
 	private final CatalogRepository _catalogRepository;
 	private final InventoryRepository _inventoryRepository;
+	private final InteractionUseCase interactions;
 
 	public CartUseCase(CartRepository cartRepository, CatalogRepository catalogRepository,
 			InventoryRepository inventoryRepository) {
+		this(cartRepository,catalogRepository,inventoryRepository,null);
+	}
+	@org.springframework.beans.factory.annotation.Autowired
+	public CartUseCase(CartRepository cartRepository,CatalogRepository catalogRepository,
+			InventoryRepository inventoryRepository,InteractionUseCase interactions) {
 		_cartRepository = cartRepository;
 		_catalogRepository = catalogRepository;
 		_inventoryRepository = inventoryRepository;
+		this.interactions=interactions;
 	}
 
 	@Transactional
@@ -60,7 +67,9 @@ public class CartUseCase {
 		}
 		requireStock(aVariantId, resultingQuantity);
 		cart.addItem(variant, aQuantity, Instant.now());
-		return saveAndReload(cart);
+		ShoppingCart saved=saveAndReload(cart);
+		if(interactions!=null)interactions.afterCartCommit(aCustomerId,aVariantId);
+		return saved;
 	}
 
 	@Transactional

@@ -126,6 +126,35 @@ class RecommendUseCaseTest {
 		assertThat(result.getCandidateVariantIds()).containsExactly(20L);
 	}
 
+    @Test void collaborativeCannotEscapeEligibleSetAndRevocationRestoresOriginalE5Order() {
+        var primary=primary();var first=accessory(20,"ACC-20");var second=accessory(30,"ACC-30");
+        stubEligibility(primary,List.of(rule(100,primary,first),rule(101,primary,second)));
+        var customer=new techzone.domain.customer.Customer(77,"cf@example.test",null,Instant.now(),Instant.now());
+        when(discovery.requireActiveCustomer(77)).thenReturn(customer);
+        var cf=mock(techzone.infrastructure.CollaborativeRecommender.class);
+        when(cf.available()).thenReturn(true);
+        var ranking=mock(RankingAdapter.class);when(ranking.modelVersion()).thenReturn("e5-test");
+        when(ranking.rank(anyList(),anyString(),anyInt())).thenReturn(List.of(first,second));
+        var preference=new DiscoveryRepository.Preferences(true,"LIVE",Instant.now(),Instant.now());
+        var valid=new techzone.infrastructure.CollaborativeRecommender.Result(java.util.Map.of(30L,2.0),"cf-v1",preference);
+        when(cf.score(77,List.of(20L,30L))).thenReturn(valid);
+        when(cf.stillConsented(77,valid)).thenReturn(true);
+        var useCase=new RecommendUseCase(List.of(ranking),catalog,discovery,inventory,carts,cf);
+        var personalized=useCase.executePersonalized(10,77,1);
+        assertThat(personalized.getCandidateVariantIds()).containsExactly(30L);
+        assertThat(personalized.getStrategy()).isEqualTo("HYBRID");
+        assertThat(personalized.getPersonalizationSource()).isEqualTo("LIVE");
+        when(cf.stillConsented(77,valid)).thenReturn(false);
+        var revoked=useCase.executePersonalized(10,77,1);
+        assertThat(revoked.getCandidateVariantIds()).containsExactly(20L);
+        assertThat(revoked.isPersonalized()).isFalse();assertThat(revoked.getStrategy()).isEqualTo("RANKING");
+        when(cf.score(77,List.of(20L,30L))).thenReturn(new techzone.infrastructure.CollaborativeRecommender.Result(java.util.Map.of(99L,9.0),"bad",preference));
+        assertThat(useCase.executePersonalized(10,77,2).getCandidateVariantIds()).containsExactly(20L,30L);
+        when(cf.score(77,List.of(20L,30L))).thenReturn(valid);when(cf.stillConsented(77,valid)).thenReturn(true);
+        when(inventory.findSellableQuantity(30)).thenReturn(5,0);
+        assertThat(useCase.executePersonalized(10,77,2).getCandidateVariantIds()).containsExactly(20L);
+    }
+
 	private RecommendUseCase useCase(RankingAdapter ranking) {
 		return new RecommendUseCase(List.of(ranking), catalog, discovery, inventory, carts);
 	}

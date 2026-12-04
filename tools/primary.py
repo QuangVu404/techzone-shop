@@ -261,6 +261,8 @@ class Main:
         from startup.demo_catalog import prepare, prepare_compatibility
         prepare(self,ROOT,STATE,save,sha)
         prepare_compatibility(self,ROOT,STATE,save,sha)
+        from startup.collaborative_demo import prepare as prepare_collaborative
+        prepare_collaborative(self,ROOT,STATE,save,sha)
         for role in ('text', 'image'):
             result = self.dc('run', '--rm', '--no-deps', 'app', '--techzone.catalog.command=check-' + role + '-vectors',
                 name='check-' + role + '-index', check=False)
@@ -270,6 +272,7 @@ class Main:
         self.dc('up', '--no-deps', '-d', 'app', name='app-start')
         self.wait(lambda: self.http(self.url('/api/storefront/config')), 'Spring Boot')
         print('Demo login: demo1@techzone.invalid / DemoTechZone2026! (or demo2@techzone.invalid)',flush=True)
+        print('Collaborative demo: demo-cf@techzone.invalid / DemoTechZone2026!',flush=True)
         return self.status()
 
     def status(self):

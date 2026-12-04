@@ -51,6 +51,7 @@ VALUES (604,now(),now()+interval '1 year','STANDARD','ACTIVE',603);
 INSERT INTO rma_request(rma_id,customer_id,reason_code,rma_status,created_at,warranty_id)
 VALUES (605,100,'FAULT','SUBMITTED',now(),604);
 
+INSERT INTO personalization_profile(customer_id,enabled,consented_at,updated_at,purpose) VALUES (100,true,now(),now(),'LIVE');
 INSERT INTO interaction_event(event_id,variant_id,event_type,occurred_at,customer_id) VALUES (701,211,'CLICK',now(),100);
 INSERT INTO search_request(search_request_id,request_id,query_text,page,requested_at,page_size)
 VALUES (702,'00000000-0000-0000-0000-000000000001','Laptop',0,now(),20);
@@ -94,7 +95,7 @@ BEGIN
         IF row_count=0 THEN RAISE EXCEPTION 'Missing fixture for %',t.tablename; END IF;
         verified:=verified+1;
     END LOOP;
-    IF verified<>46 THEN RAISE EXCEPTION 'Unexpected number of tables: %',verified; END IF;
+    IF verified<>47 THEN RAISE EXCEPTION 'Unexpected number of tables: %',verified; END IF;
     RAISE NOTICE 'Wrote and read fixtures in % tables',verified;
 END
 $$;

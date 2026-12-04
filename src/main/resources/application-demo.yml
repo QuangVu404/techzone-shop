@@ -17,6 +17,10 @@ techzone:
   payment:
     provider: demo
   recommendation:
+    collaborative:
+      enabled: true
+      demo-location: file:/catalog/demo/collaborative-demo-v1.json
+      demo-sha256: 9ff52e01142c16d8a99efbe50a0a269db248aca97ff03072b1ec57d703d61912
     ranking-enabled: ${TECHZONE_RECOMMENDATION_RANKING_ENABLED:true}
   notification:
     provider: demo

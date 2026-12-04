@@ -2,7 +2,7 @@ import {categoryName,specLabel,specUnit,customerSpecs,highlights,generalInformat
 import {request,loadConfiguration,configuration,authenticated,connect,disconnect,identity,identityScope,setSubjectScope,setTokenRefresher} from './api.js';
 import {$,show,money,el,box,safeLink,photo,placeholder,credit,notice,button} from './ui.js';
 
-const state={page:0,size:12,mode:'text',retrieval:'text',selected:new Map(),lastCount:0,total:null,image:null,preview:null,searchSeq:0,cart:null,order:null,pending:null,scope:null,authEpoch:0};
+const state={page:0,size:12,mode:'text',retrieval:'text',selected:new Map(),lastCount:0,total:null,image:null,preview:null,searchSeq:0,cart:null,order:null,pending:null,scope:null,personalization:null,authEpoch:0};
 let searchAbort, orderTimer, recorder, stream, recordTimer, voiceAbort, voiceSequence=0, detailSequence=0, orderReadSequence=0;
 let cartQueue=Promise.resolve(), cartQueueIdentity;
 let sso;
@@ -154,7 +154,7 @@ async function openDetail(productId,variantId) {
       if(!rows.length)specs.append(el('p',{class:'text-secondary'},'Chưa có thông số kỹ thuật.'));
       const sources=detail.sources.filter(s=>s.variantId===variant.variantId);
       if(sources.some(s=>s.sourceKey==='TECHAPI_CC_BY_SA_V1'))specs.append(el('p',{class:'credit'},safeLink('https://github.com/GetTechAPI/TechAPI','Data from TechAPI'),' · ',safeLink('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')));
-      loadRecommendations(variant.variantId,'public',recommendations);
+      loadRecommendations(variant.variantId,state.personalization?.enabled?'personalized':'public',recommendations);
     }
     paint();
     $('#productModalBody').scrollTop=0;$('#productModal').scrollTop=0;
@@ -176,10 +176,15 @@ async function loadRecommendations(variantId,context,target,locked=false) {
   show(target);
   box(target,'Đang tìm phụ kiện tương thích…','',false,true);
   try {
-    const data=await request(`/api/products/variants/${variantId}/recommendations?context=${context}&limit=6`,{protectedRoute:context==='cart'});
-    if(target._request!==token || (context==='cart' && identity()!==epoch))return;
-    if(context==='public' && !data.items.length) {target.replaceChildren();show(target,false);return;}
-    target.replaceChildren(el('h4',{class:'h5'},'Phụ kiện tương thích'));
+    if(context==='personalized') {
+      try {await request('/api/personalization/views',{method:'POST',body:{variantId,eventKey:crypto.randomUUID()},protectedRoute:true});} catch(error) { /* Optional interaction must not hide eligible accessories. */ }
+      if(identity()!==epoch)return;
+    }
+    const data=await request(`/api/products/variants/${variantId}/recommendations?context=${context}&limit=6`,{protectedRoute:context!=='public'});
+    if(target._request!==token || identity()!==epoch)return;
+    if(context!=='cart' && !data.items.length) {target.replaceChildren();show(target,false);return;}
+    target.replaceChildren(el('h4',{class:'h5'},data.personalized?'Phụ kiện tương thích · Dành cho bạn':'Phụ kiện tương thích'));
+    if(data.personalizationSource==='DEMO_SYNTHETIC')target.append(el('p',{class:'small text-secondary'},'Dữ liệu mô phỏng DEMO'));
     if(!data.items.length)target.append(el('p',{class:'text-secondary'},'Chưa có phụ kiện đủ điều kiện cho cấu hình này.'));
     const row=el('div',{class:'row g-3'});
     for(const item of data.items) {
@@ -194,7 +199,7 @@ async function loadRecommendations(variantId,context,target,locked=false) {
       card.append(add);row.append(el('div',{class:context==='cart'?'col-md-6':'col-md-4'},card));
     }
     target.append(row);
-  } catch(error) {if(target._request===token && (context!=='cart' || identity()===epoch))box(target,'Không tải được gợi ý',error.message,true);}
+  } catch(error) {if(target._request===token && identity()===epoch)box(target,'Không tải được gợi ý',error.message,true);}
 }
 
 async function addToCart(variantId) {
@@ -349,7 +354,7 @@ async function chooseImage(file) {
 }
 async function applyIdentity(value) {
   if(!crypto.subtle || !crypto.randomUUID){box($('#authStatus'),'Cần HTTPS hoặc localhost','Trình duyệt cần Web Crypto để bảo vệ phạm vi phiên và tạo khóa checkout.',true);return;}
-  connect(value);state.authEpoch++;state.cart=null;state.order=null;state.pending=null;clearTimeout(orderTimer);$('#cartCount').textContent='0';$('#cartContent').replaceChildren();$('#orderContent').replaceChildren();$('#authButton').classList.remove('auth-active');$('#authButton').textContent='Tài khoản';
+  connect(value);state.personalization=null;show($('#personalizationSettings'),false);state.authEpoch++;state.cart=null;state.order=null;state.pending=null;clearTimeout(orderTimer);$('#cartCount').textContent='0';$('#cartContent').replaceChildren();$('#orderContent').replaceChildren();$('#authButton').classList.remove('auth-active');$('#authButton').textContent='Tài khoản';
   const epoch=identity();
   try {
     if(['main','demo'].includes(configuration().deploymentMode) && configuration().authenticationMode==='jwt') {
@@ -360,12 +365,31 @@ async function applyIdentity(value) {
     try {const saved=JSON.parse(sessionStorage.getItem(pendingStorage));if(saved?.scope===state.scope)state.pending=saved;else sessionStorage.removeItem(pendingStorage);} catch {sessionStorage.removeItem(pendingStorage);}
     const cart=await request('/api/cart',{protectedRoute:true});if(epoch!==identity())return;setCart(cart);$('#authButton').classList.add('auth-active');$('#authButton').textContent='Đã kết nối';box($('#authStatus'),'Đã kết nối','Bạn có thể tiếp tục mua sắm và theo dõi đơn hàng.');closeAuthDialog();$('#credential').value='';
     if(new URLSearchParams(location.search).has('paymentReturn') && state.pending?.orderId)history.replaceState(null,'',`/#order/${state.pending.orderId}`);
+    await loadPersonalization(epoch);
     route();
   }
   catch(error){if(epoch===identity()){disconnect();state.scope=null;state.pending=null;box($('#authStatus'),'Không thể kết nối',error.message,true);}}
 }
+async function loadPersonalization(epoch=identity()) {
+  try {
+    const prefs=await request('/api/personalization/preferences',{protectedRoute:true});if(epoch!==identity())return;
+    state.personalization=prefs;$('#personalizationEnabled').checked=prefs.enabled;
+    $('#personalizationStatus').textContent=prefs.demoSynthetic?'Tài khoản minh họa dùng dữ liệu mô phỏng DEMO.':'';
+    show($('#personalizationSettings'),prefs.available);
+  } catch(error) {if(epoch===identity())state.personalization=null;}
+}
+$('#personalizationEnabled').addEventListener('change',async e=>{
+  const epoch=identity(),input=e.target;input.disabled=true;
+  try {
+    const prefs=await request('/api/personalization/preferences',{method:'PUT',body:{enabled:input.checked},protectedRoute:true});
+    if(epoch!==identity())return;state.personalization=prefs;input.checked=prefs.enabled;
+    $('#personalizationStatus').textContent=prefs.enabled?'Đã bật gợi ý dành cho bạn.':'Đã tắt và xóa lịch sử tương tác dùng cho gợi ý.';
+    closeDialog('#productModal');if(location.hash==='#cart')loadCart();
+  } catch(error) {if(epoch===identity()){input.checked=Boolean(state.personalization?.enabled);$('#personalizationStatus').textContent=error.message;}}
+  finally {input.disabled=false;}
+});
 function signOut() {
-  disconnect();state.authEpoch++;clearTimeout(orderTimer);state.cart=null;state.order=null;state.pending=null;state.scope=null;sessionStorage.removeItem(pendingStorage);$('#credential').value='';$('#cartCount').textContent='0';$('#cartContent').replaceChildren();$('#orderContent').replaceChildren();$('#authButton').classList.remove('auth-active');$('#authButton').textContent='Tài khoản';box($('#authStatus'),'Đã ngắt kết nối','Thông tin xác thực và phiên checkout đã được xóa khỏi tab.');route();
+  disconnect();state.personalization=null;show($('#personalizationSettings'),false);state.authEpoch++;clearTimeout(orderTimer);state.cart=null;state.order=null;state.pending=null;state.scope=null;sessionStorage.removeItem(pendingStorage);$('#credential').value='';$('#cartCount').textContent='0';$('#cartContent').replaceChildren();$('#orderContent').replaceChildren();$('#authButton').classList.remove('auth-active');$('#authButton').textContent='Tài khoản';box($('#authStatus'),'Đã ngắt kết nối','Thông tin xác thực và phiên checkout đã được xóa khỏi tab.');route();
   if(sso?.authenticated)sso.logout({redirectUri:location.origin+'/'}).catch(()=>notice('Không thể kết thúc phiên đăng nhập tại nhà cung cấp.',true));
 }
 function route() {

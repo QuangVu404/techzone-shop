@@ -18,6 +18,9 @@ import techzone.infrastructure.CatalogRepository;
 import techzone.infrastructure.DiscoveryRepository;
 import techzone.infrastructure.InventoryRepository;
 import techzone.infrastructure.RankingAdapter;
+import techzone.infrastructure.CollaborativeRecommender;
+import techzone.domain.customer.Customer;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Service
 public class RecommendUseCase {
@@ -32,10 +35,17 @@ public class RecommendUseCase {
 	private final DiscoveryRepository _discoveryRepository;
 	private final InventoryRepository _inventoryRepository;
 	private final CartRepository _cartRepository;
+	private final CollaborativeRecommender collaborative;
 
 	public RecommendUseCase(List<RankingAdapter> rankingAdapters, CatalogRepository catalogRepository,
 			DiscoveryRepository discoveryRepository, InventoryRepository inventoryRepository,
 			CartRepository cartRepository) {
+		this(rankingAdapters,catalogRepository,discoveryRepository,inventoryRepository,cartRepository,null);
+	}
+	@Autowired
+	public RecommendUseCase(List<RankingAdapter> rankingAdapters,CatalogRepository catalogRepository,
+			DiscoveryRepository discoveryRepository,InventoryRepository inventoryRepository,CartRepository cartRepository,
+			CollaborativeRecommender collaborative) {
 		Objects.requireNonNull(rankingAdapters, "rankingAdapters");
 		if (rankingAdapters.size() > 1) {
 			throw new IllegalStateException("Configure at most one RankingAdapter");
@@ -45,6 +55,7 @@ public class RecommendUseCase {
 		_discoveryRepository = discoveryRepository;
 		_inventoryRepository = inventoryRepository;
 		_cartRepository = cartRepository;
+		this.collaborative=collaborative;
 	}
 
 	public RecommendationList execute(long aPrimaryVariantId, long aCartId, int aLimit) {
@@ -57,17 +68,20 @@ public class RecommendUseCase {
 			throw new RecommendationNotFoundException(
 					"Primary variant is not in the verified cart: " + aPrimaryVariantId);
 		}
-		return recommend(aPrimaryVariantId, cart, aLimit);
+		return recommend(aPrimaryVariantId, cart, cart.getCustomer(), aLimit);
 	}
 
 	/**
 	 * Use the public catalogue and the selected primary variant. Apply the same compatibility and availability checks as the verified cart path.
 	 */
 	public RecommendationList execute(long aPrimaryVariantId, int aLimit) {
-		return recommend(aPrimaryVariantId, null, aLimit);
+		return recommend(aPrimaryVariantId, null, null, aLimit);
+	}
+	public RecommendationList executePersonalized(long primaryVariantId,long customerId,int limit) {
+		return recommend(primaryVariantId,null,_discoveryRepository.requireActiveCustomer(customerId),limit);
 	}
 
-	private RecommendationList recommend(long primaryVariantId, ShoppingCart cart, int limit) {
+	private RecommendationList recommend(long primaryVariantId, ShoppingCart cart, Customer viewer, int limit) {
 		requirePositive(primaryVariantId, "primaryVariantId");
 		requireLimit(limit);
 		ProductVariant primary = requireActivePrimary(primaryVariantId);
@@ -80,12 +94,28 @@ public class RecommendUseCase {
 		if (_rankingAdapter != null && !eligible.isEmpty()) {
 			try {
 				modelVersion = _rankingAdapter.modelVersion();
-				preferredIds = rankedIds(eligible, rankingQuery(primary, cart), limit);
+				preferredIds = rankedIds(eligible, rankingQuery(primary, cart),viewer!=null && collaborative!=null && collaborative.available()?Math.min(1000,eligible.size()):limit);
 				strategy = RANKING_STRATEGY;
 			} catch (RuntimeException exception) {
 				LOGGER.warn("Recommendation ranking failed validation; using stable rule order", exception);
 				strategy = FALLBACK_STRATEGY;
 				modelVersion = null;
+			}
+		}
+		List<Long> baseIds=preferredIds;
+		String baseStrategy=strategy,baseVersion=modelVersion;
+		CollaborativeRecommender.Result personalized=CollaborativeRecommender.Result.empty();
+		if(viewer!=null && collaborative!=null && !eligible.isEmpty()) {
+			try {
+				personalized=collaborative.score(viewer.getCustomerId(),eligible.stream().map(r->r.getAccessoryVariant().getVariantId()).toList());
+				if(!personalized.scores().isEmpty()) {
+					preferredIds=CollaborativeRecommender.fuse(baseIds,personalized.scores(),RANKING_STRATEGY.equals(baseStrategy));
+					strategy=RANKING_STRATEGY.equals(baseStrategy)?"HYBRID":"COLLABORATIVE";
+					modelVersion=(baseVersion==null?"":baseVersion+"+")+personalized.version();
+				}
+			} catch(RuntimeException unavailable) {
+				LOGGER.warn("Collaborative ranking unavailable ({}); retaining eligible baseline",unavailable.getClass().getSimpleName());
+				personalized=CollaborativeRecommender.Result.empty();preferredIds=baseIds;strategy=baseStrategy;modelVersion=baseVersion;
 			}
 		}
 
@@ -96,11 +126,26 @@ public class RecommendUseCase {
 			throw new RecommendationNotFoundException("Primary variant is no longer in the verified cart");
 		}
 		List<CompatibilityRule> currentEligible = eligibleRules(primaryVariantId, currentCart);
+		if(!personalized.scores().isEmpty() && !consentStillValid(viewer.getCustomerId(),personalized)) {
+			personalized=CollaborativeRecommender.Result.empty();preferredIds=baseIds;strategy=baseStrategy;modelVersion=baseVersion;
+		}
 		List<CompatibilityRule> finalRules = orderCurrentRules(preferredIds, currentEligible, limit);
+		if(!personalized.scores().isEmpty()) {
+			var scores=personalized.scores();
+			if(currentEligible.stream().noneMatch(r->scores.containsKey(r.getAccessoryVariant().getVariantId()))) {
+				personalized=CollaborativeRecommender.Result.empty();strategy=baseStrategy;modelVersion=baseVersion;
+				finalRules=orderCurrentRules(baseIds,currentEligible,limit);
+			}
+		}
 		RecommendationList recommendations = new RecommendationList(UUID.randomUUID(), strategy,
-				modelVersion, Instant.now(), cart == null ? null : cart.getCustomer(), currentPrimary, finalRules);
+				modelVersion, Instant.now(), viewer, currentPrimary, finalRules);
+		if(!personalized.scores().isEmpty())recommendations.markPersonalized("SYNTHETIC_TEST".equals(personalized.preference().purpose())?"DEMO_SYNTHETIC":"LIVE");
 		_discoveryRepository.saveRecommendationList(recommendations);
 		return recommendations;
+	}
+
+	private boolean consentStillValid(long customerId,CollaborativeRecommender.Result result) {
+		try {return collaborative.stillConsented(customerId,result);} catch(RuntimeException unavailable){return false;}
 	}
 
 	private List<CompatibilityRule> eligibleRules(long primaryVariantId, ShoppingCart cart) {

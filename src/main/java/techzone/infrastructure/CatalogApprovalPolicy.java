@@ -59,4 +59,7 @@ public class CatalogApprovalPolicy {
 	public String syntheticDataAllowedSql() {
 		return "("+syntheticProfile+" and exists(select 1 from catalog_environment where singleton and environment in ('TEST','DEMO')))";
 	}
+	public boolean syntheticDataAllowed() {
+		return Boolean.TRUE.equals(jdbc.queryForObject("select "+syntheticDataAllowedSql(),Boolean.class));
+	}
 }

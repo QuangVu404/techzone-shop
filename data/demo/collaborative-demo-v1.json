@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "sourceKey": "TECHZONE_CF_DEMO_V1",
+  "purpose": "SYNTHETIC_TEST",
+  "demoUsername": "demo-cf@techzone.invalid",
+  "primarySku": "TZ-CMP-563446DE22",
+  "targetEvents": [
+    {
+      "sku": "TZ-MOU-2C0C01A33E",
+      "eventType": "ADD_TO_CART"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "simulated-peer-01",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-02",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-03",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-04",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-05",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-06",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-07",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-08",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-09",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-10",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-11",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-12",
+      "items": [
+        {
+          "sku": "TZ-MOU-2C0C01A33E",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-KEY-E3788E1F91",
+          "weight": 5
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-13",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-14",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-15",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-16",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-17",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-18",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-19",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-20",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-21",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-22",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-23",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "simulated-peer-24",
+      "items": [
+        {
+          "sku": "TZ-CBL-908E396DFD",
+          "weight": 3
+        },
+        {
+          "sku": "TZ-CBL-82F79CFB7A",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}
