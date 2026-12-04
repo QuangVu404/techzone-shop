@@ -1,0 +1,5 @@
+#if( $class.valueLiteralCount() > 0 )
+#parse("$template-dir/JavaEnum.vm")
+#else
+#parse("$template-dir/JavaClass.original.vm")
+#end
