@@ -21,6 +21,10 @@ ASR/SD10 trả transcript để xác nhận; image/SD11 áp licensed index và m
 
 UC12 hiện hành đọc cùng [sequence E5 trong tập đủ điều kiện](diagrams/UC12-Eligible-Ranking-Sequence.mmd): lọc rule/evidence/tồn/giỏ trước cosine, kiểm snapshot trước/sau encoder và kiểm lại eligibility sau ranking. Lỗi model/index quay về rule; không dùng similarity làm bằng chứng tương thích.
 
+Nhánh cá nhân hóa đọc thêm [sequence collaborative](diagrams/UC12-Collaborative-Sequence.mmd): xác thực owner và consent, tính CF trong tập phụ kiện đã đủ điều kiện, hợp nhất với E5 bằng RRF60 rồi kiểm lại consent/eligibility. Public, ít dữ liệu hoặc thu hồi consent dùng E5/rule baseline; chi tiết tại [UC12 collaborative](USE_CASES.md#uc12-collaborative-và-phạm-vi-fr06).
+
+PNG UC12 và SD02 đã được xuất lại từ model hiện tại; hình nhúng trong Word dùng cùng bytes. Xem thêm [contract collaborative](diagrams/Fig-31-UC12-Collaborative-Contracts.png), [ERD consent/tương tác](diagrams/Fig-12D-UC12-Consent-Interaction-ERD.png) và [quy trình đồng bộ ảnh](VPP_CODE_MAP.md#đồng-bộ-png-và-hình-nhúng-trong-word).
+
 ## Use case ngoài phạm vi coding
 
 UC05–UC07, UC10–UC11 và UC13–UC18 dừng ở [Use Case Diagram](diagrams/Fig-04-Use-Cases.png) và Bảng 6 trong [report](reference/TechZone_Report.docx).

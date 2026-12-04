@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor Buyer
+    participant UI
+    participant InteractionController
+    participant RecommendationController
+    participant InteractionUseCase
+    participant DiscoveryRepository
+    participant RecommendUseCase
+    participant RankingAdapter
+    participant CollaborativeRecommender
+    participant CatalogDisplayReader
+    Buyer->>UI: Bật gợi ý dành cho bạn
+    UI->>InteractionController: PUT preferences(enabled) + JWT
+    InteractionController->>InteractionUseCase: setEnabled(principal customer)
+    InteractionUseCase->>DiscoveryRepository: commit consent
+    UI->>InteractionController: POST views(variantId, eventKey)
+    InteractionController->>InteractionUseCase: recordView(owner, variant, key)
+    InteractionUseCase->>DiscoveryRepository: lock consent, dedupe, retain bounded events
+    UI->>RecommendationController: GET context=personalized + JWT
+    RecommendationController->>RecommendationController: Resolve ACTIVE owner from principal
+    RecommendationController->>RecommendUseCase: executePersonalized(primary, owner, limit)
+    RecommendUseCase->>RecommendUseCase: verified rules + deny + commercial + stock
+    RecommendUseCase->>RankingAdapter: E5 on full eligible set, outside DB transaction
+    RecommendUseCase->>CollaborativeRecommender: score(owner, eligibleIds)
+    CollaborativeRecommender->>DiscoveryRepository: consent + bounded own/peer affinities
+    CollaborativeRecommender-->>RecommendUseCase: positive item cosine or empty/error
+    RecommendUseCase->>RecommendUseCase: equal RRF60; recheck consent, rules, stock/cart
+    RecommendUseCase->>DiscoveryRepository: persist strategy/version/eligible IDs
+    RecommendUseCase-->>RecommendationController: Strategy, version and current eligible variants
+    RecommendationController->>CatalogDisplayReader: readImages(current eligible variant IDs)
+    CatalogDisplayReader-->>RecommendationController: Approved image metadata
+    RecommendationController-->>UI: HYBRID / COLLABORATIVE or baseline, image and product IDs

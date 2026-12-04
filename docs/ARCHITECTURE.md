@@ -1,6 +1,8 @@
 # Kiến trúc TechZone
 
-Một source, Compose `techzone-demo`, driver `tools/primary.py`. PostgreSQL17, Keycloak/JWT, Spring Boot và ba AI worker chạy local; state riêng ở `out/demo/`. DemoPaymentGateway/DemoNotificationGateway triển khai port hiện có, không thay checkout/SD09/outbox. Chỉ cấp bean trong demo, từ chối mixed production profile/DB. VPP/SQL/Java giữ nguyên cấu trúc.
+Một source, Compose `techzone-demo`, driver `tools/primary.py`. PostgreSQL17, Keycloak/JWT, Spring Boot và ba AI worker chạy local; state riêng ở `out/demo/`. DemoPaymentGateway/DemoNotificationGateway triển khai port hiện có, không thay checkout/SD09/outbox. Chỉ cấp bean trong demo, từ chối mixed production profile/DB. Phạm vi nghiệp vụ và schema giữ nguyên.
+
+VPP hiện chứa cả model thiết kế và implementation bundle: 166 Java compilation unit/270 type có tên, bao gồm helper/bootstrap. Custom template chính thức của Instant Generator đọc code đã lưu trong VPP; không suy ra nghiệp vụ từ sơ đồ. Chế độ `implementation` sinh được khi Java trống, giữ annotation/constructor/body/record, kiểm hash và javac trước publication, có journal/rollback. Mode `design` phục vụ skeleton review. Java runtime vẫn chỉ có một cây `src/main/java`; [hợp đồng tái sinh](VPP_CODE_MAP.md#xuất-lại-java).
 
 ## Giao diện và HTTP
 
@@ -55,7 +57,7 @@ Dưới khóa hàng `shopping_cart`, checkout sở hữu khóa khi giỏ ở `CH
 
 ## Ánh xạ PostgreSQL
 
-- ERD nghiệp vụ có **33 bảng và 45 khóa ngoại**. DDL triển khai bổ sung 12 bảng vận hành catalog cùng 12 khóa ngoại, cùng bảng outbox `confirmation_notification` và một FK, nên schema hiện có **46 bảng và 58 khóa ngoại**. Các bảng bổ sung không tạo subtype nghiệp vụ mới. Dùng [DDL PostgreSQL](reference/TechZone_PostgreSQL.sql) và [Hình 12 — ERD](diagrams/Fig-12-PostgreSQL-ERD.png) để đối chiếu phần nghiệp vụ.
+- ERD nghiệp vụ có **33 bảng và 45 khóa ngoại**. DDL triển khai bổ sung 12 bảng vận hành catalog cùng 12 khóa ngoại, cùng bảng outbox `confirmation_notification` và một FK; bổ sung personalization_profile với một FK, nên schema hiện có **47 bảng, 339 cột và 59 khóa ngoại**. Các bảng bổ sung không tạo subtype nghiệp vụ mới. Dùng [DDL PostgreSQL](reference/TechZone_PostgreSQL.sql) và [Hình 12 — ERD](diagrams/Fig-12-PostgreSQL-ERD.png) để đối chiếu phần nghiệp vụ.
 - `User` và `Product` dùng joined inheritance. Khóa chính subtype cũng tham chiếu bảng cha. `Payment` và ba subtype chia sẻ bảng `payment` với discriminator `payment_method`.
 - `user_account.user_id` chia sẻ ID với `app_user`. Khóa của bảng quyền là `(user_id, role_code)`. `shopping_cart.customer_id` có UNIQUE, tạo một giỏ theo khách hàng.
 - `shipping_contact.order_id` có UNIQUE. Mỗi hàng `full_name` thuộc một hồ sơ hoặc một shipping contact theo `ck_full_name_one_owner`. Snapshot của đơn lưu thông tin lúc mua, kể cả khi khách sửa hồ sơ hoặc sổ địa chỉ.
@@ -112,3 +114,5 @@ Các phản hồi đọc đơn mang sequence theo lần request/route; response 
 - Outbox `FAILED/INVALID_RECIPIENT` là terminal cho tự động dispatch. Migration mới xử lý PENDING thiếu/blank recipient, dispatcher xử lý format sai khác; không thay recipient lịch sử theo profile mới. Lỗi provider tạm thời vẫn PENDING/retry và delivery key cũ. Recovery chỉ do operator có review: kiểm đích hợp lệ/đồng ý, sửa đúng row và requeue PENDING với nguyên delivery_key, sent_at NULL; không requeue SENT và không generate key mới. Không có API recovery/email provider production mới.
 
 Database cũ áp [migration FPA](migrations/20261126_final_project_remediation.sql) **sau** backend baseline. SQL canonical khởi tạo database mới đã có FAILED; vẫn có thể áp migration lặp lại. Chỉ migrate database được phê duyệt.
+
+UC12 cá nhân hóa: Presentation xác thực owner; InteractionUseCase điều phối consent/view/cart-after-commit; DiscoveryRepository thực hiện JDBC/khóa consent/retention; CollaborativeRecommender tính cosine và RRF trên tập đủ điều kiện. Không giữ transaction DB qua E5. Xem hợp đồng [UC12/FR06](USE_CASES.md#uc12-collaborative-và-phạm-vi-fr06).

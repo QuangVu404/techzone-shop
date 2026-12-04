@@ -58,3 +58,25 @@ DEMO dùng **AI E5 để xếp hạng phụ kiện đã đủ điều kiện tư
 - `out/`: state riêng, model cache, dependency kiểm thử, log và kết quả sinh lại; không phải source bàn giao.
 
 [Startup](docs/STARTUP_GUIDE.md) · [Kiến trúc](docs/ARCHITECTURE.md) · [Use cases/API](docs/USE_CASES.md) · [Activity](docs/ACTIVITY_MAP.md) · [AI](docs/AI_DESIGN.md) · [Catalog/crawl](docs/CATALOG_GOVERNANCE.md) · [Thiết kế/checksum](docs/VPP_CODE_MAP.md) · [Kiểm thử](docs/TESTING.md)
+
+VPP hiện lưu đầy đủ **166 file Java/270 type**, gồm implementation Spring/JDBC, constructor, annotation, record và bootstrap. Có thể sinh lại khi `src/main/java` trống, trực tiếp bằng **Visual Paradigm → Tools → Code → Instant Generator → Java**:
+
+1. Đóng rồi mở lại `docs/reference/vpp/TechZone_Design_ORM.vpp` để nạp cấu hình mới.
+2. Giữ tab **Model Elements** và toàn bộ lựa chọn dưới hai package gốc **`techzone`**, **`com`**. Template directory đã lưu là `tools/codegen/java-implementation`; encoding **UTF-8**; **Implement abstract operations** tắt để tránh VP thêm trùng phương thức đã có.
+3. Output path: **`D:\pttkhttt\TechZone_Shop\src\main\java`**, rồi bấm **Generate**. Kết quả gồm `techzone/...` và `com/techzone/bootstrap/...`.
+
+Không cần chạy lệnh sinh mã khi dùng GUI. Nếu chuyển repo sang vị trí khác, chọn lại Template directory và Output path theo thư mục mới. [Hướng dẫn và kiểm chứng sinh Java](docs/VPP_CODE_MAP.md#xuất-lại-java). Chế độ `design` chỉ phục vụ xem skeleton.
+
+Nếu cần sinh lại Java (không bắt buộc để khởi động bình thường), cần Visual Paradigm18.1, JDK21 và Docker đang chạy:
+
+```powershell
+python tools/TechZone_Generate_Java.py --vp "C:\Program Files\Visual Paradigm 18.1" --project docs/reference/vpp/TechZone_Design_ORM.vpp --mode implementation --out src/main/java --javac out/jdk21/jdk-21.0.13.1+2/bin/javac.exe
+```
+
+Thay `--javac` bằng đường dẫn JDK21 của bạn nếu khác. Lần đầu công cụ tự tải dependency đúng `pom.xml` bằng container Maven tạm; các lần sau kiểm hash và dùng cache. Kết quả nằm ở `src/main/java/techzone` và `src/main/java/com/techzone/bootstrap`; sau đó chạy `start.ps1`/`start.sh` như trên. File đang có nội dung khác sẽ được giữ lại; chỉ thêm `--overwrite` sau khi xem lại thay đổi.
+
+## Demo gợi ý collaborative
+
+Đăng nhập `demo-cf@techzone.invalid` / `DemoTechZone2026!`, tìm SKU `TZ-CMP-563446DE22`, mở **Xem chi tiết**. Khối **Phụ kiện tương thích · Dành cho bạn** hiển thị ảnh và ưu tiên bàn phím Logitech `TZ-KEY-E3788E1F91`; bấm ảnh/tên để mở đúng SKU. Đối chiếu bằng cửa sổ ẩn danh: cùng tập phụ kiện đủ điều kiện, thứ tự E5 khác. Tài khoản này đã bật cá nhân hóa và có một tương tác mô phỏng; 24 hồ sơ cộng đồng là dữ liệu mô phỏng DEMO, không phải khách hàng/đơn mua thật.
+
+Trong **Tài khoản**, bật/tắt **Gợi ý dành cho bạn**. Tài khoản thường mặc định tắt. Khi bật, chỉ dùng tương tác và đơn CONFIRMED từ sau lần đồng ý trong 90 ngày. Tắt xóa lịch sử tương tác dùng cho gợi ý; bật lại không khôi phục lịch sử cũ. Khi ít dữ liệu hoặc không đủ ba người hỗ trợ một cặp sản phẩm, hệ thống dùng E5/quy tắc. Khởi động lại giữ lựa chọn này, không tự seed lại.

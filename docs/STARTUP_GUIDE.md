@@ -23,9 +23,13 @@ Mở http://localhost:8080/. `demo1@techzone.invalid` hoặc `demo2@techzone.inv
 
 State/log tại `out/demo/`, model tại `out/models/`. Hai volume `techzone-demo-postgres-data`, `techzone-demo-runtime-data` giữ DB/index/inbox. Image `techzone-main-*:local` vẫn là tag được Compose hiện tại sử dụng. Không xóa vì tên tag cũ.
 
+Trong Docker Desktop, giữ stack **`techzone-demo`**: `app`, `postgres`, `keycloak`, `text`, `voice`, `image` chạy và healthy. `state-init` khởi tạo quyền thư mục một lần, `Exited (0)` là bình thường. Launcher tự quản lý thứ tự khởi động; không cần bật từng container.
+
 Xem log: `docker compose --env-file out/demo/runtime.env -p techzone-demo logs --tail 100 app`. Thay `app` bằng `text`, `voice`, `image`, `postgres` hoặc `keycloak` nếu cần. Không xuất nội dung runtime.env ra báo cáo.
 
 ## Database và catalog
+
+Khi cần tạo lại Java từ VPP, dùng **Instant Generator GUI** với cấu hình đã lưu, hoặc lệnh `--mode implementation`, theo [hướng dẫn sinh Java đầy đủ](VPP_CODE_MAP.md#xuất-lại-java). Cả hai sinh được khi `src/main/java` trống, gồm bootstrap và helper; wrapper bổ sung kiểm hash/JDK21 trước khi ghi. Sau đó khởi động bằng launcher như bình thường. Startup không tự sinh lại hoặc ghi đè Java. `pom.xml`, resources và cấu hình dự án vẫn cần được giữ.
 
 Launcher chỉ dùng DB marker DEMO riêng và migration journal có hash. Database mới nạp [SQL chuẩn](reference/TechZone_PostgreSQL.sql); database cũ áp các migration theo thứ tự tên trong [migrations](migrations/), kiểm checksum và journal. Không áp lại seed theo cách reset tồn. DB cũ thiếu journal/khác marker bị từ chối; cần review trước khi nhận quản lý.
 
@@ -58,3 +62,17 @@ Rebuild ghi nguyên tử, giữ bản trước khi lỗi. Startup tự kiểm v�
 - Giữ lại private recovery data/cấu hình của volume cũ trong `out/retained-data/`; chúng không tham gia startup.
 
 Để kiểm thử mà không tiêu hao tồn trên demo hiện tại, dùng source/DB độc lập theo [TESTING](TESTING.md). POSIX dùng chung driver, nhưng không coi kiểm thử Windows là bằng chứng đã nghiệm thu macOS/Linux.
+
+## Dọn artifact và container cũ
+
+Giữ toàn bộ code sinh mã VP: các script `tools/TechZone_*`, `tools/JavaContractInventory.java`, `tools/codegen/`, `tools/vp-templates/`, test liên quan và VPP chuẩn. `tools/vp-templates/java` là bộ template cũ được giữ để đối chiếu; GUI hiện dùng `tools/codegen/java-implementation`.
+
+Chỉ dọn output có thể sinh lại và container TEST đã dừng sau khi kiểm đúng ownership. Giữ `out/demo`, `out/models`, mọi volume DB, private recovery state, snapshot/approval/identity và bằng chứng nghiệm thu. Không global Docker prune và không xóa dữ liệu development/production. Backup VPP đã chuyển vào `out/codegen/recovery/cleanup-20261204/vpp-backups/`; khóa/backup VP được `.gitignore` bỏ qua, không coi là code bàn giao. Không xóa khóa của phiên VP đang mở.
+
+Chi tiết lượt dọn, khôi phục template và kiểm chứng nằm trong `out/reports/cleanup-20261204/`. Đơn/giỏ/tồn DEMO và 166 Java unit được giữ nguyên; 37 test tooling và readiness 292 SKU đạt sau dọn.
+
+## Demo gợi ý collaborative
+
+Đăng nhập `demo-cf@techzone.invalid` / `DemoTechZone2026!`, tìm SKU `TZ-CMP-563446DE22`, mở **Xem chi tiết**. Khối **Phụ kiện tương thích · Dành cho bạn** hiển thị ảnh và ưu tiên bàn phím Logitech `TZ-KEY-E3788E1F91`; bấm ảnh/tên để mở đúng SKU. Đối chiếu bằng cửa sổ ẩn danh: cùng tập phụ kiện đủ điều kiện, thứ tự E5 khác. Tài khoản này đã bật cá nhân hóa và có một tương tác mô phỏng; 24 hồ sơ cộng đồng là dữ liệu mô phỏng DEMO, không phải khách hàng/đơn mua thật.
+
+Trong **Tài khoản**, bật/tắt **Gợi ý dành cho bạn**. Tài khoản thường mặc định tắt. Khi bật, chỉ dùng tương tác và đơn CONFIRMED từ sau lần đồng ý trong 90 ngày. Tắt xóa lịch sử tương tác dùng cho gợi ý; bật lại không khôi phục lịch sử cũ. Khi ít dữ liệu hoặc không đủ ba người hỗ trợ một cặp sản phẩm, hệ thống dùng E5/quy tắc. Khởi động lại giữ lựa chọn này, không tự seed lại.

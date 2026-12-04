@@ -43,10 +43,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--evidence-dir',type=Path,required=True);a=p.parse_args();e=a.evidence_dir.resolve()
     if not e.is_relative_to(ROOT/'out/reports') or e.exists():raise ValueError('Use a new evidence directory under out/reports')
     e.mkdir(parents=True);schema=physical_schema();(e/'physical-schema.json').write_text(json.dumps(schema,indent=2),encoding='utf8')
-    project=ROOT/'docs/reference/vpp/TechZone_Design_ORM.vpp';expected=module('generator','tools/TechZone_Generate_Java.py').java_model(project)
+    project=ROOT/'docs/reference/vpp/TechZone_Design_ORM.vpp';expected=module('generator','tools/TechZone_Generate_Java.py').java_model(project,include_bootstrap=True)
     erd=module('erd','tools/TechZone_Catalog_ERD.py')
     with sqlite3.connect(project.resolve().as_uri()+'?mode=ro',uri=True) as db:
         erd.validate(db,schema)
+        declared_java_types=db.execute("""WITH RECURSIVE java_scope(id,kind) AS (
+          SELECT ID,MODEL_TYPE FROM MODEL_ELEMENT WHERE MODEL_TYPE='Package' AND PARENT_ID IS NULL AND NAME IN ('techzone','com')
+          UNION ALL SELECT m.ID,m.MODEL_TYPE FROM MODEL_ELEMENT m JOIN java_scope p ON m.PARENT_ID=p.id
+          WHERE p.kind IN ('Package','Class','Interface','Enumeration'))
+          SELECT count(*) FROM java_scope WHERE kind IN ('Class','Interface','Enumeration')""").fetchone()[0]
         diagrams=[dict(name=n,type=t) for n,t in db.execute('select NAME,DIAGRAM_TYPE from DIAGRAM order by NAME')]
         definitions=[dict(name=n,type=t,definition=d) for n,t,d in db.execute('select NAME,MODEL_TYPE,cast(DEFINITION as text) from MODEL_ELEMENT')
                      if t in ('ActivityAction','Message','InteractionLifeLine','ActivityDecisionNode')]
@@ -90,7 +95,8 @@ def main():
     text='\n'.join([f'P{i:04d} {p.text}' for i,p in enumerate(report.paragraphs)]+[
         f'T{n:03d} '+ ' | '.join(cell.text for cell in row.cells) for n,table in enumerate(report.tables) for row in table.rows])
     (e/'report-extracted.txt').write_text(text,encoding='utf8')
-    result=dict(javaProductionFiles=len(java),vppJavaTypes=len(expected),vppEnums=sum(bool(v) for v in expected.values()),
+    result=dict(javaProductionFiles=len(java),vppJavaTypes=len(expected),vppTopLevelJavaTypes=len(expected),
+        vppNestedJavaTypes=declared_java_types-len(expected),vppDeclaredJavaTypes=declared_java_types,vppEnums=sum(bool(v) for v in expected.values()),
         vppEnumLiterals=sum(len(v) for v in expected.values()),databaseTables=len(schema['tables']),
         databaseColumns=sum(len(t['columns']) for t in schema['tables']),foreignKeys=len(schema['foreignKeys']),
         physicalVppValidation=True,missingModeledSources=missing,enumMismatches=enum_errors,duplicateFqn=duplicates,
