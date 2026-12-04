@@ -107,7 +107,7 @@ SHA-256 được cập nhật cùng nội dung hiện hành; công cụ consiste
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `TechZone_Report.docx` | `c76b706ee79f649566e7d3c677d0085d8f3c461b7a3fe15fc88605e59e517ad6` |
+| `TechZone_Report.docx` | `ab530bd6371e3c36f44ea381cb3d8bc545f288dc17d4113bf587341f1d45b0b6` |
 | `TechZone_Design_ORM.vpp` | `ec1abdae9b467457efa530d9dadd1d5edb0a38cc0ce28fc6219a1c3bb50253d6` |
 | `TechZone_PostgreSQL.sql` | `8660eaea5d3f06bfbf2eb0657d7403fd50fe8ab5a2ddbc89be53a251766b5040` |
 
