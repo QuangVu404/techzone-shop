@@ -9,3 +9,6 @@
 /vpp/
 __pycache__/
 *.py[cod]
+# Visual Paradigm session locks and automatic backups are local recovery files.
+*.vpp.lck
+*.vpp.bak_*
