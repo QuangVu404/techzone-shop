@@ -14,3 +14,6 @@ docs/migrations/*.sql text eol=lf
 docs/migrations/20261124_catalog_governance.sql text eol=crlf
 docs/migrations/20261204_uc12_display_metadata.sql text eol=crlf
 docs/migrations/20261204_uc12_expanded_coverage.sql text eol=crlf
+
+data/demo/collaborative-demo-v1.json text eol=lf
+tools/codegen/java-implementation/*.vm text eol=lf

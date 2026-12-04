@@ -1,0 +1,5 @@
+#if($class.hasTaggedValue("techzone.java.unit"))
+$class.getTaggedValue("techzone.java.unit").getValue().getName()##
+#else
+TECHZONE_IMPLEMENTATION_MISSING
+#end
