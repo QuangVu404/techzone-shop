@@ -21,6 +21,7 @@ ERD nghiệp vụ33bảng/45FK +catalog12bảng/12FK +confirmation outbox1bảng
 | Tầng/package | [Layers](diagrams/Fig-13-Layered-Architecture.png), [Contracts](diagrams/Fig-23-Implementation-Contracts.png) |
 | ERD | [Domain](diagrams/Fig-12-PostgreSQL-ERD.png), các supplement catalog/outbox trong VPP |
 | Search | SearchController → SearchUseCase → CatalogSearchReader/repository/VectorIndex; [hybrid](diagrams/UC01-Hybrid-Sequence.mmd) |
+| UC12 E5 | RecommendUseCase → RankingAdapter → bean uc12RecommendationIndex → VectorIndex.nearestWithin; [eligible ranking](diagrams/UC12-Eligible-Ranking-Sequence.mmd), không lấy global top-K rồi lọc |
 | Media | [SD10](diagrams/Fig-22B-SD10-Voice-Search.png), [SD11](diagrams/Fig-22C-SD11-Image-Search.png); SpeechRecognizer/ImageEncoder/ImageVectorIndex |
 | Checkout/SD09/FR12 | CheckoutUseCase, OrderRepository, UtcJdbc, ProductJdbcMapper, CheckoutReconciliationJob, NotificationDispatchUseCase/Repository/Gateway |
 | Frontend | Bootstrap static modules, CatalogDisplayReader/Repository và StorefrontController |
@@ -46,6 +47,6 @@ SHA-256 được cập nhật cùng nội dung hiện hành; công cụ consiste
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `TechZone_Report.docx` | `54cb02085b7a09d958f96c398c4a3255442b8c8a76465e4462a0a7b872919396` |
-| `TechZone_Design_ORM.vpp` | `f3fb539386c63bd081b716e1e2d09f51c07bf98100809c53682362b9b2e33d03` |
-| `TechZone_PostgreSQL.sql` | `2abfb7d2f9cfac7be8e97d246fb6d70f36c7a1c6112e9592f159d9e644e27fd4` |
+| `TechZone_Report.docx` | `badd228443e4c90edb85713c0db57bd40474ee66d9ac7cee8b6d38200e435ca8` |
+| `TechZone_Design_ORM.vpp` | `400230388b556591d0267bae641df8c8ea488d8f186347c3a336f3b071d41c3e` |
+| `TechZone_PostgreSQL.sql` | `260f3517ed88018b9dbaf041690662c5dbbed2c0bd0b29df770fe7d1711550b3` |

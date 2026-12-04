@@ -47,6 +47,28 @@ class LocalTextVectorIndexTest {
         assertThat(text).contains("Actual Model","Acer","Computer","Verified specifications: CPU: Intel","Unverified source specifications: RAM: 16")
                 .doesNotContain("FAKE-999","PRIVATE-METADATA","secret-url","12345678","batch-123");
     }
+    @Test void recommendationRanksOnlyEligibleRowsEvenBelowSearchThreshold() throws Exception {
+        var other=new CatalogImportRepository.IndexDocument(2,"SECOND","Accessory","Brand","Peripheral",null,null,null,10,List.of(),List.of());
+        when(repository.loadTextIndexDocuments()).thenReturn(List.of(document,other));
+        var manifest=directory.resolve("both.jsonl");
+        Files.writeString(manifest,String.join("\n",snapshots.capture().documents().stream().map(d->{try{return json.writeValueAsString(d);}catch(Exception e){throw new RuntimeException(e);}}).toList())+"\n");
+        var index=index();index.rebuild(manifest);
+        double[] orthogonal=new double[384];orthogonal[1]=1;
+        when(encoder.encode(anyList(),eq(true))).thenReturn(new TextEmbeddingClient.Encoded(model,List.of(orthogonal)));
+        assertThat(index.nearest("query",10)).isEmpty();
+        assertThat(index.nearestWithin("query",List.of(2L),10)).containsExactly(2L);
+        assertThat(index.nearestWithin("query",List.of(2L,1L),10)).containsExactly(1L,2L);
+        assertThatThrownBy(()->index.nearestWithin("query",List.of(999L),10)).hasMessageContaining("missing");
+        assertThatThrownBy(()->index.nearestWithin("query",List.of(1L,1L),10)).isInstanceOf(IllegalArgumentException.class);
+    }
+    @Test void recommendationRechecksSnapshotAfterEncodingAndRejectsModelDrift() throws Exception {
+        var index=index();index.rebuild(manifest());
+        var changed=new TextEmbeddingClient.Metadata(model.modelId(),model.revision(),"b".repeat(64),384,model.recipe());
+        when(encoder.encode(anyList(),eq(true))).thenReturn(new TextEmbeddingClient.Encoded(changed,List.of(unit())));
+        assertThatThrownBy(()->index.nearestWithin("query",List.of(1L),10)).hasMessageContaining("model differ");
+        when(encoder.encode(anyList(),eq(true))).thenAnswer(a->{when(repository.loadTextIndexDocuments()).thenReturn(List.of());return new TextEmbeddingClient.Encoded(model,List.of(unit()));});
+        assertThatThrownBy(()->index.nearestWithin("query",List.of(1L),10)).hasMessageContaining("stale");
+    }
     @Test void staleCatalogScopeAndCorruptionAreRejected() throws Exception {
         var index=index();index.rebuild(manifest());
         when(repository.loadTextIndexDocuments()).thenReturn(List.of());

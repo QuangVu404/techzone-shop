@@ -29,6 +29,10 @@ Xem log: `docker compose --env-file out/demo/runtime.env -p techzone-demo logs -
 
 Launcher chỉ dùng DB marker DEMO riêng và migration journal có hash. Database mới nạp [SQL chuẩn](reference/TechZone_PostgreSQL.sql); database cũ áp các migration theo thứ tự tên trong [migrations](migrations/), kiểm checksum và journal. Không áp lại seed theo cách reset tồn. DB cũ thiếu journal/khác marker bị từ chối; cần review trước khi nhận quản lý.
 
+`.gitattributes` ghim đúng bytes của snapshot/fixture, seed, review manifest và migration qua Windows/Linux checkout. Một số manifest và migration lịch sử giữ CRLF theo journal đã áp dụng; file mới/canonical SQL dùng LF. Không đổi hash lịch sử hoặc chạy lại migration để chữa lỗi xuống dòng; chỉ khôi phục đúng bytes đã ghi nhận sau khi kiểm hash. Canonical SQL có thể được đồng bộ theo thiết kế mới; database hiện hữu chỉ thay đổi qua migration mới, không nạp lại canonical SQL.
+
+DEMO bật xếp hạng phụ kiện bằng E5 (`techzone.recommendation.ranking-enabled=true`). Launcher kiểm/build artifact TEXT như trước; bean UC12 riêng chỉ xếp hạng trong tập phụ kiện đã qua rule/evidence/tồn. Khi model/index lỗi, API dùng `RULES_FALLBACK` và vẫn giữ kiểm tra tương thích. Không cần model hoặc provider bổ sung.
+
 Catalog cố định ở `data/catalog/`, dữ liệu trình diễn/rights ở `data/demo/`, corpus ở `docs/evaluation/`. Launcher import/replay lần đầu rồi bổ sung đúng manifest pinned; không crawl lại Internet mỗi lần start. Chi tiết [catalog](CATALOG_GOVERNANCE.md).
 
 CLI dùng cùng stack đã xác minh:

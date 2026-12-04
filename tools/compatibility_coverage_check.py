@@ -10,6 +10,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--settings', type=Path, default=ROOT / 'out/demo/settings.json')
     parser.add_argument('--evidence-dir', type=Path, required=True)
+    parser.add_argument('--workers', type=int, default=1, choices=range(1,9),
+                        help='AI availability proof defaults to one request at a time; higher values stress the bounded CPU encoder and may correctly fall back')
     args = parser.parse_args()
     evidence = args.evidence_dir.resolve()
     if not evidence.is_relative_to(ROOT / 'out/reports') or evidence.exists():
@@ -41,8 +43,9 @@ def main():
     def check(variant):
         result = get(f"/api/products/variants/{variant['variantId']}/recommendations?limit=50")
         actual = {item['sku'] for item in result['items']}
-        assert result['strategy'] == 'RULES' and actual == expected[variant['sku']], (variant['sku'], result)
+        assert result['strategy'] == ('RANKING' if result['items'] else 'RULES') and actual == expected[variant['sku']], (variant['sku'], result)
         assert all(item['verifiedAt'] and item['reason'] for item in result['items'])
+        if result['items']:assert 'multilingual-e5-small@' in result['modelVersion']
         for item in result['items']:
             assert item['productId'] == by_sku[item['sku']]['product']['productId'], item
             assert item['image'] and item['image']['variantId'] == item['variantId'], item
@@ -51,7 +54,7 @@ def main():
             assert len(actual) >= 2, variant['sku']
         return dict(sku=variant['sku'], category=variant['product']['category'], accessories=sorted(actual), images=[item['image'] for item in result['items']], status='PASS')
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         cases = list(pool.map(check, variants))
     counts = collections.Counter(row['category'] for row in cases if row['accessories'])
     assert counts == {'Computer': 75, 'Smartphone': 75}, counts

@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Qualifier;
 import techzone.domain.catalog.ProductVariant;
 
 @Component
@@ -13,7 +14,7 @@ import techzone.domain.catalog.ProductVariant;
 public class RankingAdapter {
 	private final VectorIndex _vectorIndex;
 
-	public RankingAdapter(VectorIndex vectorIndex) {
+	public RankingAdapter(@Qualifier("uc12RecommendationIndex") VectorIndex vectorIndex) {
 		_vectorIndex = Objects.requireNonNull(vectorIndex, "vectorIndex");
 	}
 
@@ -32,15 +33,17 @@ public class RankingAdapter {
 		}
 
 		List<Long> rankedIds = Objects.requireNonNull(
-				_vectorIndex.nearest(aQuery == null ? "" : aQuery, Math.min(aLimit, eligible.size())),
+				_vectorIndex.nearestWithin(aQuery == null ? "" : aQuery, List.copyOf(eligible.keySet()), Math.min(aLimit, eligible.size())),
 				"rankedIds");
+		if (rankedIds.isEmpty()) throw new IllegalStateException("Ranking returned no eligible ordering");
 		LinkedHashMap<Long, ProductVariant> ordered = new LinkedHashMap<>();
 		for (Long rankedId : rankedIds) {
 			ProductVariant candidate = rankedId == null ? null : eligible.get(rankedId);
 			if (candidate == null) {
 				throw new IllegalStateException("Ranking returned a variant outside the eligible set: " + rankedId);
 			}
-			ordered.putIfAbsent(rankedId, candidate);
+			if (ordered.putIfAbsent(rankedId, candidate) != null)
+				throw new IllegalStateException("Ranking returned a duplicate identity");
 		}
 		for (ProductVariant candidate : eligible.values()) {
 			ordered.putIfAbsent(candidate.getVariantId(), candidate);
@@ -49,6 +52,6 @@ public class RankingAdapter {
 	}
 
 	public String modelVersion() {
-		return getClass().getSimpleName();
+		return TextEmbeddingClient.MODEL + "@" + TextEmbeddingClient.REVISION + "/eligible-cosine-v1";
 	}
 }

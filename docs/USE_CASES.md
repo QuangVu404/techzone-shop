@@ -103,6 +103,8 @@ Nguồn [Report](reference/TechZone_Report.docx), mục 2.4.1, 4.4.2.3, 4.4.2.4,
 
 **Gợi ý phụ kiện tương thích.** Lấy quy tắc đã phê duyệt cho SKU chính, tải variant phù hợp và kiểm tra tồn có thể bán. Ranking và fallback chỉ sắp thứ tự ứng viên đã lọc.
 
+DEMO bật xếp hạng E5 qua bean riêng `uc12RecommendationIndex` và contract `VectorIndex.nearestWithin`; cosine chỉ tính cho các ID đủ điều kiện trước top-K, không quyết định tương thích. Thành công trả `RANKING` và phiên bản model/revision; lỗi trả `RULES_FALLBACK` với phiên bản null, tắt tính năng hoặc tập rỗng trả `RULES`. [Cấu hình và ranh giới AI](AI_DESIGN.md#4-uc12-và-bằng-chứng).
+
 **Nghiệm thu.** Phụ kiện chưa duyệt, không tương thích hoặc hết tồn không xuất hiện dù ranking cho điểm cao hoặc gặp lỗi. Tập đủ điều kiện rỗng trả danh sách rỗng. Chạy được luồng dựa trên cặp đã duyệt trước khi bật ranking.
 
 API công khai gọi `recommend(primaryVariantId, limit)` và đường đọc catalog. Với `context=cart`, backend xác thực owner, tìm giỏ hiện tại theo principal và gọi overload có `cartId`. SKU chính phải có trong giỏ đã xác minh. Hai nhánh yêu cầu SKU chính có sản phẩm cha đang hoạt động. Phụ kiện gợi ý cũng phải có sản phẩm cha hoạt động và tồn bán được dương. [Hình 7D — Activity](diagrams/Fig-07D-UC12-Recommendation.png) · [Hình 15 — SD02](diagrams/Fig-15-SD02-Recommendations.png).
@@ -125,7 +127,7 @@ UC12 public trả danh sách rỗng khi chưa có cặp đủ điều kiện; UI
 
 Mỗi item UC12 có `productId` và `image` (nullable) để hiển thị ảnh và mở chi tiết đúng `variantId`. `CatalogDisplayReader.readImages` lấy metadata qua kho ảnh hiện hành, giữ kiểm quyền theo môi trường và SHA-256; thiếu/không hợp lệ trả `image=null`, không lấy `product.image_url` cũ. Metadata ảnh giữ `variantId`, `imageUrl`, `sha256`, `sourceUrl`, `license`, `licenseUrl`, `attribution`. Ảnh và tên gợi ý ở cả chi tiết/giỏ mở khung chi tiết hiện có, chọn đúng SKU và cuộn lên đầu; thao tác xem không sửa giỏ. Bảng chi tiết/so sánh không hiển thị badge xác minh; API và điều kiện UC12 vẫn giữ nguyên cờ/bằng chứng kỹ thuật.
 
-Với thông số từ TechAPI/feed fixture, timestamp cũ chỉ được coi là bằng chứng khi có `technical_spec_verification` khớp nội dung hiện hành. Quy trình xác minh kiểm tra TECHNICIAN/STORE_MANAGER ACTIVE và lưu thời điểm máy chủ. Attribution hoặc CC BY-SA không tự thỏa điều kiện xác minh. SKU còn chờ duyệt thương mại hoặc synthetic ở production bị loại khỏi catalog/giỏ/checkout/index. [Quy trình và nghiệm thu](CATALOG_GOVERNANCE.md).
+Với thông số từ TGDD, feed fixture hoặc TechAPI lịch sử, timestamp cũ chỉ được coi là bằng chứng khi có `technical_spec_verification` khớp nội dung hiện hành. Quy trình xác minh kiểm tra TECHNICIAN/STORE_MANAGER ACTIVE và lưu thời điểm máy chủ. Attribution hoặc CC BY-SA không tự thỏa điều kiện xác minh. SKU còn chờ duyệt thương mại hoặc synthetic ở production bị loại khỏi catalog/giỏ/checkout/index. [Quy trình và nghiệm thu](CATALOG_GOVERNANCE.md).
 
 8B.2 giữ thông số chưa xác minh ở trạng thái đó; metadata nguồn, giấy phép, MODEL và danh sách tùy chọn dung lượng không làm bằng chứng kỹ thuật của SKU. UC02 vẫn hiển thị các giá trị nguồn có sẵn, có cờ `verified`, và trả “Chưa rõ”/`known=false` cho ô thiếu hoặc rỗng. Không suy ra compatibility từ SKU hoặc ảnh. Watch, Renewed/Used chưa có policy, cấu hình thiếu, đổi model/category đều đi REVIEW. Ảnh được duyệt quyền riêng, chỉ dùng làm đại diện; image index loại dữ liệu chưa có quyền hoặc file mất/hỏng. [Chi tiết 8B.2](CATALOG_GOVERNANCE.md).
 

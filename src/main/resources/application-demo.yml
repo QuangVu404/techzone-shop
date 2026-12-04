@@ -16,6 +16,8 @@ techzone:
       client-id: techzone-storefront
   payment:
     provider: demo
+  recommendation:
+    ranking-enabled: ${TECHZONE_RECOMMENDATION_RANKING_ENABLED:true}
   notification:
     provider: demo
   reconciliation:

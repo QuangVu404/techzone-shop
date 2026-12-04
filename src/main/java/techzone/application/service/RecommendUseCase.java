@@ -85,6 +85,7 @@ public class RecommendUseCase {
 			} catch (RuntimeException exception) {
 				LOGGER.warn("Recommendation ranking failed validation; using stable rule order", exception);
 				strategy = FALLBACK_STRATEGY;
+				modelVersion = null;
 			}
 		}
 
@@ -167,12 +168,14 @@ public class RecommendUseCase {
 	}
 
 	private static String rankingQuery(ProductVariant primary, ShoppingCart cart) {
-		StringBuilder query = new StringBuilder(primary.getSku());
+		StringBuilder query = new StringBuilder("Phụ kiện cho ").append(primary.getProduct().getProductName());
+		primary.getTechnicalSpecs().stream().filter(spec -> spec.hasIntentionalVerification())
+				.forEach(spec -> query.append(' ').append(spec.getSpecKey()).append(": ").append(spec.getSpecValue()));
 		if (cart != null) {
-			cart.getItems().stream().map(item -> item.getVariant().getSku())
+			cart.getItems().stream().limit(8).map(item -> item.getVariant().getProduct().getProductName())
 					.forEach(sku -> query.append(' ').append(sku));
 		}
-		return query.toString();
+		return query.substring(0, Math.min(query.length(), 4000));
 	}
 
 	private static void requireLimit(int limit) {

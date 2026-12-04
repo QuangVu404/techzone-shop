@@ -31,6 +31,8 @@ UC01 đi qua `SearchController.searchProducts → SearchUseCase.executePage → 
 
 Sau UC12, Presentation ghép `productId` và ảnh vào DTO qua `CatalogDisplayReader.readImages`/`CatalogDisplayRepository.images`, chỉ cho tập SKU đã đủ điều kiện. Kho ảnh kiểm môi trường/quyền và hash trước khi trả metadata. Browser dùng URL ảnh local đã duyệt; bấm ảnh/tên gọi lại API chi tiết bằng productId/variantId của backend. Không dùng ảnh hoặc việc ẩn badge xác minh để thay đổi eligibility.
 
+UC12 DEMO bật E5 ranking với `RankingAdapter → uc12RecommendationIndex → LocalTextVectorIndex.nearestWithin`. Bean độc lập UC01, đọc cùng artifact TEXT đã kiểm hiện hành, nhưng tính cosine/top-K trong tập ID được use case cho phép. Không ngưỡng retrieval để suy compatibility. Query/encode không giữ transaction DB; kiểm snapshot trước/sau encode và kiểm lại rule/tồn/giỏ sau xếp hạng. Lỗi quay về `RULES_FALLBACK` với `modelVersion=null`; khi tắt hoặc không có ứng viên trả `RULES`.
+
 ### Đầu vào ảnh và giọng nói trong UC01
 
 Giọng nói bổ sung một adapter ASR ở infrastructure. Presentation cho khách chỉnh bản chép lời rồi dùng lại API tìm kiếm. Ảnh dùng adapter trích đặc trưng và chỉ mục ảnh riêng ở infrastructure. Application lấy ID ứng viên rồi kiểm tra trạng thái sản phẩm cha và bộ lọc hiện hành qua catalog. Xử lý media và truy vấn chỉ mục diễn ra ngoài transaction catalog. Security hiện mở GET catalog và hai POST `/api/products/search/voice/transcriptions`, `/api/products/search/image`; các API giỏ/checkout/order vẫn yêu cầu principal hợp lệ. [Hợp đồng thiết kế và nghiệm thu](AI_DESIGN.md#7-api-trạng-thái-và-nghiệm-thu).

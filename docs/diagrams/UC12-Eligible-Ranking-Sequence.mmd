@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor Customer
+    participant API as RecommendationController
+    participant UC as RecommendUseCase
+    participant DB as Catalog / inventory / cart repositories
+    participant Rank as RankingAdapter
+    participant Index as Qualified uc12RecommendationIndex
+    participant E5 as Local multilingual-e5-small
+    Customer->>API: Selected primary SKU, public or authenticated cart context
+    API->>UC: Verified primary and optional owned cart
+    UC->>DB: Current active/commercial gates, approved rules, attested evidence, stock, cart-wide deny
+    DB-->>UC: Eligible accessory identities only
+    alt Ranking enabled and eligible set nonempty
+        UC->>Rank: rank(eligible variants, bounded product/fact context, limit)
+        Rank->>Index: nearestWithin(query, eligible IDs, limit)
+        Index->>DB: Validate current TEXT scope and snapshot
+        Index->>Index: Verify checksum/model/TTL; restrict rows to eligible IDs before top-K
+        Index->>E5: Encode query outside DB transaction
+        E5-->>Index: Normalized vector and pinned model fingerprint
+        Index->>DB: Recheck current snapshot
+        Index->>Index: Cosine order within eligible set, stable variantId ties
+        Index-->>Rank: Eligible IDs, no compatibility inference or retrieval threshold
+        Rank-->>UC: Validated candidate ordering
+    else Ranking disabled or empty
+        UC->>UC: Stable rule order, strategy RULES
+    end
+    opt Index/encoder unavailable, stale or invalid output
+        UC->>UC: RULES_FALLBACK, modelVersion null
+    end
+    UC->>DB: Reload eligibility, stock, primary/cart membership and deny rules
+    UC->>DB: Persist resulting recommendation identity/order/strategy
+    UC-->>API: Current eligible accessories and truthful model version
+    API-->>Customer: Prices, supported reasons, licensed photos, exact SKU detail links
+    Note over UC,E5: Similarity cannot approve a pair or establish technical verification. Viewing does not mutate the cart.

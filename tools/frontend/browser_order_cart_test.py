@@ -25,7 +25,7 @@ def backend_cart(page,subject):
     return response.json()
 def quantity(cart):return sum(item['quantity'] for item in cart['items'])
 def add(page):
-    page.locator('header a[href="#catalog"]').click();page.locator('#query').fill('TZ-ATLAS-16-512');page.locator('#searchForm').evaluate('(f)=>f.requestSubmit()')
+    page.locator('header a.brand[href="#catalog"]').click();page.locator('#query').fill('TZ-ATLAS-16-512');page.locator('#searchForm').evaluate('(f)=>f.requestSubmit()')
     expect(page.locator('#catalog')).to_have_attribute('aria-busy','false',timeout=65000)
     page.locator('[data-variant-id="3001"] .add-cart').click()
 

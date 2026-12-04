@@ -109,7 +109,8 @@ def main():
                     recommendation=api(f'/api/products/variants/{vid}/recommendations')
                     assert recommendation.status==200,recommendation.text()
                     recommendation=recommendation.json()
-                    assert recommendation['strategy']=='RULES'
+                    assert recommendation['strategy']==('RANKING' if recommendation['items'] else 'RULES')
+                    if recommendation['items']:assert 'multilingual-e5-small@' in recommendation['modelVersion']
                     assert {i['sku'] for i in recommendation['items']}==expected_pairs.get(v['sku'],set()),(v['sku'],recommendation)
                     if category in ('Computer','Smartphone'):assert len(recommendation['items'])>=2,(v['sku'],recommendation)
                     assert all(i['verifiedAt'] and i['reason'] for i in recommendation['items'])
@@ -222,10 +223,14 @@ def main():
                 crawled_Prefixes=('TZ-CMP-','TZ-PHO-','TZ-MON-','TZ-MOU-','TZ-KEY-','TZ-PWB-','TZ-CHG-','TZ-CBL-')
                 sources=sorted([v for v in variants if v['sku'].startswith(crawled_Prefixes)],key=lambda v:v['sku'])
                 assert len(sources)==292 and len({v['variantId'] for v in sources})==292
-                stock={row['variantId']:row['available'] for row in json.loads((e/'catalog-sweep.json').read_text('utf8'))['cartChecks']}
+                stock={}
                 results=[]
                 for index,method in enumerate(('CARD','BANK_TRANSFER','E_WALLET')):
                     selected=sources[index::3];line_count=len(selected)
+                    # Earlier journeys already consumed stock; sample the current baseline for this batch.
+                    for v in selected:
+                        detail=api('/api/products/'+str(v['product']['productId'])).json()
+                        stock[v['variantId']]=next(x['sellableQuantity'] for x in detail['availability'] if x['variantId']==v['variantId'])
                     assert api('/api/cart').json()['items']==[]
                     for v in selected:
                         assert api('/api/cart/items','POST',dict(variantId=v['variantId'],quantity=1)).status==200

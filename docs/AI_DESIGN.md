@@ -24,7 +24,11 @@ E5 cache query-vector RAM capacity128/TTL60s, capacity0 để tắt. Cache khôn
 
 Chỉ xếp hạng phụ kiện thuộc tập đủ rule/evidence, commercial gate và tồn hợp lệ. Có rule từ chối thì chặn dù tồn tại rule duyệt. Known khác verified; source/collected_at/ảnh/model không thay thế attestation. Không dùng text/image similarity làm điều kiện tương thích.
 
-Chính sách bằng chứng theo từng `rule_type` nằm trong `CompatibilityRule`, xem bảng [UC12](USE_CASES.md#uc12). Không dùng một thông số đã xác minh bất kỳ để thay cho bằng chứng Bluetooth/USB-C/công suất/model fit. Tải lại giỏ và tập đủ điều kiện sau ranking; chặn cả xung đột phụ kiện với món khác trong giỏ. Runtime mặc định dùng `RULES`; UC12 không tự dùng bean E5 của UC01. Ranking là tùy chọn, mọi lỗi ranking hoặc metadata dùng `RULES_FALLBACK` trên tập đã kiểm lại.
+Chính sách bằng chứng theo từng `rule_type` nằm trong `CompatibilityRule`, xem bảng [UC12](USE_CASES.md#uc12). Không dùng một thông số đã xác minh bất kỳ để thay cho bằng chứng Bluetooth/USB-C/công suất/model fit. Tải lại giỏ và tập đủ điều kiện sau ranking; chặn cả xung đột phụ kiện với món khác trong giỏ.
+
+DEMO bật `techzone.recommendation.ranking-enabled=true`: `RankingAdapter` nhận bean riêng `uc12RecommendationIndex`, dùng E5 pretrained và artifact TEXT đã kiểm hash/model/scope/TTL. `VectorIndex.nearestWithin(query, eligibleIds, limit)` lọc vector theo toàn bộ tập đủ điều kiện **trước** cosine/top-K, không lấy top-K toàn catalog rồi lọc. Không áp ngưỡng retrieval 0.82 của UC01 vì tương thích đã được rule xác định; cosine chỉ sắp thứ tự, tie theo variantId. Query gồm tên SKU chính, fact được xác minh và tối đa 8 tên sản phẩm trong giỏ, giới hạn 4000 ký tự; không gửi giá/tồn hoặc thông tin khách hàng. Encoder chạy ngoài transaction DB; snapshot được kiểm trước/sau encode, eligibility được kiểm lại sau ranking.
+
+Kết quả thành công trả `strategy=RANKING`, `modelVersion` chứa tên/revision E5 và recipe `eligible-cosine-v1`. Nếu index thiếu/hỏng/cũ, sai fingerprint, thiếu vector ứng viên hoặc encoder lỗi thì trả `RULES_FALLBACK`, `modelVersion=null`; giữ tập rule hiện hành và thứ tự ổn định. Tắt ranking trả `RULES`; tập rỗng cũng trả `RULES` và không gọi encoder. Không có thêm bảng hoặc suy luận compatibility từ embedding. NFR02 ≤200 ms chưa được coi là đạt chỉ vì đã có ranking; cần đo riêng trên môi trường và workload đại diện.
 
 ## 5. UC01 tìm kiếm bằng giọng nói
 

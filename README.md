@@ -10,6 +10,8 @@ Cần **Python 3.11**, **Docker Desktop/Engine Linux containers + Compose v2** �
 
 Windows:
 
+Mở **Docker Desktop**, chờ Engine chạy và chọn **Linux containers**. Sau đó mở PowerShell tại thư mục gốc dự án và chạy:
+
 ```powershell
 .\start.ps1
 ```
@@ -26,6 +28,8 @@ Mở **http://localhost:8080/** → **Tài khoản → Đăng nhập / Đăng k�
 
 Launcher chuẩn bị database riêng, migration, catalog, ba model, vector index và mọi service. Không cần `.env` hay merchant/email credential. Chạy lại giữ dữ liệu đã mua và không nhân đôi seed.
 
+Trong **Docker Desktop → Containers → `techzone-demo`**, sáu service `postgres`, `keycloak`, `text`, `voice`, `image`, `app` cần chạy. `state-init` chạy khởi tạo một lần rồi `Exited (0)` là bình thường. Launcher tự quản lý thứ tự khởi động, không cần bật từng container. Trình duyệt mở http://localhost:8080/ khi launcher báo **READY**; sau cập nhật giao diện nhấn **Ctrl + F5**.
+
 ```powershell
 .\start.ps1 -Action status
 .\start.ps1 -Action inbox
@@ -41,6 +45,8 @@ Toàn bộ **292 SKU** hoạt động trong môi trường `DEMO` (100% danh m�
 Keycloak và ba model AI là thật. Ba phương thức thanh toán dùng adapter local; SD09 tự đối soát, FR12 lưu inbox local. Không thu tiền hoặc gửi email Internet. Đây là cấu hình đồ án, chưa nghiệm thu production hay tải lớn. Các UC ngoài phạm vi coding chỉ được giữ ở phân tích/thiết kế.
 
 UC12 kiểm đúng thông số đã xác minh theo loại quy tắc và chặn xung đột với toàn bộ giỏ hàng. DEMO có 576 cặp được review tài liệu, phủ **150/150 SKU máy tính và điện thoại** với 2–5 lựa chọn mỗi SKU: cáp truyền dữ liệu, thiết bị nhập liệu Bluetooth hoặc sạc điện thoại phù hợp. Phân biệt cáp dữ liệu với xuất hình/Power Delivery và sạc cơ bản với sạc nhanh tối đa. Chi tiết sản phẩm ẩn khối gợi ý khi không có phụ kiện đủ điều kiện. Xem [catalog](docs/CATALOG_GOVERNANCE.md#dữ-liệu-uc12-đã-đối-chiếu).
+
+DEMO dùng **AI E5 để xếp hạng phụ kiện đã đủ điều kiện tương thích**. Khi AI/index lỗi, danh sách trở về thứ tự quy tắc ổn định; embedding không tạo bằng chứng tương thích. Xem [thiết kế AI](docs/AI_DESIGN.md#4-uc12-và-bằng-chứng).
 
 ## Cấu trúc và tài liệu
 

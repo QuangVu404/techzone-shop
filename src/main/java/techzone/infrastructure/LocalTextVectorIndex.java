@@ -20,16 +20,28 @@ public class LocalTextVectorIndex implements VectorIndex {
         this.encoder=encoder;this.snapshots=snapshots;this.json=json;this.file=file;this.minCosine=minCosine;this.maxAge=maxAge;
     }
     @Override public List<Long> nearest(String query,int limit) {
+        return ranked(query,limit,null);
+    }
+    @Override public List<Long> nearestWithin(String query,List<Long> eligibleIds,int limit) {
+        if(eligibleIds==null || eligibleIds.size()>1000 || eligibleIds.stream().anyMatch(id->id==null || id<=0)
+                || new HashSet<>(eligibleIds).size()!=eligibleIds.size())throw new IllegalArgumentException("Invalid eligible identities");
+        if(eligibleIds.isEmpty())return List.of();
+        return ranked(query,limit,Set.copyOf(eligibleIds));
+    }
+    private List<Long> ranked(String query,int limit,Set<Long> eligibleIds) {
         if(query==null || query.isBlank() || limit<1 || limit>1000)throw new IllegalArgumentException("Invalid text retrieval request");
         try {
             Payload index=load();
             requireCurrent(index,snapshots.capture());
+            var rows=index.rows().stream().filter(row->eligibleIds==null || eligibleIds.contains(row.document().variantId())).toList();
+            if(eligibleIds!=null && !rows.stream().map(row->row.document().variantId()).collect(java.util.stream.Collectors.toSet()).containsAll(eligibleIds))
+                throw new IllegalStateException("Eligible candidates are missing from the current index");
             var encoded=encoder.encode(List.of(query),true);
             if(!index.model().equals(encoded.metadata()))throw new IllegalStateException("Index and query model differ");
             requireCurrent(index,snapshots.capture());
             double[] queryVector=encoded.vectors().getFirst();
-            return index.rows().stream().map(row->new Score(row.document().variantId(),dot(row.vector(),queryVector)))
-                    .filter(s->s.cosine()>=minCosine).sorted(Comparator.comparingDouble(Score::cosine).reversed().thenComparingLong(Score::id))
+            return rows.stream().map(row->new Score(row.document().variantId(),dot(row.vector(),queryVector)))
+                    .filter(s->eligibleIds!=null || s.cosine()>=minCosine).sorted(Comparator.comparingDouble(Score::cosine).reversed().thenComparingLong(Score::id))
                     .limit(limit).map(Score::id).toList();
         } catch(java.io.IOException e) {throw new IllegalStateException("Text index unavailable",e);}
     }

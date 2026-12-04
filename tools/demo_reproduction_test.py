@@ -31,7 +31,7 @@ def main():
     try:
         for name in ('src', 'tools', 'docs', 'data', 'docker'):
             shutil.copytree(ROOT / name, temporary / name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
-        for name in ('pom.xml', 'compose.yaml', '.dockerignore', 'start.ps1', 'start.sh', 'README.md', 'AGENTS.md'):
+        for name in ('pom.xml', 'compose.yaml', '.dockerignore', '.gitattributes', 'start.ps1', 'start.sh', 'README.md', 'AGENTS.md'):
             shutil.copy2(ROOT / name, temporary / name)
         spec = importlib.util.spec_from_file_location('clean_driver', temporary / 'tools/primary.py')
         driver = importlib.util.module_from_spec(spec)

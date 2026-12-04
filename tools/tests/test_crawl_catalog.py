@@ -11,6 +11,12 @@ import crawl_catalog  # noqa: E402
 
 
 class TestCrawlCatalog(unittest.TestCase):
+    def test_hash_pinned_photo_fixture_has_exact_approved_bytes(self):
+        raw=(ROOT / 'docs/evaluation/image-demo-feed-v1.json').read_bytes()
+        approval=json.loads((ROOT / 'docs/evaluation/image-demo-approval-v1.json').read_text('utf8'))
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),approval['contentHash'])
+        self.assertNotIn(b'\r\n',raw)
+
     def test_unit_parsers_normalize_capacities_display_and_weights(self):
         self.assertEqual(crawl_catalog.parse_capacity_gb('16 GB DDR5'), '16')
         self.assertEqual(crawl_catalog.parse_capacity_gb('1 TB SSD NVMe'), '1000')

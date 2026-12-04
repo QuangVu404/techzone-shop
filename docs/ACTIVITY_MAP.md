@@ -19,6 +19,8 @@ UC08 và UC09 là các luồng con của checkout. SD09 là luồng đối soát
 
 ASR/SD10 trả transcript để xác nhận; image/SD11 áp licensed index và mọi hard filter. UI đã gọi API, xem [thiết kế AI](AI_DESIGN.md).
 
+UC12 hiện hành đọc cùng [sequence E5 trong tập đủ điều kiện](diagrams/UC12-Eligible-Ranking-Sequence.mmd): lọc rule/evidence/tồn/giỏ trước cosine, kiểm snapshot trước/sau encoder và kiểm lại eligibility sau ranking. Lỗi model/index quay về rule; không dùng similarity làm bằng chứng tương thích.
+
 ## Use case ngoài phạm vi coding
 
 UC05–UC07, UC10–UC11 và UC13–UC18 dừng ở [Use Case Diagram](diagrams/Fig-04-Use-Cases.png) và Bảng 6 trong [report](reference/TechZone_Report.docx).

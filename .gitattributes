@@ -1,0 +1,16 @@
+# This fixture's immutable approval hashes the exact UTF-8/LF bytes.
+docs/evaluation/image-demo-feed-v1.json text eol=lf
+data/catalog/techzone-crawled-v1-snapshot.json text eol=lf
+data/demo/business-seed.sql text eol=lf
+# Preserve the exact already-journaled DEMO manifest bytes across operating systems.
+data/demo/techzone-crawled-v1-approval.json text eol=crlf
+data/demo/crawled-image-manifest.json text eol=crlf
+data/demo/compatibility-review-v1.json text eol=crlf
+data/demo/compatibility-review-v2.json text eol=crlf
+docs/reference/TechZone_PostgreSQL.sql text eol=lf
+# Migration journals hash raw bytes. Keep existing historical byte formats;
+# newly authored migrations use LF. Never rewrite an applied migration journal.
+docs/migrations/*.sql text eol=lf
+docs/migrations/20261124_catalog_governance.sql text eol=crlf
+docs/migrations/20261204_uc12_display_metadata.sql text eol=crlf
+docs/migrations/20261204_uc12_expanded_coverage.sql text eol=crlf

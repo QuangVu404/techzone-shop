@@ -44,7 +44,7 @@ def main():
             page.wait_for_timeout(30)
         assert held
         page.locator('[data-cart-variant="3001"]').get_by_role('button',name='Xóa',exact=True).click()
-        page.locator('header a[href="#catalog"]').click();page.locator('#query').fill('TZ-ATLAS-16-512');page.locator('#searchForm').evaluate('(f)=>f.requestSubmit()')
+        page.locator('header a.brand[href="#catalog"]').click();page.locator('#query').fill('TZ-ATLAS-16-512');page.locator('#searchForm').evaluate('(f)=>f.requestSubmit()')
         expect(page.locator('#catalog')).to_have_attribute('aria-busy','false',timeout=60000);page.locator('[data-variant-id="3001"] .add-cart').click()
         page.wait_for_timeout(300);assert not mutations,'Remove/add must not race delayed cart read'
         held['route'].fulfill(response=held['response']);expect(page.locator('#cartCount')).to_have_text('1',timeout=10000)

@@ -113,9 +113,9 @@ class Regression:
         runtime.args=lambda:['--spring.datasource.url='+f'jdbc:postgresql://localhost:{self.port}/storefront_test','--spring.datasource.username=techzone','--spring.datasource.password='+self.config['password'],'--spring.profiles.active=test','--spring.main.banner-mode=off','--debug=false','--logging.level.root=ERROR','--techzone.jobs.enabled=false',f'--techzone.catalog.index.output-dir={self.out}/catalog-index',f'--techzone.catalog.images.root-dir={self.out}/licensed-images',f'--techzone.search.vector.path={self.out}/catalog-index/text-vectors.json','--techzone.search.embedding.endpoint=http://127.0.0.1:18091',f'--techzone.image.vector.path={self.out}/catalog-index/image-vectors.json','--techzone.image.encoder.endpoint=http://127.0.0.1:18093']
         runtime.cli=lambda name,command,extra=():self.command(name,[runtime.JAVA,'-cp',runtime.cp(),'com.techzone.bootstrap.CatalogImportCli',*runtime.args(),f'--techzone.catalog.command={command}',*extra])
         original_serve=runtime.serve
-        def serve(scenario='PENDING',lookup='PENDING',jobs='false',port=18080,profile='test'):
+        def serve(scenario='PENDING',lookup='PENDING',jobs='false',port=18080,profile='test',ranking='false'):
             self.stop_port(port)
-            return original_serve(scenario,lookup,jobs,port,'configured' if profile=='production' else profile)
+            return original_serve(scenario,lookup,jobs,port,'configured' if profile=='production' else profile,ranking)
         runtime.serve=serve;runtime.spawn=self.spawn;runtime.wait=self.wait;runtime.stop_port=self.stop_port;runtime.models=self.models
         self.runtime=runtime
         return runtime
@@ -192,11 +192,11 @@ class Regression:
         self.sql("update technical_spec set verified_at=null where variant_id=3001 and spec_key='CPU'; update technical_spec set spec_value='' where variant_id=3002 and spec_key='CPU';")
         self.models();runtime.catalog();self.config['prepared']=True;self.save()
 
-    def suite(self,name):
+    def suite(self,name,**context):
         self.load_runtime();source=ROOT/'tools/frontend'/(name+'.py')
         if not source.is_file() or source.parent!=ROOT/'tools/frontend':raise RuntimeError('Unknown browser suite')
         body=source.read_text('utf8').replace('out/reports/frontend',self.evidence.relative_to(ROOT).as_posix()).replace('out/frontend',self.out.relative_to(ROOT).as_posix())
-        exec(compile(body,str(source),'exec'),{'__name__':'__main__','__file__':str(source)})
+        exec(compile(body,str(source),'exec'),{'__name__':'__main__','__file__':str(source),**context})
 
     def full(self):
         if not self.config.get('prepared'):raise RuntimeError('Run prepare first (or use run)')
@@ -207,8 +207,10 @@ class Regression:
         runtime.serve();runtime.serve('PENDING','PENDING','false',18081,'configured');runtime.serve('DECLINED','PENDING','false',18082);runtime.serve('UNKNOWN','PENDING','false',18083)
         for name in ('browser_edges','browser_state_test','http_smoke'):self.suite(name)
         probes=types.ModuleType('api_probes');exec(compile((ROOT/'tools/frontend/api_probes.py').read_text('utf8'),'api_probes.py','exec'),probes.__dict__);sys.modules['api_probes']=probes
+        runtime.serve(ranking='true');self.suite('http_recommendation_test',EXPECTED_STRATEGY='RANKING',EVIDENCE_NAME='recommendation-ai.json')
         self.suite('browser_cart_queue_test')
         for port in (18091,18092,18093):self.stop_port(port)
+        runtime.serve(ranking='true');self.suite('http_recommendation_test',EXPECTED_STRATEGY='RULES_FALLBACK',EVIDENCE_NAME='recommendation-fallback.json')
         self.suite('http_fault_smoke');runtime.serve('SUCCESS','SUCCESS','false');self.suite('browser_order_cart_test');self.suite('browser_auth_modal_test');self.suite('browser_dialog_test');self.suite('browser_uc12_test')
         self.config['completed']=True;self.save()
 
