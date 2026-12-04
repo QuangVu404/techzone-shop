@@ -7,6 +7,15 @@ SOURCE=Path(__file__).resolve().parents[1]/'main_regression.py'
 spec=importlib.util.spec_from_file_location('regression',SOURCE);regression=importlib.util.module_from_spec(spec);spec.loader.exec_module(regression)
 
 class HarnessTest(unittest.TestCase):
+    def test_source_copy_excludes_vp_session_files_but_keeps_model_and_java(self):
+        source=SOURCE.parent/'demo_reproduction_test.py'
+        spec=importlib.util.spec_from_file_location('reproduction_ignore_test',source)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        names=['.TechZone_Design_ORM.vpp.lck','TechZone_Design_ORM.vpp.bak_000f',
+               'TechZone_Design_ORM.vpp','SearchUseCase.java','__pycache__','temporary.pyc']
+        self.assertEqual(module.source_copy_ignores('docs/reference/vpp',names),
+                         {names[0],names[1],names[4],names[5]})
+
     def test_large_catalog_checkout_requires_the_isolated_full_journey(self):
         script=SOURCE.parent/'demo_reproduction_test.py'
         result=subprocess.run([sys.executable,script,'--run-id','unit-catalog-guard','--catalog-checkout',
