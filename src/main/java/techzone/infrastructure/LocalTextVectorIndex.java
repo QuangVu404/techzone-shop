@@ -40,9 +40,14 @@ public class LocalTextVectorIndex implements VectorIndex {
             if(!index.model().equals(encoded.metadata()))throw new IllegalStateException("Index and query model differ");
             requireCurrent(index,snapshots.capture());
             double[] queryVector=encoded.vectors().getFirst();
-            return rows.stream().map(row->new Score(row.document().variantId(),dot(row.vector(),queryVector)))
-                    .filter(s->eligibleIds!=null || s.cosine()>=minCosine).sorted(Comparator.comparingDouble(Score::cosine).reversed().thenComparingLong(Score::id))
-                    .limit(limit).map(Score::id).toList();
+            List<Score> scored=rows.stream().map(row->new Score(row.document().variantId(),dot(row.vector(),queryVector)))
+                    .sorted(Comparator.comparingDouble(Score::cosine).reversed().thenComparingLong(Score::id)).toList();
+            if(eligibleIds!=null)return scored.stream().limit(limit).map(Score::id).toList();
+            List<Long> primary=scored.stream().filter(s->s.cosine()>=minCosine).limit(limit).map(Score::id).toList();
+            if(!primary.isEmpty())return primary;
+            // Adaptive second-tier floor for natural phrasing while still rejecting unrelated queries (< 0.81).
+            double relaxedFloor=Math.min(minCosine,0.81);
+            return scored.stream().filter(s->s.cosine()>=relaxedFloor).limit(Math.min(limit,12)).map(Score::id).toList();
         } catch(java.io.IOException e) {throw new IllegalStateException("Text index unavailable",e);}
     }
     public Map<String,Object> rebuild(Path manifest) throws java.io.IOException {

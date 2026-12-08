@@ -51,9 +51,13 @@ function filters(includeQuery=true) {
   if($('#inStock').checked)p.set('inStock','true');
   p.set('sort',$('#sort').value);p.set('page',state.page);p.set('size',state.size);return p;
 }
+function syncClearSearch() {
+  show($('#clearSearch'),Boolean($('#query').value.trim()));
+}
 function restoreStateFromUrl() {
   const params=new URLSearchParams(location.search);
   if(params.has('query'))$('#query').value=params.get('query')||'';
+  syncClearSearch();
   for(const key of ['category','brand','minPrice','maxPrice','ramMin','storageMin']) {
     if(params.has(key))$(`#${key}`).value=params.get(key)||'';
   }
@@ -475,6 +479,8 @@ function route() {
 }
 
 $('#searchForm').addEventListener('submit',e=>{e.preventDefault();state.retrieval='text';search(true);});
+$('#query').addEventListener('input',syncClearSearch);
+$('#clearSearch').addEventListener('click',()=>{$('#query').value='';syncClearSearch();state.retrieval='text';$('#query').focus();search(true);});
 $('#filterForm').addEventListener('submit',e=>{e.preventDefault();search(true);});
 $('#sort').addEventListener('change',()=>search(true));
 $('#clearFilters').addEventListener('click',()=>{$('#filterForm').reset();search(true);});
@@ -485,7 +491,7 @@ document.querySelectorAll('.back-text').forEach(n=>n.addEventListener('click',()
 $('#compareButton').addEventListener('click',compare);
 $('#recordAudio').addEventListener('click',recordAudio);$('#stopAudio').addEventListener('click',()=>{if(recorder?.state==='recording')recorder.stop();});
 $('#audioFile').addEventListener('change',e=>{cancelVoice();if(e.target.files[0])transcribe(e.target.files[0]);e.target.value='';});
-$('#transcriptForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#transcript').value.trim();if(!text){$('#transcript').setCustomValidity('Nhập văn bản không rỗng.');$('#transcript').reportValidity();return;}$('#query').value=text;state.retrieval='text';search(true);notice('Đã tìm theo bản chép lời bạn xác nhận.');});
+$('#transcriptForm').addEventListener('submit',e=>{e.preventDefault();const text=$('#transcript').value.trim();if(!text){$('#transcript').setCustomValidity('Nhập văn bản không rỗng.');$('#transcript').reportValidity();return;}$('#query').value=text;syncClearSearch();state.retrieval='text';search(true);notice('Đã tìm theo bản chép lời bạn xác nhận.');});
 $('#transcript').addEventListener('input',e=>e.target.setCustomValidity(''));
 $('#imageFile').addEventListener('change',e=>{chooseImage(e.target.files[0]);e.target.value='';});
 $('#imageDrop').addEventListener('dragover',e=>{e.preventDefault();$('#imageDrop').classList.add('dragging');});

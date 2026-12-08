@@ -108,7 +108,7 @@ SHA-256 được cập nhật cùng nội dung hiện hành; công cụ consiste
 | Artifact | SHA-256 |
 | --- | --- |
 | `TechZone_Report.docx` | `ea393615f6b368a0c8349ac76aafee6e73dcd53366499837873d78f74cb39103` |
-| `TechZone_Design_ORM.vpp` | `6e1f48d840094f3c4cd79341e53e1e68e9dd39cf468d53948d933f94a442f17a` |
+| `TechZone_Design_ORM.vpp` | `3a63660d927e7ffac0270a0b088f9ffcbe310b13b6b0616dfd65cbdfe9bf51c8` |
 | `TechZone_PostgreSQL.sql` | `8660eaea5d3f06bfbf2eb0657d7403fd50fe8ab5a2ddbc89be53a251766b5040` |
 
 UC12/FR06 supplement hiện hành: native diagram **TechZone - UC12 Collaborative Personalization Contracts** thêm InteractionController, InteractionUseCase và CollaborativeRecommender cùng tham số/kiểu trả về của contract mới; **TechZone - UC12 Consent and Interaction ERD** hiển thị shared PK profile, customer và interaction_event. SD02/Activity UC12 có ghi chú hợp đồng mới. SQL có personalization_profile/event_key; mapped InteractionEvent có UUID eventKey. Sequence chuẩn bổ sung tại [UC12 collaborative](diagrams/UC12-Collaborative-Sequence.mmd). `tools/TechZone_Collaborative_Design.py` cập nhật additive model, không generate Java. Helper/bootstrap hiện có trong implementation bundle; skeleton và implementation là hai chế độ xuất riêng.

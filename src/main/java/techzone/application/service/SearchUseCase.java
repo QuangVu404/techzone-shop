@@ -15,6 +15,8 @@ import techzone.domain.catalog.Product;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -75,21 +77,22 @@ public class SearchUseCase {
 		if(!semanticEnabled || "KEYWORD".equals(mode) || request.getQueryText().isBlank() || !"relevance".equals(request.getSortBy())) {
 			result=reader.keywordPage(request);
 		} else {
+			SearchRequest effectiveRequest=enrichNaturalFilters(request);
 			try {
 				if(textIndex==null)throw new IllegalStateException("UC01 text index is missing");
-				List<Long> semantic=uniqueCandidates(textIndex.nearest(request.getQueryText(),candidateLimit));
-				List<Long> keyword="SEMANTIC".equals(mode)?List.of():uniqueCandidates(_catalogRepository.findKeywordCandidateIds(request,candidateLimit));
+				List<Long> semantic=uniqueCandidates(textIndex.nearest(effectiveRequest.getQueryText(),candidateLimit));
+				List<Long> keyword="SEMANTIC".equals(mode)?List.of():uniqueCandidates(_catalogRepository.findKeywordCandidateIds(effectiveRequest,candidateLimit));
 				LinkedHashSet<Long> ids=new LinkedHashSet<>(keyword);ids.addAll(semantic);
-				List<ProductVariant> live=reader.eligibleCandidates(List.copyOf(ids),request);
+				List<ProductVariant> live=reader.eligibleCandidates(List.copyOf(ids),effectiveRequest);
 				Map<Long,Double> scores=new LinkedHashMap<>();
 				for(var ranking:List.of(keyword,semantic))for(int n=0;n<ranking.size();n++)scores.merge(ranking.get(n),1.0/(60+n+1),Double::sum);
-				Comparator<ProductVariant> order=Comparator.<ProductVariant>comparingInt(v->v.getSku().equalsIgnoreCase(request.getQueryText())?0:1)
+				Comparator<ProductVariant> order=Comparator.<ProductVariant>comparingInt(v->v.getSku().equalsIgnoreCase(effectiveRequest.getQueryText())?0:1)
 						.thenComparing(Comparator.comparingDouble((ProductVariant v)->scores.getOrDefault(v.getVariantId(),0.0)).reversed())
 						.thenComparingLong(ProductVariant::getVariantId);
-				result=new CatalogSearchResult(live.stream().sorted(order).skip(request.offset()).limit(request.getPageSize()).toList(),null);
+				result=new CatalogSearchResult(live.stream().sorted(order).skip(effectiveRequest.offset()).limit(effectiveRequest.getPageSize()).toList(),null);
 			} catch(RuntimeException failure) {
 				LOGGER.warn("UC01 text retrieval unavailable ({}); using keyword filters",failure.getClass().getSimpleName());
-				result=reader.keywordPage(request);
+				result=reader.keywordPage(effectiveRequest);
 			}
 		}
 		logWhenPermitted(request);
@@ -149,5 +152,62 @@ public class SearchUseCase {
 			throw new CatalogNotFoundException("Product is missing or inactive: " + aProductId);
 		}
 		return product;
+	}
+
+	private static final Pattern UNDER_PRICE = Pattern.compile("(?:dưới|tối đa|không quá|<=)\\s*(\\d+(?:[.,]\\d+)?)\\s*(triệu|tr|m|k|nghìn|ngàn)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+	private static final Pattern OVER_PRICE = Pattern.compile("(?:trên|từ|tối thiểu|>=)\\s*(\\d+(?:[.,]\\d+)?)\\s*(triệu|tr|m|k|nghìn|ngàn)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+	private static final Pattern RAM_PHRASE = Pattern.compile("\\bram\\s*(?:từ|tối thiểu|>=)?\\s*(\\d+(?:[.,]\\d+)?)\\s*(gb|tb)\\b", Pattern.CASE_INSENSITIVE);
+	private static final Pattern STORAGE_PHRASE = Pattern.compile("\\b(?:ssd|ổ cứng|lưu trữ|rom)\\s*(?:từ|tối thiểu|>=)?\\s*(\\d+(?:[.,]\\d+)?)\\s*(gb|tb)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+	private static SearchRequest enrichNaturalFilters(SearchRequest request) {
+		String raw = request.getQueryText();
+		if (raw == null || raw.isBlank()) return request;
+		Map<String, String> filters = new LinkedHashMap<>(request.filterValues());
+		boolean changed = false;
+		String cleaned = raw;
+
+		if (!filters.containsKey("maxPrice")) {
+			Matcher m = UNDER_PRICE.matcher(cleaned);
+			if (m.find()) {
+				filters.put("maxPrice", toVnd(m.group(1), m.group(2)));
+				cleaned = cleaned.replace(m.group(0), " ");
+				changed = true;
+			}
+		}
+		if (!filters.containsKey("minPrice")) {
+			Matcher m = OVER_PRICE.matcher(cleaned);
+			if (m.find()) {
+				filters.put("minPrice", toVnd(m.group(1), m.group(2)));
+				cleaned = cleaned.replace(m.group(0), " ");
+				changed = true;
+			}
+		}
+		if (!filters.containsKey("spec.RAM.min")) {
+			Matcher m = RAM_PHRASE.matcher(cleaned);
+			if (m.find()) {
+				filters.put("spec.RAM.min", SearchRequest.normalizeCapacityGb(m.group(1) + " " + m.group(2)).toPlainString());
+				cleaned = cleaned.replace(m.group(0), " ");
+				changed = true;
+			}
+		}
+		if (!filters.containsKey("spec.STORAGE.min")) {
+			Matcher m = STORAGE_PHRASE.matcher(cleaned);
+			if (m.find()) {
+				filters.put("spec.STORAGE.min", SearchRequest.normalizeCapacityGb(m.group(1) + " " + m.group(2)).toPlainString());
+				cleaned = cleaned.replace(m.group(0), " ");
+				changed = true;
+			}
+		}
+		if (!changed) return request;
+		String normalized = cleaned.replaceAll("\\s+", " ").trim();
+		if (normalized.isEmpty()) normalized = raw;
+		return SearchRequest.forCatalog(normalized, filters, request.getSortBy(), request.getPage(), request.getPageSize());
+	}
+
+	private static String toVnd(String num, String unit) {
+		java.math.BigDecimal value = new java.math.BigDecimal(num.replace(',', '.'));
+		String u = unit.toLowerCase(java.util.Locale.ROOT);
+		long mult = (u.startsWith("tr") || u.equals("m")) ? 1_000_000L : 1_000L;
+		return value.multiply(java.math.BigDecimal.valueOf(mult)).setScale(0, java.math.RoundingMode.DOWN).toPlainString();
 	}
 }

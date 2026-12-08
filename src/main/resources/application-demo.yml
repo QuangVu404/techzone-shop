@@ -35,6 +35,7 @@ techzone:
   search:
     semantic:
       enabled: true
+    candidate-limit: ${TECHZONE_SEARCH_CANDIDATE_LIMIT:150}
     embedding:
       endpoint: ${TECHZONE_TEXT_EMBEDDING_URL:http://text:8091}
     vector:
@@ -46,6 +47,7 @@ techzone:
   image:
     enabled: true
     temp-dir: ${TECHZONE_IMAGE_QUERY_TEMP_DIR:/data/image-temp}
+    min-cosine: ${TECHZONE_IMAGE_MIN_COSINE:0.60}
     encoder:
       endpoint: ${TECHZONE_IMAGE_ENCODER_URL:http://image:8093}
     vector:

@@ -61,8 +61,17 @@ public class SemanticCatalogSnapshot {
                     .append(Objects.toString(s.get("unit"),"")).append("; ");
         }
         // Product name carries the normalized model; source MODEL metadata is never treated as a fact.
-        return "Product/model: "+d.productName()+"\nBrand: "+Objects.toString(d.brand(),"")+"\nCategory: "+d.category()
+        return "Product/model: "+d.productName()+"\nBrand: "+Objects.toString(d.brand(),"")+"\nCategory: "+categoryWithSynonyms(d.category())
                 +"\nVerified specifications: "+verified+"\nUnverified source specifications: "+unverified;
+    }
+    private static String categoryWithSynonyms(String category) {
+        return switch(Objects.toString(category,"")) {
+            case "Computer" -> "Computer (máy tính, laptop, PC, máy tính để bàn, desktop)";
+            case "Smartphone" -> "Smartphone (điện thoại, điện thoại thông minh, di động)";
+            case "Peripheral" -> "Peripheral (thiết bị ngoại vi, màn hình, chuột, bàn phím)";
+            case "MobileAccessory" -> "MobileAccessory (phụ kiện di động, sạc dự phòng, pin dự phòng, củ sạc, cáp sạc)";
+            default -> Objects.toString(category,"");
+        };
     }
     public record Document(long variantId,long productId,String sku,String productName,String brand,String category,
             List<Map<String,Object>> technicalSpecifications,List<Map<String,Object>> dataSources) {
