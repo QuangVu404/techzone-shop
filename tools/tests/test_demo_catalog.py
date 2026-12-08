@@ -61,8 +61,8 @@ class DemoCatalogTest(unittest.TestCase):
         self.assertEqual(len(counts),150)
         self.assertGreaterEqual(min(counts.values()),2)
         self.assertLessEqual(max(counts.values()),6)
-        self.assertEqual(len(review['rules'])+len(old['rules']),576)
-        review['rules']=[r for r in review['rules'] if r['primarySku']!='TZ-CMP-9365C05E35']
+        self.assertEqual(len(review['rules'])+len(old['rules']),563)
+        review['rules']=[r for r in review['rules'] if r['primarySku']!='TZ-CMP-BFBD28FA19']
         with self.assertRaisesRegex(ValueError,'every computer and smartphone'):
             demo._validate_coverage_review(review,ROOT)
 

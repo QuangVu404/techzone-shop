@@ -38,9 +38,12 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 
 CATEGORY_SOURCES = [
     ('laptop', 'Computer', 'Laptop', [
-        '/laptop-asus', '/laptop-acer', '/laptop-dell', '/laptop-hp',
-        '/laptop-lenovo', '/laptop-apple-macbook', '/laptop-msi', '/laptop-gigabyte', '/laptop-lg',
-    ], '/laptop/', 75),
+        '/laptop-apple-macbook', '/laptop-asus', '/laptop-acer', '/laptop-dell', '/laptop-hp',
+        '/laptop-lenovo', '/laptop-msi', '/laptop-gigabyte', '/laptop-lg',
+    ], '/laptop/', 60),
+    ('desktop', 'Computer', 'Desktop', [
+        '/may-tinh-de-ban',
+    ], '/may-tinh-de-ban/', 15),
     ('smartphone', 'Smartphone', 'Smartphone', [
         '/dtdd-apple-iphone', '/dtdd-samsung', '/dtdd-xiaomi', '/dtdd-oppo',
         '/dtdd-vivo', '/dtdd-realme', '/dtdd-honor',
@@ -72,6 +75,7 @@ CATEGORY_SOURCES = [
 
 REQUIRED_SPECS = {
     'laptop': ('CPU', 'RAM', 'STORAGE', 'DISPLAY_SIZE', 'DISPLAY_RESOLUTION', 'OS', 'WEIGHT'),
+    'desktop': ('CPU', 'RAM', 'STORAGE', 'OS', 'WEIGHT'),
     'smartphone': ('SOC', 'RAM', 'STORAGE', 'DISPLAY_SIZE', 'DISPLAY_RESOLUTION', 'OS', 'BATTERY', 'CAMERA_REAR', 'CAMERA_FRONT', 'WEIGHT'),
     'monitor': ('DISPLAY_SIZE', 'DISPLAY_RESOLUTION', 'REFRESH_RATE', 'PANEL_TYPE', 'PORTS', 'RESPONSE_TIME'),
     'mouse': ('CONNECTOR',),
@@ -83,8 +87,12 @@ REQUIRED_SPECS = {
 
 BRAND_CLEAN = {
     'iphone (apple)': 'Apple',
+    'iphone': 'Apple',
     'macbook (apple)': 'Apple',
+    'macbook': 'Apple',
     'apple': 'Apple',
+    'singpc': 'SingPC',
+    'rosa': 'ROSA',
     'asus': 'ASUS',
     'acer': 'Acer',
     'dell': 'Dell',
@@ -288,8 +296,7 @@ def parse_battery(raw: str, title: str = '') -> tuple[str, str] | None:
         return m_wh.group(1), 'WH'
     m_hr = re.search(r'(\d{1,2})\s*giờ\b', text, re.I)
     if m_hr:
-        # Apple iPhones report battery life in hours; map to standard Wh/mAh or keep clean text if smartphone needs MAH
-        return None
+        return m_hr.group(1), 'HOURS'
     return None
 
 
@@ -348,6 +355,7 @@ def clean_product_title(raw_title: str, subkind: str) -> str:
     t = re.sub(r'\s*\([^)]{10,}\)\s*$', '', t).strip()
     prefixes = {
         'laptop': r'^Laptop\s+',
+        'desktop': r'^Máy tính để bàn\s+',
         'smartphone': r'^Điện thoại\s+',
         'monitor': r'^Màn hình(?:\s+máy tính|\s+gaming|\s+đồ họa)?\s+',
         'mouse': r'^Chuột\s+',
@@ -435,7 +443,7 @@ def parse_item_from_page(url: str, subkind: str, category: str, subtype_label: s
         return None
 
     product_name = clean_product_title(raw_title, subkind)
-    if brand.lower() not in product_name.lower() and subkind in ('laptop', 'smartphone', 'monitor'):
+    if brand.lower() not in product_name.lower() and subkind in ('laptop', 'desktop', 'smartphone', 'monitor'):
         product_name = f'{brand} {product_name}'[:240]
 
     model = derive_model_name(product_name, brand, props)
@@ -491,13 +499,39 @@ def parse_item_from_page(url: str, subkind: str, category: str, subtype_label: s
         metadata['formFactor'] = 'Convertible' if ('có' in touch.lower() or '360' in raw_title or 'flip' in raw_title.lower()) else 'Clamshell'
         metadata['workstation'] = 'true' if ('proart' in raw_title.lower() or 'workstation' in raw_title.lower() or 'thinkpad p' in raw_title.lower()) else 'false'
 
+    elif subkind == 'desktop':
+        cpu_tech = props.get('Công nghệ CPU', '')
+        cpu_type = props.get('Loại CPU', '')
+        cpu = f'{cpu_tech} {cpu_type}'.strip() if cpu_tech or cpu_type else ''
+        if cpu_tech and cpu_type and cpu_type.lower() in cpu_tech.lower():
+            cpu = cpu_tech
+        add_spec('CPU', cpu)
+        add_spec('RAM', parse_capacity_gb(props.get('RAM', '') or raw_title), 'GB')
+        add_spec('STORAGE', parse_capacity_gb(props.get('Ổ cứng', '') or raw_title), 'GB')
+        add_spec('DISPLAY_SIZE', parse_display_inch(props.get('Kích thước màn hình', '')), 'INCH')
+        add_spec('DISPLAY_RESOLUTION', parse_resolution(props.get('Độ phân giải', '')))
+        add_spec('OS', props.get('Hệ điều hành'))
+        add_spec('WEIGHT', parse_weight_grams(props.get('Khối lượng máy', '') or props.get('Khối lượng', '')), 'G')
+        add_spec('GPU', props.get('Card đồ họa') or props.get('Card đồ hoạ onboard'))
+        add_spec('RAM_TYPE', props.get('Loại RAM'))
+        add_spec('PORTS', props.get('Cổng giao tiếp') or props.get('Cổng kết nối - Mặt sau') or props.get('Cổng I/O mặt sau'))
+        add_spec('WIFI', props.get('Giao tiếp mạng'))
+        add_spec('RELEASE_DATE', props.get('Thời gian ra mắt'))
+        all_conn = f"{props.get('Cổng giao tiếp', '')} {props.get('Cổng kết nối - Mặt sau', '')} {props.get('Cổng kết nối - Mặt trước', '')} {props.get('Cổng I/O mặt sau', '')} {props.get('Giao tiếp mạng', '')} {props.get('Kết nối', '')}".lower()
+        if not any(tok in all_conn for tok in ('bluetooth', 'type-c', 'type c', 'usb-c', 'usb c', 'thunderbolt')):
+            return None
+        low_title = raw_title.lower()
+        is_aio = 'aio' in low_title or 'all-in-one' in low_title or 'all in one' in low_title
+        metadata['computerType'] = 'Desktop'
+        metadata['formFactor'] = 'All-in-One' if is_aio else 'Desktop'
+        metadata['workstation'] = 'true' if 'workstation' in low_title else 'false'
+
     elif subkind == 'smartphone':
         soc = props.get('Chip xử lý (CPU)', '')
         add_spec('SOC', soc)
         ram_gb = parse_capacity_gb(props.get('RAM', '') or raw_title)
         if not ram_gb and brand == 'Apple':
-            # iPhones on TGDD sometimes omit RAM in JSON-LD; only infer when exact model generation is unambiguous or skip if missing
-            if re.search(r'iphone\s+1[678]', raw_title, re.I) or 'iphone 15 pro' in raw_title.lower():
+            if re.search(r'iphone\s+1[678]|iphone\s+air', raw_title, re.I) or 'iphone 15 pro' in raw_title.lower():
                 ram_gb = '8'
             elif 'iphone 15' in raw_title.lower() or 'iphone 14' in raw_title.lower():
                 ram_gb = '6'
@@ -614,6 +648,7 @@ def parse_item_from_page(url: str, subkind: str, category: str, subtype_label: s
     slug = url.rstrip('/').split('/')[-1]
     prefix = {
         'laptop': 'CMP',
+        'desktop': 'CMP',
         'smartphone': 'PHO',
         'monitor': 'MON',
         'mouse': 'MOU',
@@ -626,7 +661,7 @@ def parse_item_from_page(url: str, subkind: str, category: str, subtype_label: s
     sku = f'TZ-{prefix}-{digest10}'
 
     # Build clean variantName
-    if subkind in ('laptop', 'smartphone'):
+    if subkind in ('laptop', 'desktop', 'smartphone'):
         v_parts = [f"{spec_map['RAM']} GB", f"{spec_map['STORAGE']} GB"]
         if chosen_variant and chosen_variant.get('color'):
             v_parts.append(clean_text(chosen_variant['color']))
