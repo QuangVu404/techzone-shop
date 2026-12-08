@@ -103,7 +103,13 @@ async function search(reset=false) {
     if(seq!==state.searchSeq)return;
     state.lastCount=data.items.length;state.total=data.total;
     $('#status').replaceChildren();
-    if(!data.items.length)box($('#status'),'Chưa có sản phẩm phù hợp',state.retrieval==='image'?'Ảnh hợp lệ nhưng không có sản phẩm đạt ngưỡng và bộ lọc. Thử ảnh khác hoặc tìm bằng văn bản.':'Thử từ khóa khác hoặc điều chỉnh bộ lọc.');
+    if(!data.items.length) {
+      box($('#status'),'Chưa có sản phẩm phù hợp',state.retrieval==='image'?'Ảnh hợp lệ nhưng không có sản phẩm đạt ngưỡng và bộ lọc. Thử ảnh khác hoặc tìm bằng văn bản.':'Thử từ khóa khác hoặc điều chỉnh bộ lọc.');
+      if(state.retrieval!=='image' && ($('#query').value.trim() || [...new FormData($('#filterForm')).values()].some(v=>String(v).trim()))) {
+        const resetBtn=button('Đặt lại tìm kiếm & xem tất cả',()=>{$('#query').value='';syncClearSearch();$('#filterForm').reset();state.retrieval='text';search(true);},'btn btn-outline-dark btn-sm mt-3');
+        $('#status').querySelector('.state-box')?.append(el('div',{},resetBtn));
+      }
+    }
     const details=new Map();
     for(const item of data.items) {
       const group=state.retrieval==='image';
