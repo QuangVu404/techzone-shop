@@ -51,10 +51,40 @@ function filters(includeQuery=true) {
   if($('#inStock').checked)p.set('inStock','true');
   p.set('sort',$('#sort').value);p.set('page',state.page);p.set('size',state.size);return p;
 }
+function restoreStateFromUrl() {
+  const params=new URLSearchParams(location.search);
+  if(params.has('query'))$('#query').value=params.get('query')||'';
+  for(const key of ['category','brand','minPrice','maxPrice','ramMin','storageMin']) {
+    if(params.has(key))$(`#${key}`).value=params.get(key)||'';
+  }
+  const specs=params.getAll('spec').map(v=>v.trim()).filter(Boolean);
+  if(specs.length)$('#spec').value=specs.join('\n');
+  if(params.get('inStock')==='true')$('#inStock').checked=true;
+  const sort=params.get('sort');
+  if(sort && [...$('#sort').options].some(o=>o.value===sort))$('#sort').value=sort;
+  const rawPage=Number.parseInt(params.get('page')||'1',10);
+  state.page=Number.isFinite(rawPage) && rawPage>=1?rawPage-1:0;
+}
+function syncUrlFromState() {
+  if(state.retrieval==='image')return;
+  const params=new URLSearchParams();
+  if($('#query').value.trim())params.set('query',$('#query').value.trim());
+  for(const key of ['category','brand','minPrice','maxPrice','ramMin','storageMin']) {
+    if($(`#${key}`).value.trim())params.set(key,$(`#${key}`).value.trim());
+  }
+  for(const value of $('#spec').value.split('\n').map(v=>v.trim()).filter(Boolean))params.append('spec',value);
+  if($('#inStock').checked)params.set('inStock','true');
+  if($('#sort').value && $('#sort').value!=='relevance')params.set('sort',$('#sort').value);
+  if(state.page>0)params.set('page',String(state.page+1));
+  const qs=params.toString();
+  const target=location.pathname+(qs?`?${qs}`:'')+location.hash;
+  if(target!==location.pathname+location.search+location.hash)history.replaceState(null,'',target);
+}
 async function search(reset=false) {
   if(!$('#filterForm').reportValidity())return;
   if(reset)state.page=0;
   if(state.retrieval==='image' && !state.image) {notice('Chọn ảnh trước khi tìm.',true);return;}
+  syncUrlFromState();
   const seq=++state.searchSeq;searchAbort?.abort();searchAbort=new AbortController();
   $('#catalog').replaceChildren();show($('#pagination'),false);
   $('#resultsTitle').textContent=state.retrieval==='image'?'Sản phẩm tương tự':'Khám phá thiết bị';
@@ -82,12 +112,51 @@ async function search(reset=false) {
         details.get(id).then(d=>{if(seq===state.searchSeq && card.isConnected)hydrateCard(card,variant,d);}).catch(()=>{if(card.isConnected)card.querySelector('.availability').textContent='Tồn: chưa đọc được';});
       }
     }
-    $('#pageLabel').textContent=`${state.page+1}`;
-    $('#previousPage').disabled=state.page===0;
-    $('#nextPage').disabled=data.total==null?data.items.length<state.size:(state.page+1)*state.size>=data.total;
-    show($('#pagination'),state.page>0 || data.items.length>0);
+    renderPagination(data);
   } catch(error) {if(seq===state.searchSeq)box($('#status'),'Không thể tìm sản phẩm',error.message,true);}
   finally {if(seq===state.searchSeq)$('#catalog').setAttribute('aria-busy','false');}
+}
+function goToPage(page) {
+  if(page<0 || page===state.page)return;
+  state.page=page;
+  search();
+  $('#resultsTitle')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderPagination(data) {
+  const current=state.page, total=data.total;
+  const hasNext=total==null?data.items.length>=state.size:(current+1)*state.size<total;
+  const totalPages=total==null?null:Math.max(1,Math.ceil(total/state.size));
+  $('#pageLabel').textContent=String(current+1);
+  $('#previousPage').disabled=current===0;
+  $('#nextPage').disabled=!hasNext;
+  $('#pageSummary').textContent=totalPages!=null?`Trang ${current+1} / ${totalPages} · ${total} sản phẩm`:`Trang ${current+1}${hasNext?' · còn thêm kết quả':''}`;
+  const container=$('#pageNumbers');
+  container.replaceChildren();
+  const maxShown=totalPages!=null?totalPages:current+1;
+  const pages=[];
+  if(totalPages==null) {
+    const start=Math.max(0,current-3);
+    if(start>0)pages.push(0,-1);
+    for(let p=start;p<maxShown;p++)pages.push(p);
+    if(hasNext)pages.push(-1);
+  } else if(totalPages<=7) {
+    for(let p=0;p<totalPages;p++)pages.push(p);
+  } else {
+    const set=new Set([0,totalPages-1]);
+    for(let p=Math.max(0,current-2);p<=Math.min(totalPages-1,current+2);p++)set.add(p);
+    const sorted=[...set].sort((a,b)=>a-b);
+    for(let i=0;i<sorted.length;i++) {
+      if(i>0 && sorted[i]-sorted[i-1]>1)pages.push(-1);
+      pages.push(sorted[i]);
+    }
+  }
+  for(const p of pages) {
+    if(p===-1) {container.append(el('span',{class:'page-ellipsis','aria-hidden':'true'},'…'));continue;}
+    const btn=el('button',{type:'button',class:p===current?'btn page-num active':'btn page-num',onclick:()=>goToPage(p)},String(p+1));
+    if(p===current)btn.setAttribute('aria-current','page');
+    container.append(btn);
+  }
+  show($('#pagination'),current>0 || data.items.length>0);
 }
 function toggleCompare(variant,checked) {
   if(checked)state.selected.set(variant.variantId,variant);else state.selected.delete(variant.variantId);
@@ -409,8 +478,8 @@ $('#searchForm').addEventListener('submit',e=>{e.preventDefault();state.retrieva
 $('#filterForm').addEventListener('submit',e=>{e.preventDefault();search(true);});
 $('#sort').addEventListener('change',()=>search(true));
 $('#clearFilters').addEventListener('click',()=>{$('#filterForm').reset();search(true);});
-$('#previousPage').addEventListener('click',()=>{if(state.page>0){state.page--;search();}});
-$('#nextPage').addEventListener('click',()=>{state.page++;search();});
+$('#previousPage').addEventListener('click',()=>{if(state.page>0)goToPage(state.page-1);});
+$('#nextPage').addEventListener('click',()=>goToPage(state.page+1));
 for(const mode of ['text','voice','image'])$(`#${mode}Mode`).addEventListener('click',()=>{setMode(mode);if(mode==='text')search(true);});
 document.querySelectorAll('.back-text').forEach(n=>n.addEventListener('click',()=>{setMode('text');search(true);}));
 $('#compareButton').addEventListener('click',compare);
@@ -455,6 +524,7 @@ async function start() {
       }
     }
   } catch(error) {box($('#authStatus'),'Không đọc được cấu hình xác thực',error.message,true);show($('#authForm'),false);}
-  await search(true);route();
+  restoreStateFromUrl();
+  await search(false);route();
 }
 start();
