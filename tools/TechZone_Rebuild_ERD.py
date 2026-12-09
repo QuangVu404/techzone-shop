@@ -204,9 +204,9 @@ def verify_class_mapping(db, table_ids):
         short_address(value(text,'toModel')):short_address(value(text,'fromModel'))
         for text, in db.execute("SELECT CAST(DEFINITION AS TEXT) FROM MODEL_ELEMENT WHERE MODEL_TYPE='Generalization'")
     }
-    if (len(classes)!=36 or mapped!=table_ids or len(inherited)!=3
+    if (len(classes)!=37 or mapped!=table_ids or len(inherited)!=4
             or any(classes.get(generalizations.get(i),('',))[0]!='Payment' for i in inherited)):
-        raise ValueError('Class Design must map 36 persisted classes to the 33 TechZone tables')
+        raise ValueError('Class Design must map 37 persisted classes to the 33 TechZone tables')
 
 
 def rebuild(db):

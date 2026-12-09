@@ -144,12 +144,12 @@ ALTER TABLE user_account ADD CONSTRAINT ck_user_account_account_status CHECK (ac
 ALTER TABLE user_account_role ADD CONSTRAINT ck_user_account_role_role_code CHECK (role_code IN ('CUSTOMER', 'SALES_STAFF', 'WAREHOUSE_STAFF', 'TECHNICIAN', 'STORE_MANAGER', 'SYSTEM_ADMIN'));
 ALTER TABLE shopping_cart ADD CONSTRAINT ck_shopping_cart_cart_status CHECK (cart_status IN ('OPEN', 'CHECKOUT_PENDING', 'ABANDONED'));
 ALTER TABLE sales_order ADD CONSTRAINT ck_sales_order_order_status CHECK (order_status IN ('PENDING', 'CONFIRMED', 'FULFILLING', 'COMPLETED', 'CANCELLED', 'PENDING_PAYMENT', 'PENDING_REVIEW'));
-ALTER TABLE sales_order ADD CONSTRAINT ck_sales_order_checkout_payment_method CHECK (checkout_payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET'));
-ALTER TABLE payment ADD CONSTRAINT ck_payment_payment_method CHECK (payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET'));
+ALTER TABLE sales_order ADD CONSTRAINT ck_sales_order_checkout_payment_method CHECK (checkout_payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET', 'COD'));
+ALTER TABLE payment ADD CONSTRAINT ck_payment_payment_method CHECK (payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET', 'COD'));
 ALTER TABLE payment ADD CONSTRAINT ck_payment_payment_status CHECK (payment_status IN ('PENDING', 'AUTHORIZED', 'CAPTURED', 'FAILED', 'CANCELLED', 'UNKNOWN', 'CONFIRMED'));
 ALTER TABLE stock_reservation ADD CONSTRAINT ck_stock_reservation_reservation_status CHECK (reservation_status IN ('HELD', 'CONSUMED', 'RELEASED'));
 ALTER TABLE gateway_payment_result ADD CONSTRAINT ck_gateway_payment_result_gateway_state CHECK (gateway_state IN ('AUTHORIZED', 'CAPTURED', 'CONFIRMED', 'PENDING', 'DECLINED', 'UNKNOWN', 'NOT_FOUND'));
-ALTER TABLE gateway_payment_result ADD CONSTRAINT ck_gateway_payment_result_payment_method CHECK (payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET'));
+ALTER TABLE gateway_payment_result ADD CONSTRAINT ck_gateway_payment_result_payment_method CHECK (payment_method IN ('CARD', 'BANK_TRANSFER', 'E_WALLET', 'COD'));
 ALTER TABLE inventory_unit ADD CONSTRAINT ck_inventory_unit_unit_status CHECK (unit_status IN ('AVAILABLE', 'ALLOCATED', 'SHIPPED'));
 ALTER TABLE shipment ADD CONSTRAINT ck_shipment_shipment_status CHECK (shipment_status IN ('PENDING', 'SHIPPED', 'DELIVERED', 'CANCELLED'));
 ALTER TABLE unit_allocation ADD CONSTRAINT ck_unit_allocation_allocation_status CHECK (allocation_status IN ('PENDING', 'ALLOCATED', 'SHIPPED', 'RELEASED'));

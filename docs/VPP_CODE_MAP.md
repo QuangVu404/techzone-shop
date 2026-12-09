@@ -7,7 +7,7 @@
 - [SQL PostgreSQL](reference/TechZone_PostgreSQL.sql), [migrations](migrations/): schema thực; CHECK/function/trigger/index lấy SQL làm chuẩn.
 - [Java](../src/main/java/), [Architecture](ARCHITECTURE.md), [Use cases](USE_CASES.md): implementation và hợp đồng chi tiết.
 
-Class Analysis 24 khái niệm, Class Design 36 ORM và Java implementation là các mức khác nhau. VPP hiện lưu **166 compilation unit / 270 type Java có tên (166 top-level + 104 nested)**, gồm 13 enum top-level/58 literal. Hai bootstrap vẫn ở `com.techzone.bootstrap`, ngoài cây `techzone`. Các helper cũng có classifier và implementation trong VPP. Class/stub ngoài coding scope được giữ đúng trạng thái, không coi là nghiệp vụ đã triển khai.
+Class Analysis 24 khái niệm, Class Design 37 ORM và Java implementation là các mức khác nhau. VPP hiện lưu **167 compilation unit / 271 type Java có tên (167 top-level + 104 nested)**, gồm 13 enum top-level/59 literal (đã bổ sung `CodPayment` và `PaymentMethod.COD`). Hai bootstrap vẫn ở `com.techzone.bootstrap`, ngoài cây `techzone`. Các helper cũng có classifier và implementation trong VPP. Class/stub ngoài coding scope được giữ đúng trạng thái, không coi là nghiệp vụ đã triển khai.
 
 Bundle triển khai lưu toàn bộ compilation unit trên classifier bằng tagged value `techzone.java.unit`, gồm import, annotation, constructor, field initialization, thân hàm, record, lớp lồng và các nhánh Java21. Đây là lưu mã triển khai rõ ràng trong model để round-trip; sơ đồ lớp không tự suy ra được logic nghiệp vụ. `PROJECT_FILE` trong VPP giữ manifest và template có checksum; không đọc Java hiện có để bù khi sinh lại.
 
@@ -36,13 +36,13 @@ SD01 gốc đọc cùng Hybrid supplement; SD03/SD04/SD09 đọc cùng các supp
 
 ### Sinh trực tiếp trong Visual Paradigm
 
-VPP đã lưu cấu hình **Instant Generator → Java**, tab **Model Elements**, gồm 270 classifier và 18 package (288 node được chọn), không chọn diagram. Giữ toàn bộ cây dưới hai package gốc `techzone` và `com`; cả bootstrap và 104 nested type đều phải được chọn. VP cần các node package để giữ cấu trúc thư mục, cùng các classifier con để sinh đủ file.
+VPP đã lưu cấu hình **Instant Generator → Java**, tab **Model Elements**, gồm 271 classifier và 18 package (289 node được chọn), không chọn diagram. Giữ toàn bộ cây dưới hai package gốc `techzone` và `com`; cả bootstrap và 104 nested type đều phải được chọn. VP cần các node package để giữ cấu trúc thư mục, cùng các classifier con để sinh đủ file.
 
 1. Đóng rồi mở lại `docs/reference/vpp/TechZone_Design_ORM.vpp`.
 2. Mở **Tools → Code → Instant Generator → Java**. Giữ tab **Model Elements** và các lựa chọn đã lưu.
 3. **Template directory:** `D:\pttkhttt\TechZone_Shop\tools\codegen\java-implementation`.
 4. **Output path:** `D:\pttkhttt\TechZone_Shop\src\main\java`. Encoding **UTF-8** đã lưu riêng cho Instant Generator (`using_default_encoding=false`, `encoding=UTF-8`). Không cần đổi JVM encoding hoặc chạy lệnh sinh mã.
-5. Bấm **Generate**. Nhận đủ 166 file tại `techzone/...` và `com/techzone/bootstrap/...`; giữ `pom.xml`, resources và cấu hình dự án để chạy ứng dụng như bình thường.
+5. Bấm **Generate**. Nhận đủ 167 file tại `techzone/...` và `com/techzone/bootstrap/...`; giữ `pom.xml`, resources và cấu hình dự án để chạy ứng dụng như bình thường.
 
 Nếu chuyển repo, chọn lại hai đường dẫn trên trong GUI. Template đọc compilation unit đã lưu trong VPP; không đọc Java cũ, không tự suy thân hàm từ sơ đồ. Cơ chế tùy chỉnh template/tagged value được VP [hỗ trợ chính thức](https://circle.visual-paradigm.com/docs/code-engineering/instant-generator/how-to-customize-code-generation-template/).
 
@@ -87,7 +87,7 @@ Inventory dùng javac để lấy kiểu thật. Capture giữ ID/mapping ORM hi
 
 `demo_reproduction_test.py --from-vpp --verify-generated` bỏ qua hoàn toàn `src/main/java` khi tạo workspace sạch, assert ban đầu 0 Java, sinh từ bản VPP đã copy, kiểm đủ 166 unit và hash, chạy Maven/unit/PG trên chính source sinh ra rồi khởi động DEMO mới. JWT/AI, catalog, checkout, replay/stock và FR12 restart được kiểm trên database riêng. Bằng chứng tại `out/reports/vpp-roundtrip-20261204/`; source chính và database đang dùng được giữ nguyên.
 
-`project_consistency_audit.py` kiểm toàn bộ top-level model, gồm bootstrap, cùng nested type/enum và schema thực. `TechZone_Catalog_ERD.py` giữ kiểm 47 bảng/339 cột/59 FK và 36 mapping ORM. Kiểm schema/tên method không thay biên dịch, unit/PG hoặc demo nghiệm thu.
+`project_consistency_audit.py` kiểm toàn bộ top-level model, gồm bootstrap, cùng nested type/enum và schema thực. `TechZone_Catalog_ERD.py` giữ kiểm 47 bảng/339 cột/59 FK và 37 mapping ORM (`TechZone_Rebuild_ERD.py`). Kiểm schema/tên method không thay biên dịch, unit/PG hoặc demo nghiệm thu.
 
 ## Đồng bộ PNG và hình nhúng trong Word
 
@@ -107,8 +107,8 @@ SHA-256 được cập nhật cùng nội dung hiện hành; công cụ consiste
 
 | Artifact | SHA-256 |
 | --- | --- |
-| `TechZone_Report.docx` | `ea393615f6b368a0c8349ac76aafee6e73dcd53366499837873d78f74cb39103` |
-| `TechZone_Design_ORM.vpp` | `e019cc2e40f3bb3566837b06dc423d16b5116caa31b47ca250725990f1a19208` |
-| `TechZone_PostgreSQL.sql` | `8660eaea5d3f06bfbf2eb0657d7403fd50fe8ab5a2ddbc89be53a251766b5040` |
+| `TechZone_Report.docx` | `c66cf30a28ffc725b3684ac153a1ff50946c552c4a2541a1de3e2a82c7ec43c9` |
+| `TechZone_Design_ORM.vpp` | `28bfd0fe38feb8747d82b1a58a079b0416aad9637714c1f9162e695857c58d3e` |
+| `TechZone_PostgreSQL.sql` | `68fb9ce76a9df1ae3c9818d03a376065d33eb1683b9cf20b2477ffa6dd5df139` |
 
 UC12/FR06 supplement hiện hành: native diagram **TechZone - UC12 Collaborative Personalization Contracts** thêm InteractionController, InteractionUseCase và CollaborativeRecommender cùng tham số/kiểu trả về của contract mới; **TechZone - UC12 Consent and Interaction ERD** hiển thị shared PK profile, customer và interaction_event. SD02/Activity UC12 có ghi chú hợp đồng mới. SQL có personalization_profile/event_key; mapped InteractionEvent có UUID eventKey. Sequence chuẩn bổ sung tại [UC12 collaborative](diagrams/UC12-Collaborative-Sequence.mmd). `tools/TechZone_Collaborative_Design.py` cập nhật additive model, không generate Java. Helper/bootstrap hiện có trong implementation bundle; skeleton và implementation là hai chế độ xuất riêng.

@@ -2,7 +2,7 @@
 
 Một source, Compose `techzone-demo`, driver `tools/primary.py`. PostgreSQL17, Keycloak/JWT, Spring Boot và ba AI worker chạy local; state riêng ở `out/demo/`. DemoPaymentGateway/DemoNotificationGateway triển khai port hiện có, không thay checkout/SD09/outbox. Chỉ cấp bean trong demo, từ chối mixed production profile/DB. Phạm vi nghiệp vụ và schema giữ nguyên.
 
-VPP hiện chứa cả model thiết kế và implementation bundle: 166 Java compilation unit/270 type có tên, bao gồm helper/bootstrap. Custom template chính thức của Instant Generator đọc code đã lưu trong VPP; không suy ra nghiệp vụ từ sơ đồ. Chế độ `implementation` sinh được khi Java trống, giữ annotation/constructor/body/record, kiểm hash và javac trước publication, có journal/rollback. Mode `design` phục vụ skeleton review. Java runtime vẫn chỉ có một cây `src/main/java`; [hợp đồng tái sinh](VPP_CODE_MAP.md#xuất-lại-java).
+VPP hiện chứa cả model thiết kế và implementation bundle: 167 Java compilation unit/271 type có tên, bao gồm helper/bootstrap. Custom template chính thức của Instant Generator đọc code đã lưu trong VPP; không suy ra nghiệp vụ từ sơ đồ. Chế độ `implementation` sinh được khi Java trống, giữ annotation/constructor/body/record, kiểm hash và javac trước publication, có journal/rollback. Mode `design` phục vụ skeleton review. Java runtime vẫn chỉ có một cây `src/main/java`; [hợp đồng tái sinh](VPP_CODE_MAP.md#xuất-lại-java).
 
 ## Giao diện và HTTP
 

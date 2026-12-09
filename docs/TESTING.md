@@ -84,7 +84,7 @@ Bằng chứng nằm trong `out/reports/`. Sau kiểm tra chỉ dừng/xóa đú
 
 ## Bằng chứng collaborative và skeleton trước implementation bundle
 
-Các số lượng type/test dưới đây ghi nhận những lượt chạy trước đó. Cấu hình hiện tại là 166 compilation unit/270 type và 38 test tooling; nghiệm thu source xuất trực tiếp bằng GUI nằm trong mục Nghiệm thu hiện hành ở trên. Một số cache build/output thử nghiệm cũ đã được dọn; log/results và private recovery state được giữ. Chạy lại bằng run-id mới.
+Các số lượng type/test dưới đây ghi nhận những lượt chạy trước đó. Cấu hình hiện tại là **167 compilation unit / 271 type** (gồm `CodPayment` và `PaymentMethod.COD`), **37 lớp ORM** trên Class Design, và **38 test tooling**; lượt `main_regression.py` (`domain-enhancements-20261209-v5`) đạt **125 unit / 129 PG**, 10 migration hai vòng, SQL acceptance, 11 hành trình trình duyệt và 18 nhóm fault/gateway/UI. Nghiệm thu source xuất trực tiếp bằng GUI trước đó nằm trong mục Nghiệm thu hiện hành ở trên. Một số cache build/output thử nghiệm cũ đã được dọn; log/results và private recovery state được giữ. Chạy lại bằng run-id mới.
 
 Kiểm tra VPP/Instant Generator sau lượt collaborative: `out/reports/vpp-generator-20261204/` có đầu ra **Instant Generator nguyên bản**, 119 file/154 type gồm 35 nested DTO, 13 enum đúng literal; javac21 biên dịch không lỗi với dependency thật. Cũng kiểm generator có scope rõ ràng, chặn ghi vào src và generic/array/DTO dependency. `JavaContractInventory.java` phân tích source và mã sinh bằng javac để đối chiếu chữ ký. Đây là kiểm skeleton thiết kế; không dùng kết quả này thay kiểm nghiệp vụ của application implementation.
 
