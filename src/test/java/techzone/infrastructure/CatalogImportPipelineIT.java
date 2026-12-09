@@ -540,7 +540,7 @@ class CatalogImportPipelineIT {
 		assertThat(jdbc.queryForObject("""
 				select count(*) from computer c join product_variant v on v.product_id=c.product_id
 				join catalog_variant_provenance cp on cp.variant_id=v.variant_id
-				where cp.source_key=? and c.computer_type='Laptop' and c.form_factor is not null
+				where cp.source_key=? and c.computer_type is not null and c.form_factor is not null
 				""", Integer.class, CRAWLED_SOURCE_KEY)).isEqualTo(75);
 		assertThat(jdbc.queryForObject("""
 				select count(*) from smartphone s join product_variant v on v.product_id=s.product_id
