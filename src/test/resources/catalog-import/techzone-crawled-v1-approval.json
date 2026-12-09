@@ -1,10 +1,136 @@
 {
   "sourceKey": "TECHZONE_TGDD_V1",
-  "contentHash": "0ccd8f12d2e5c4ac61118407d13385e30e03db40eda735d8d4af949e54abc5b1",
+  "contentHash": "8a4e5a01227ce4c7357b44bed29ed9377348bd230bf874f7309b98d81f3ee0b5",
   "purpose": "SYNTHETIC_TEST",
   "reviewedBy": null,
   "reviewedAt": null,
   "approvals": [
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-neo-13-inch-a18-pro-8gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-BFBD28FA19",
+      "price": 18890000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-neo-13-inch-a18-pro-8gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-F9C4FF6B03",
+      "price": 21490000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-air-13-inch-m5-16gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-5EC1B11CF6",
+      "price": 34890000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-air-13-inch-m5-16gb-512gb-70w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-127260F596",
+      "price": 35290000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-air-15-inch-m5-16gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-514FD74EC3",
+      "price": 40390000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-air-15-inch-m5-16gb-512gb-70w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-01CC83D2E7",
+      "price": 40690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-14-inch-m5-max-36gb-2tb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-ABD8CE1199",
+      "price": 111190000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-14-inch-m6-16gb-1tb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-D5FC770308",
+      "price": 54690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-14-inch-m6-24gb-1tb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-8A16791C14",
+      "price": 60190000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-14-inch-m5-pro-24gb-1tb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-F83F63F26A",
+      "price": 67190000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-air-13-inch-m5-24gb-512gb-70w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-F627E4C661",
+      "price": 39990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-16-inch-proled-m5-pro",
+      "approved": true,
+      "assignedSku": "TZ-CMP-CFA6060D50",
+      "price": 92690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-16-inch-m5-pro-24gb-1tb",
+      "approved": true,
+      "assignedSku": "TZ-CMP-4133EF19CE",
+      "price": 78690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-macbook-pro-14-inch-proled-m5-pro",
+      "approved": true,
+      "assignedSku": "TZ-CMP-367C8B2A95",
+      "price": 79690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
     {
       "sourceItemKey": "tgdd-laptop-asus-vivobook-14-x1404va-core-3-100u-eb2385w",
       "approved": true,
@@ -33,19 +159,19 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-asus-zenbook-14-ux3405ca-ultra-7-255h-st629w",
+      "sourceItemKey": "tgdd-laptop-asus-vivobook-s14-s3407va-core-5-210h-ly146w",
       "approved": true,
-      "assignedSku": "TZ-CMP-973C12634D",
-      "price": 35590000,
+      "assignedSku": "TZ-CMP-A1054F0F96",
+      "price": 21890000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-asus-vivobook-s14-s3407va-core-5-210h-ly146w",
+      "sourceItemKey": "tgdd-laptop-asus-zenbook-14-ux3405ca-ultra-7-255h-st629w",
       "approved": true,
-      "assignedSku": "TZ-CMP-A1054F0F96",
-      "price": 21890000,
+      "assignedSku": "TZ-CMP-973C12634D",
+      "price": 35590000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
@@ -87,15 +213,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-asus-vivobook-go-15-e1504fa-r5-40-bq350w",
-      "approved": true,
-      "assignedSku": "TZ-CMP-D8A6A4759A",
-      "price": 21590000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-laptop-asus-vivobook-14-x1407ca-ultra-5-225h-ly008w",
       "approved": true,
       "assignedSku": "TZ-CMP-9ED69EC8D7",
@@ -105,10 +222,28 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-laptop-asus-vivobook-go-15-e1504fa-r5-40-bq350w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-D8A6A4759A",
+      "price": 21590000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-laptop-asus-tuf-gaming-a15-fa506ncg-r7-155-hn396w",
       "approved": true,
       "assignedSku": "TZ-CMP-B3BD5E8E62",
       "price": 25990000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-asus-vivobook-s16-s3607va-core-5-210h-rp155ws",
+      "approved": true,
+      "assignedSku": "TZ-CMP-0088DAE9C8",
+      "price": 21990000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
@@ -159,28 +294,19 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-laptop-asus-zenbook-14-ux3405ca-ultra-9-285h-st648w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-406EEC8B09",
+      "price": 38590000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-laptop-asus-zenbook-14-ux3405ca-ultra-5-pz187ws",
       "approved": true,
       "assignedSku": "TZ-CMP-C6A763E47E",
       "price": 30890000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-asus-vivobook-15-x1504va-core-5-120u-bq285w",
-      "approved": true,
-      "assignedSku": "TZ-CMP-91DD80D38B",
-      "price": 20990000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-asus-gaming-v16-v3607vj-core-5-210h-rp071w",
-      "approved": true,
-      "assignedSku": "TZ-CMP-BD9DB08D2F",
-      "price": 27990000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
@@ -213,15 +339,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-acer-aspire-go-15-ag15-52p-52wt-ultra-5-115u-nx-jwksv-001",
-      "approved": true,
-      "assignedSku": "TZ-CMP-951E005630",
-      "price": 21990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-laptop-acer-aspire-lite-15-al15-53p-56qh-core-5-120u-nx-dg3sv-001",
       "approved": true,
       "assignedSku": "TZ-CMP-38C1B87027",
@@ -231,10 +348,19 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-laptop-acer-aspire-go-15-ag15-52p-52wt-ultra-5-115u-nx-jwksv-001",
+      "approved": true,
+      "assignedSku": "TZ-CMP-951E005630",
+      "price": 21990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-laptop-acer-gaming-aspire-7-a715-59g-59rd-core-5-210h-nh-dxusv-001",
       "approved": true,
       "assignedSku": "TZ-CMP-0BF80BE8EC",
-      "price": 24690000,
+      "price": 25990000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
@@ -276,21 +402,21 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-acer-swift-go-ai-sfg14-75-5264-ultra-5-226v-nxjnbsv001",
-      "approved": true,
-      "assignedSku": "TZ-CMP-D207D8CEE1",
-      "price": 27990000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-laptop-acer-nitro-v-15-propanel-anv15-52-72bm-i7-13620h-nh-qz9sv-004",
       "approved": true,
       "assignedSku": "TZ-CMP-9AFA741611",
       "price": 38490000,
       "salePrice": null,
       "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-acer-swift-go-ai-sfg14-75-5264-ultra-5-226v-nxjnbsv001",
+      "approved": true,
+      "assignedSku": "TZ-CMP-D207D8CEE1",
+      "price": 27990000,
+      "salePrice": null,
+      "warrantyMonths": 24,
       "active": true
     },
     {
@@ -321,21 +447,21 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-acer-nitro-v-15-propanel-anv15-52-59aa-i5-13420h-nh-qz9sv-002",
-      "approved": true,
-      "assignedSku": "TZ-CMP-D9BEA40269",
-      "price": 36990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-laptop-acer-gaming-nitro-propanel-anv15-52-78md-core-7-240h-nh-qz9sv-007",
       "approved": true,
       "assignedSku": "TZ-CMP-4EB19ACED6",
       "price": 39990000,
       "salePrice": null,
       "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-laptop-acer-nitro-v-15-propanel-anv15-52-59aa-i5-13420h-nh-qz9sv-002",
+      "approved": true,
+      "assignedSku": "TZ-CMP-D9BEA40269",
+      "price": 36990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
       "active": true
     },
     {
@@ -357,12 +483,12 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-acer-nitro-v-anv15-51-55ca-i5-nhqn8sv004",
+      "sourceItemKey": "tgdd-laptop-acer-aspire-go-15-ag15-72p-500w-core-5-120u-nx-jrrsv-007",
       "approved": true,
-      "assignedSku": "TZ-CMP-3C4845FCDE",
-      "price": 29990000,
+      "assignedSku": "TZ-CMP-5DCF8A2476",
+      "price": 20490000,
       "salePrice": null,
-      "warrantyMonths": 24,
+      "warrantyMonths": 12,
       "active": true
     },
     {
@@ -375,19 +501,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-1334u-dc5i5897w1",
-      "approved": true,
-      "assignedSku": "TZ-CMP-5ACA5C4231",
-      "price": 22990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-1334u-71092479",
       "approved": true,
       "assignedSku": "TZ-CMP-B6637B6338",
-      "price": 22990000,
+      "price": 22490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -402,19 +519,19 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-1334u-dc15250-i5u165w11slu-27",
+      "sourceItemKey": "tgdd-laptop-dell-14-dc14250-core-5-120u-dc4c5386w",
       "approved": true,
-      "assignedSku": "TZ-CMP-95434DBE1D",
-      "price": 22990000,
+      "assignedSku": "TZ-CMP-07F13A73E8",
+      "price": 25990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-14-dc14250-core-5-120u-dc4c5386w",
+      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-1334u-dc15250-i5u165w11slu-27",
       "approved": true,
-      "assignedSku": "TZ-CMP-07F13A73E8",
-      "price": 25990000,
+      "assignedSku": "TZ-CMP-95434DBE1D",
+      "price": 22490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -429,255 +546,219 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-dc5i7748w1",
+      "sourceItemKey": "tgdd-desktop-singpc-r53a595sf-w-r5-3400g-16gb-512gb-ban-phim-chuot-win11pro",
       "approved": true,
-      "assignedSku": "TZ-CMP-CFB10795C3",
-      "price": 25490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-inspiron-14-5441-x1p-64-100-5mnk1",
-      "approved": true,
-      "assignedSku": "TZ-CMP-0D8F55E417",
-      "price": 25990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-dc5i5357w1",
-      "approved": true,
-      "assignedSku": "TZ-CMP-453CB46E1C",
-      "price": 22490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-1355u-71084747",
-      "approved": true,
-      "assignedSku": "TZ-CMP-9B9C0DA543",
-      "price": 25490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-14-dc14250-core-3-100u-dc14250-c3u085w11slu-27",
-      "approved": true,
-      "assignedSku": "TZ-CMP-BEDA085435",
-      "price": 18990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15255-r7-7730u-x9ym42",
-      "approved": true,
-      "assignedSku": "TZ-CMP-5E646A4B66",
-      "price": 28490000,
+      "assignedSku": "TZ-CMP-8404274506",
+      "price": 12390000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-1355u-dc5i7952w1",
+      "sourceItemKey": "tgdd-desktop-asus-aio-v440va-core-5-210h-23-8-inch-v440vak-wpc407w",
       "approved": true,
-      "assignedSku": "TZ-CMP-05136B054D",
-      "price": 25490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-1355u-cph991",
-      "approved": true,
-      "assignedSku": "TZ-CMP-59FF9A41FD",
-      "price": 27490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i5-1334u-71084746",
-      "approved": true,
-      "assignedSku": "TZ-CMP-F0A39F7C27",
-      "price": 22490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-1355u-dc15250-i7u161w11slu-5",
-      "approved": true,
-      "assignedSku": "TZ-CMP-8258F5069F",
-      "price": 27490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-core-3-100u-71100520",
-      "approved": true,
-      "assignedSku": "TZ-CMP-EF737B79F2",
-      "price": 20990000,
+      "assignedSku": "TZ-CMP-8967902638",
+      "price": 22990000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-15-dc15250-i7-1355u-dc15250-i7u161w11slu",
+      "sourceItemKey": "tgdd-desktop-hp-aio-cr2012d-ultra-5-225u-23-8-inch-c20cbpa",
       "approved": true,
-      "assignedSku": "TZ-CMP-4E336508F6",
-      "price": 27490000,
+      "assignedSku": "TZ-CMP-E2EFBB7FCD",
+      "price": 24490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-dell-14-dc14250-core-5-120u-dc4c5375w1-2y",
+      "sourceItemKey": "tgdd-desktop-singpc-i512h682sf-w-i5-12450h",
       "approved": true,
-      "assignedSku": "TZ-CMP-2B51DE8A9C",
-      "price": 27990000,
+      "assignedSku": "TZ-CMP-89470EA90B",
+      "price": 12490000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-hp-240r-g10-core-5-120u-c3ru7at",
+      "sourceItemKey": "tgdd-desktop-asus-v501sv-core-5-210h-v501sv-05210h040w",
       "approved": true,
-      "assignedSku": "TZ-CMP-D8C4229492",
-      "price": 21290000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-macbook-neo-13-inch-a18-pro-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-CMP-BFBD28FA19",
-      "price": 18890000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-macbook-neo-13-inch-a18-pro-8gb-512gb",
-      "approved": true,
-      "assignedSku": "TZ-CMP-F9C4FF6B03",
-      "price": 21490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-macbook-air-13-inch-m5-16gb-512gb",
-      "approved": true,
-      "assignedSku": "TZ-CMP-5EC1B11CF6",
-      "price": 34890000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-macbook-air-13-inch-m5-16gb-512gb-70w",
-      "approved": true,
-      "assignedSku": "TZ-CMP-127260F596",
-      "price": 35290000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-hp-15-fc0023au-r5-7520u-d0bh1pa",
-      "approved": true,
-      "assignedSku": "TZ-CMP-2070437A34",
-      "price": 19990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-msi-modern-15-f1mg-1264vn-core-5-120u",
-      "approved": true,
-      "assignedSku": "TZ-CMP-FB3F09F046",
-      "price": 20890000,
+      "assignedSku": "TZ-CMP-D22A4C48A0",
+      "price": 20290000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-lenovo-ideapad-slim-3-15iph11-ultra-5-322-83ur00a4vn",
+      "sourceItemKey": "tgdd-desktop-hp-aio-cr2011d-ultra-7-255u-23-8-inch-c20c9pa",
       "approved": true,
-      "assignedSku": "TZ-CMP-853BA34447",
-      "price": 25990000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-laptop-hp-omnibook-5-ai-16-af1048tu-ultra-5-225u-bz7q9pa",
-      "approved": true,
-      "assignedSku": "TZ-CMP-135289A47F",
+      "assignedSku": "TZ-CMP-F740A3D506",
       "price": 26990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-singpc-m16-i382-i3-1215u",
+      "sourceItemKey": "tgdd-desktop-msi-mag-infinite-e1-14-238vn-i5-14400f-9s6-b91111-238",
       "approved": true,
-      "assignedSku": "TZ-CMP-9365C05E35",
-      "price": 13290000,
+      "assignedSku": "TZ-CMP-498C735846",
+      "price": 31790000,
       "salePrice": null,
       "warrantyMonths": 24,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-macbook-air-15-inch-m5-16gb-512gb",
+      "sourceItemKey": "tgdd-desktop-singpc-i713h695sf-w-i7-13620h",
       "approved": true,
-      "assignedSku": "TZ-CMP-514FD74EC3",
-      "price": 40390000,
+      "assignedSku": "TZ-CMP-5EE7260B50",
+      "price": 16490000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-asus-v501mv-core-3-100u-v501mv-03100u014w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-9C50B92F1B",
+      "price": 18290000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-hp-aio-cr2011d-ultra-7-255u-23-8-inch-c20c8pa",
+      "approved": true,
+      "assignedSku": "TZ-CMP-E12882E7E7",
+      "price": 27990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-macbook-air-15-inch-m5-16gb-512gb-70w",
+      "sourceItemKey": "tgdd-desktop-msi-pro-dp180-14a-1482xvn-i5-14400-9s6-b0a741-1482-w11",
       "approved": true,
-      "assignedSku": "TZ-CMP-01CC83D2E7",
-      "price": 40690000,
+      "assignedSku": "TZ-CMP-CB54194A65",
+      "price": 23690000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-singpc-r53a582sf-w-r5-3400g-8gb-256gb-ban-phim-chuot-win11pro",
+      "approved": true,
+      "assignedSku": "TZ-CMP-B8AED0A2A6",
+      "price": 9690000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-asus-aio-v440va-core-3-100u-23-8-inch-v440vak-wpc406w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-4F0DC54537",
+      "price": 20490000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-singpc-aio-m24ei5129m5-w-i5-12400",
+      "approved": true,
+      "assignedSku": "TZ-CMP-87FFF08DB3",
+      "price": 17990000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-desktop-asus-v501mv-core-5-210h-v501mv-05210h048w",
+      "approved": true,
+      "assignedSku": "TZ-CMP-871861FB1C",
+      "price": 19290000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-18-pro-max",
+      "approved": true,
+      "assignedSku": "TZ-PHO-710F05ACC2",
+      "price": 41990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-lenovo-ideapad-slim-3-15iwc11-core-5-320-83rr00cvvn",
+      "sourceItemKey": "tgdd-smartphone-iphone-18-pro-max-512gb",
       "approved": true,
-      "assignedSku": "TZ-CMP-8096EB3B00",
-      "price": 19990000,
+      "assignedSku": "TZ-PHO-5C000838C6",
+      "price": 48490000,
       "salePrice": null,
-      "warrantyMonths": 24,
+      "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-lenovo-ideapad-slim-3-15iwc11-core-5-320-83rr00aavn",
+      "sourceItemKey": "tgdd-smartphone-iphone-18-pro",
       "approved": true,
-      "assignedSku": "TZ-CMP-D4793628D7",
-      "price": 23990000,
+      "assignedSku": "TZ-PHO-78D4F4867F",
+      "price": 38990000,
       "salePrice": null,
-      "warrantyMonths": 24,
+      "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-laptop-lenovo-ideapad-slim-3-14iwc11-core-5-320-83rq002pvn",
+      "sourceItemKey": "tgdd-smartphone-iphone-18-pro-512gb",
       "approved": true,
-      "assignedSku": "TZ-CMP-F0A09D5170",
-      "price": 19990000,
+      "assignedSku": "TZ-PHO-8EBE8656D1",
+      "price": 45490000,
       "salePrice": null,
-      "warrantyMonths": 24,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-17",
+      "approved": true,
+      "assignedSku": "TZ-PHO-026489CEE3",
+      "price": 28990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-17-pro-max",
+      "approved": true,
+      "assignedSku": "TZ-PHO-AC97897BAE",
+      "price": 34990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-17-pro-max-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-605CC9AA72",
+      "price": 41490000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-17-pro-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-DE6F7B39C7",
+      "price": 38490000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-17e-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-64FB0B2966",
+      "price": 21990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
       "active": true
     },
     {
@@ -694,6 +775,69 @@
       "approved": true,
       "assignedSku": "TZ-PHO-39E4C03415",
       "price": 24990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-air",
+      "approved": true,
+      "assignedSku": "TZ-PHO-E466A51C30",
+      "price": 22990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-16",
+      "approved": true,
+      "assignedSku": "TZ-PHO-A3CEAA49A5",
+      "price": 24990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-iphone-16e",
+      "approved": true,
+      "assignedSku": "TZ-PHO-F864C624CA",
+      "price": 15990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-fe-8gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-ABFABBE98E",
+      "price": 20790000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-z-fold8-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-96413D17D6",
+      "price": 40990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07-5g-6gb-128g",
+      "approved": true,
+      "assignedSku": "TZ-PHO-EB58B617D3",
+      "price": 6290000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07-5g-4gb-128gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-BFADF70A93",
+      "price": 5890000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -726,6 +870,33 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a18-8gb-128gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-E9EBA2448E",
+      "price": 8290000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a18-6gb-128gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-4FE781A5D7",
+      "price": 7190000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07s-4gb-64gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-2C2E3B706A",
+      "price": 3770000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-ultra-12gb-256gb",
       "approved": true,
       "assignedSku": "TZ-PHO-0B70499627",
@@ -744,10 +915,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a37-6gb-128gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s25-fe-5g-8gb-128gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-65B73FF4F1",
-      "price": 10890000,
+      "assignedSku": "TZ-PHO-09EBFB1CE2",
+      "price": 14520000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -762,55 +933,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-12gb-256gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a37-8gb-128gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-11128AE887",
-      "price": 22990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-12gb-512gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-CC6F30C827",
-      "price": 29490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s25",
-      "approved": true,
-      "assignedSku": "TZ-PHO-E376790F9F",
-      "price": 19180000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s25-fe-5g-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-4A6EA150CF",
-      "price": 17390000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-z-fold7",
-      "approved": true,
-      "assignedSku": "TZ-PHO-E9BE93CCD3",
-      "price": 40590000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a27-6gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-6C522403D1",
-      "price": 9090000,
+      "assignedSku": "TZ-PHO-A4B04D773E",
+      "price": 11490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -834,28 +960,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07s-4gb-64gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a27-6gb-128gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-2C2E3B706A",
-      "price": 3770000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a18-4gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-97844A3438",
-      "price": 6390000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a18-6gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-4FE781A5D7",
-      "price": 7190000,
+      "assignedSku": "TZ-PHO-6C522403D1",
+      "price": 9090000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -870,28 +978,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-fe-8gb-128gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a26",
       "approved": true,
-      "assignedSku": "TZ-PHO-4C462E07E1",
-      "price": 17790000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07-5g-6gb-128g",
-      "approved": true,
-      "assignedSku": "TZ-PHO-EB58B617D3",
-      "price": 6290000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a07-5g-4gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-BFADF70A93",
-      "price": 5890000,
+      "assignedSku": "TZ-PHO-AB239D1370",
+      "price": 7990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -910,15 +1000,6 @@
       "approved": true,
       "assignedSku": "TZ-PHO-54178E13AC",
       "price": 30490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-a26",
-      "approved": true,
-      "assignedSku": "TZ-PHO-AB239D1370",
-      "price": 7990000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -960,10 +1041,19 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-z-fold8-12gb-256gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-12gb-256gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-96413D17D6",
-      "price": 40990000,
+      "assignedSku": "TZ-PHO-11128AE887",
+      "price": 22990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-12gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-CC6F30C827",
+      "price": 29490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -978,28 +1068,64 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-5g-12gb-256gb",
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s25",
       "approved": true,
-      "assignedSku": "TZ-PHO-C4BFFEC0EA",
-      "price": 17580000,
+      "assignedSku": "TZ-PHO-E376790F9F",
+      "price": 19180000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-plus-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-DDC7F27536",
+      "price": 28990000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-samsung-galaxy-s26-plus-12gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-899D03F913",
+      "price": 32290000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-18-pro-max-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-387DF5BED2",
+      "price": 39990000,
       "salePrice": null,
       "warrantyMonths": 18,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-5g-12gb-512gb",
+      "sourceItemKey": "tgdd-smartphone-xiaomi-18-pro-max-12gb-512gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-A785DFC9CC",
-      "price": 18290000,
+      "assignedSku": "TZ-PHO-E7DBE694AA",
+      "price": 43990000,
       "salePrice": null,
       "warrantyMonths": 18,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-note-15-pro-plus-5g-12gb-256gb",
+      "sourceItemKey": "tgdd-smartphone-xiaomi-18-pro-12gb-256gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-B5B4741FE8",
-      "price": 10090000,
+      "assignedSku": "TZ-PHO-DEB5CE08D4",
+      "price": 35990000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-18-pro-12gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-DB94960295",
+      "price": 40990000,
       "salePrice": null,
       "warrantyMonths": 18,
       "active": true
@@ -1023,10 +1149,91 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-5g-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-C4BFFEC0EA",
+      "price": 17580000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-5g-12gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-A785DFC9CC",
+      "price": 18290000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-pro-5g-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-D86F8F0184",
+      "price": 20590000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-pro-5g-12gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-7EB64AB05D",
+      "price": 23290000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-poco-f9-ultra-12gb-256gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-34C246AB4E",
+      "price": 25990000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-poco-f9-ultra-16gb-512gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-9F926CAFA7",
+      "price": 27990000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-17-4g-4gb-128gb",
       "approved": true,
       "assignedSku": "TZ-PHO-DDC7C37B28",
       "price": 5790000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-a7-pro",
+      "approved": true,
+      "assignedSku": "TZ-PHO-184483DEE5",
+      "price": 3740000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-a7-pro-4gb-128gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-CDD3737156",
+      "price": 4490000,
+      "salePrice": null,
+      "warrantyMonths": 18,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-smartphone-xiaomi-poco-c71-4gb-64gb",
+      "approved": true,
+      "assignedSku": "TZ-PHO-D92143447C",
+      "price": 3390000,
       "salePrice": null,
       "warrantyMonths": 18,
       "active": true
@@ -1068,24 +1275,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-a7-pro",
-      "approved": true,
-      "assignedSku": "TZ-PHO-184483DEE5",
-      "price": 3740000,
-      "salePrice": null,
-      "warrantyMonths": 18,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-a7-pro-4gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-CDD3737156",
-      "price": 4790000,
-      "salePrice": null,
-      "warrantyMonths": 18,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-note-17-pro-max-8gb-256gb",
       "approved": true,
       "assignedSku": "TZ-PHO-BB4C31504C",
@@ -1107,7 +1296,7 @@
       "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-a7-3gb-64gb",
       "approved": true,
       "assignedSku": "TZ-PHO-7C18BC2612",
-      "price": 3690000,
+      "price": 3490000,
       "salePrice": null,
       "warrantyMonths": 18,
       "active": true
@@ -1131,24 +1320,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-pro-5g-12gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-D86F8F0184",
-      "price": 20590000,
-      "salePrice": null,
-      "warrantyMonths": 18,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-xiaomi-17t-pro-5g-12gb-512gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-7EB64AB05D",
-      "price": 23290000,
-      "salePrice": null,
-      "warrantyMonths": 18,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-smartphone-xiaomi-redmi-15-5g-4gb-128gb",
       "approved": true,
       "assignedSku": "TZ-PHO-C86D0DE5AC",
@@ -1167,114 +1338,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-oppo-reno16-pro",
-      "approved": true,
-      "assignedSku": "TZ-PHO-9EEF92DFD5",
-      "price": 23390000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-reno16-5g-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-CCC3FAFAA8",
-      "price": 18990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-find-x9-ultra",
-      "approved": true,
-      "assignedSku": "TZ-PHO-1DFED1FAC2",
-      "price": 40990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6x-4gb-64gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-F70584641B",
-      "price": 4990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6x-4gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-BE2B9FDEE0",
-      "price": 7490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6t-4gb-64gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-B03AFC08B1",
-      "price": 4790000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-reno16f-5g-8gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-1793A9E29C",
-      "price": 14490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6-6gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-8EB892436F",
-      "price": 8990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6-8gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-93535C6CBC",
-      "price": 10690000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-36593035BE",
-      "price": 11490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6c-4gb-64gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-3DE3549AD2",
-      "price": 5090000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a7-pro-5g-8gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-0743F7CDA9",
-      "price": 12140000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-smartphone-oppo-a7-pro-5g-6gb-256gb",
       "approved": true,
       "assignedSku": "TZ-PHO-FD9B7AEB67",
@@ -1284,73 +1347,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-smartphone-oppo-reno15f-5g-12gb-256gb",
+      "sourceItemKey": "tgdd-smartphone-oppo-a7-pro-5g-8gb-128gb",
       "approved": true,
-      "assignedSku": "TZ-PHO-68FB89A75F",
-      "price": 12340000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6-pro-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-0C6177A750",
-      "price": 9490000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-a6t-pro-8gb-128gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-E851ABE713",
-      "price": 10990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-find-n3-flip",
-      "approved": true,
-      "assignedSku": "TZ-PHO-6BB22681D1",
-      "price": 16580000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-find-n3-flip-hong",
-      "approved": true,
-      "assignedSku": "TZ-PHO-27B74ED3DC",
-      "price": 16580000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-oppo-find-n6",
-      "approved": true,
-      "assignedSku": "TZ-PHO-F33BAB258A",
-      "price": 55990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-vivo-x300-ultra",
-      "approved": true,
-      "assignedSku": "TZ-PHO-7EAE634F25",
-      "price": 37990000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-smartphone-vivo-v70-fe-8gb-256gb",
-      "approved": true,
-      "assignedSku": "TZ-PHO-9A2A1D8571",
-      "price": 13490000,
+      "assignedSku": "TZ-PHO-0743F7CDA9",
+      "price": 12140000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -1626,15 +1626,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-monitor-lg-24mr400-b-atvq-23-8-inch-fhd-ips-100hz-5ms",
-      "approved": true,
-      "assignedSku": "TZ-MON-43CF8120FF",
-      "price": 2290000,
-      "salePrice": null,
-      "warrantyMonths": 24,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-monitor-samsung-ls24d300gaexxv-23-8-inch-fhd-ips-100hz-1ms",
       "approved": true,
       "assignedSku": "TZ-MON-2BBBF356E3",
@@ -1716,6 +1707,15 @@
       "active": true
     },
     {
+      "sourceItemKey": "tgdd-monitor-samsung-ls27b800pxexxv-27-inch-4k",
+      "approved": true,
+      "assignedSku": "TZ-MON-4B3FE79948",
+      "price": 7490000,
+      "salePrice": null,
+      "warrantyMonths": 24,
+      "active": true
+    },
+    {
       "sourceItemKey": "tgdd-mouse-chuot-gaming-khong-day-asus-rog-strix-impact-iii",
       "approved": true,
       "assignedSku": "TZ-MOU-E1FB05FDA0",
@@ -1729,6 +1729,15 @@
       "approved": true,
       "assignedSku": "TZ-MOU-8F2FB5CCF4",
       "price": 3690000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-mouse-chuot-co-day-gaming-asus-p524-rog-harpe-mini-core",
+      "approved": true,
+      "assignedSku": "TZ-MOU-6668BB391E",
+      "price": 790000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -1887,15 +1896,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-mouse-chuot-khong-day-gaming-asus-rog-keris-aimpoint",
-      "approved": true,
-      "assignedSku": "TZ-MOU-4CBB9ED579",
-      "price": 2440000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-mouse-chuot-khong-day-silent-logitech-m331",
       "approved": true,
       "assignedSku": "TZ-MOU-1A22FA82D6",
@@ -1983,6 +1983,15 @@
       "price": 325000,
       "salePrice": null,
       "warrantyMonths": 24,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-keyboard-ban-phim-apple-magic-keyboard-usb-c-touch-id-mxck3",
+      "approved": true,
+      "assignedSku": "TZ-KEY-CBF0462EC2",
+      "price": 3490000,
+      "salePrice": null,
+      "warrantyMonths": 12,
       "active": true
     },
     {
@@ -2085,15 +2094,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-keyboard-ban-phim-bluetooth-logitech-signature-k650",
-      "approved": true,
-      "assignedSku": "TZ-KEY-076DEDAB5C",
-      "price": 1160000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-powerbank-pin-sac-du-phong-10000mah-type-c-pd-qc-3-0-45w-ugreen-pb610-kem-cap-type-c",
       "approved": true,
       "assignedSku": "TZ-PWB-3CFD27E0F3",
@@ -2161,15 +2161,6 @@
       "approved": true,
       "assignedSku": "TZ-PWB-E3B50203D7",
       "price": 790000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
-      "sourceItemKey": "tgdd-powerbank-sac-du-phong-5000mah-magnetic-type-c-pd-22-5w-xiaomi-ultrathin-mdy-20-eb",
-      "approved": true,
-      "assignedSku": "TZ-PWB-BBEF366671",
-      "price": 1490000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -2269,6 +2260,15 @@
       "approved": true,
       "assignedSku": "TZ-PWB-F06EDACB10",
       "price": 350000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-powerbank-pin-sac-du-phong-polymer-10000mah-ava-ds808a",
+      "approved": true,
+      "assignedSku": "TZ-PWB-4B5C35FB70",
+      "price": 190000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -2463,10 +2463,10 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-charger-sac-nhanh-type-c-pd-20w-xmobile-cs-20w01",
+      "sourceItemKey": "tgdd-charger-adapter-sac-usb-12w-ava-cs-chg076",
       "approved": true,
-      "assignedSku": "TZ-CHG-D95E9C9C59",
-      "price": 180000,
+      "assignedSku": "TZ-CHG-461F074DD8",
+      "price": 120000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
@@ -2589,15 +2589,6 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-cable-cap-lightning-1m-xmobile-dr-l07",
-      "approved": true,
-      "assignedSku": "TZ-CBL-D0213F560C",
-      "price": 150000,
-      "salePrice": null,
-      "warrantyMonths": 12,
-      "active": true
-    },
-    {
       "sourceItemKey": "tgdd-cable-cap-type-c-lightning-1m-xmobile-lcl-04",
       "approved": true,
       "assignedSku": "TZ-CBL-0410FD0426",
@@ -2607,19 +2598,28 @@
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-cable-cap-type-c-type-c-240w-1m-anker-zolo-a8060",
+      "sourceItemKey": "tgdd-cable-cap-type-c-lightning-1m-baseus-titanium-alloy-cb000135",
       "approved": true,
-      "assignedSku": "TZ-CBL-7A329AE6D9",
-      "price": 160000,
+      "assignedSku": "TZ-CBL-AB557780FF",
+      "price": 220000,
       "salePrice": null,
-      "warrantyMonths": 18,
+      "warrantyMonths": 12,
       "active": true
     },
     {
-      "sourceItemKey": "tgdd-cable-cap-type-c-1m-ava-drt13",
+      "sourceItemKey": "tgdd-cable-cap-lightning-1m-xmobile-dr-l07",
       "approved": true,
-      "assignedSku": "TZ-CBL-3C5B31AFEF",
-      "price": 120000,
+      "assignedSku": "TZ-CBL-D0213F560C",
+      "price": 150000,
+      "salePrice": null,
+      "warrantyMonths": 12,
+      "active": true
+    },
+    {
+      "sourceItemKey": "tgdd-cable-cap-micro-1m-xmobile-dr-m02",
+      "approved": true,
+      "assignedSku": "TZ-CBL-F270921D7B",
+      "price": 100000,
       "salePrice": null,
       "warrantyMonths": 12,
       "active": true
