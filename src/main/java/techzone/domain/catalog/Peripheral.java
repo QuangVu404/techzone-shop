@@ -27,4 +27,12 @@ public class Peripheral extends Product {
 	public String getPeripheralType() { return _peripheralType; }
 
 	public java.util.List<String> getConnectionTypes() { return _connectionTypes; }
+
+	@Override
+	public String getSubtypeSummary() {
+		String connections = (_connectionTypes == null || _connectionTypes.isEmpty())
+				? null
+				: String.join(", ", _connectionTypes);
+		return joinSummary(getCategory(), _peripheralType, connections);
+	}
 }

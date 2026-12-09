@@ -69,6 +69,22 @@ public abstract class Product {
 		return List.copyOf(_variants);
 	}
 
+	public String getSubtypeSummary() {
+		return _category;
+	}
+
+	protected static String joinSummary(String fallback, String... parts) {
+		java.util.List<String> tokens = new java.util.ArrayList<>();
+		if (parts != null) {
+			for (String part : parts) {
+				if (part != null && !part.trim().isEmpty()) {
+					tokens.add(part.trim());
+				}
+			}
+		}
+		return tokens.isEmpty() ? fallback : String.join(" / ", tokens);
+	}
+
 	public void replaceVariants(Collection<ProductVariant> variants) {
 		_variants.clear();
 		for (ProductVariant variant : variants) {

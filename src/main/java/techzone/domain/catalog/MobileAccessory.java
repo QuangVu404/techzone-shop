@@ -27,4 +27,12 @@ public class MobileAccessory extends Product {
 	public String getAccessoryType() { return _accessoryType; }
 
 	public java.util.List<String> getMaterials() { return _materials; }
+
+	@Override
+	public String getSubtypeSummary() {
+		String materials = (_materials == null || _materials.isEmpty())
+				? null
+				: String.join(", ", _materials);
+		return joinSummary(getCategory(), _accessoryType, materials);
+	}
 }

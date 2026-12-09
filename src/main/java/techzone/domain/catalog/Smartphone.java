@@ -35,4 +35,9 @@ public class Smartphone extends Product {
 	public java.util.List<String> getBiometricMethods() { return _biometricMethods; }
 
 	public String getIpRating() { return _ipRating; }
+
+	@Override
+	public String getSubtypeSummary() {
+		return joinSummary(getCategory(), _operatingSystemFamily, _formFactor, _ipRating);
+	}
 }

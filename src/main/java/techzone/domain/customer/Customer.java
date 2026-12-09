@@ -45,25 +45,73 @@ public class Customer extends User {
 		return true;
 	}
 
+	public java.util.List<Address> getAddresses() {
+		return java.util.List.copyOf(_addresses);
+	}
+
+	public Address getDefaultAddress() {
+		return _addresses.stream().filter(Address::isDefault).findFirst().orElse(null);
+	}
+
 	/**
 	 * Add a valid new address with a unique ID to this customer and return its addressId. Select a default through setDefaultAddress.
 	 */
 	public long addAddress(Address aAddress) {
-		throw new UnsupportedOperationException();
+		Address address = java.util.Objects.requireNonNull(aAddress, "address");
+		long assignedId = address.getAddressId() > 0 ? address.getAddressId() : nextAddressId();
+		if (findAddress(assignedId) != null) {
+			throw new IllegalArgumentException("Duplicate addressId: " + assignedId);
+		}
+		if (address.isDefault()) {
+			clearDefaultAddress();
+		}
+		address.attachTo(this, assignedId);
+		_addresses.add(address);
+		return assignedId;
 	}
 
 	/**
 	 * Resolve the owned address by ID. Validate and copy label and postal fields together, preserving the original addressId and default status.
 	 */
 	public void updateAddress(long aAddressId, Address aAddress) {
-		throw new UnsupportedOperationException();
+		Address updated = java.util.Objects.requireNonNull(aAddress, "address");
+		Address existing = requireOwnedAddress(aAddressId);
+		existing.update(updated.getLabel(), updated.getAddressLine(), updated.getWard(),
+				updated.getDistrict(), updated.getProvinceOrCity(), updated.getPostalCode(),
+				updated.getCountryCode());
 	}
 
 	public void removeAddress(long aAddressId) {
-		throw new UnsupportedOperationException();
+		Address existing = requireOwnedAddress(aAddressId);
+		_addresses.remove(existing);
 	}
 
 	public void setDefaultAddress(long aAddressId) {
-		throw new UnsupportedOperationException();
+		Address target = requireOwnedAddress(aAddressId);
+		clearDefaultAddress();
+		target.markDefault(true);
+	}
+
+	private Address findAddress(long addressId) {
+		return _addresses.stream().filter(address -> address.getAddressId() == addressId)
+				.findFirst().orElse(null);
+	}
+
+	private Address requireOwnedAddress(long addressId) {
+		Address existing = findAddress(addressId);
+		if (existing == null) {
+			throw new IllegalArgumentException("Address not found for customer: " + addressId);
+		}
+		return existing;
+	}
+
+	private void clearDefaultAddress() {
+		for (Address address : _addresses) {
+			address.markDefault(false);
+		}
+	}
+
+	private long nextAddressId() {
+		return _addresses.stream().mapToLong(Address::getAddressId).max().orElse(0L) + 1L;
 	}
 }

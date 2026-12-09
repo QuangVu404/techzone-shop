@@ -29,4 +29,9 @@ public class Computer extends Product {
 	public String getFormFactor() { return _formFactor; }
 
 	public boolean isWorkstation() { return _isWorkstation; }
+
+	@Override
+	public String getSubtypeSummary() {
+		return joinSummary(getCategory(), _computerType, _formFactor, _isWorkstation ? "Workstation" : null);
+	}
 }

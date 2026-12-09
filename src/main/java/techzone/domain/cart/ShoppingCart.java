@@ -76,6 +76,18 @@ public class ShoppingCart {
 				.reduce(BigDecimal.ZERO, BigDecimal::add);
 	}
 
+	public boolean isEmpty() {
+		return _items.isEmpty();
+	}
+
+	public int getTotalQuantity() {
+		return _items.stream().mapToInt(CartItem::getQuantity).sum();
+	}
+
+	public boolean containsVariant(long variantId) {
+		return findItem(variantId) != null;
+	}
+
 	public void finishCheckout(Instant aAt) {
 		_items.clear();
 		_cartStatus = CartStatus.OPEN;
