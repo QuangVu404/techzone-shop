@@ -73,7 +73,7 @@ public final class VnpayPaymentGateway implements PaymentGateway {
         p.put("vnp_Amount",a.amount().movePointRight(2).toBigIntegerExact().toString());p.put("vnp_CurrCode","VND");p.put("vnp_TxnRef",reference(a));
         p.put("vnp_OrderInfo","TechZone order "+a.orderId());p.put("vnp_OrderType","other");p.put("vnp_Locale","vn");p.put("vnp_ReturnUrl",returnUrl);
         p.put("vnp_IpAddr",ip);p.put("vnp_CreateDate",DATE.format(a.createdAt()));p.put("vnp_ExpireDate",DATE.format(a.expiresAt()));
-        p.put("vnp_BankCode",switch(a.method()){case CARD->"INTCARD";case BANK_TRANSFER->"VNBANK";case E_WALLET->walletCode;});
+        p.put("vnp_BankCode",switch(a.method()){case CARD->"INTCARD";case BANK_TRANSFER->"VNBANK";case E_WALLET->walletCode;case COD->throw new PaymentGatewayUnavailableException("VNPAY does not support COD");});
         String data=p.entrySet().stream().map(e->encode(e.getKey())+"="+encode(e.getValue())).collect(java.util.stream.Collectors.joining("&"));
         return payUrl+"?"+data+"&vnp_SecureHash="+hmac(secret,data);
     }
@@ -112,7 +112,7 @@ public final class VnpayPaymentGateway implements PaymentGateway {
     }
     private boolean channelMatches(PaymentMethod method,String bank) {
         boolean card=Set.of("VISA","MASTERCARD","JCB","AMEX","INTCARD").contains(bank.toUpperCase(Locale.ROOT));
-        return switch(method){case CARD->card;case BANK_TRANSFER->!bank.isBlank() && !card && (walletCode.isBlank() || !bank.equalsIgnoreCase(walletCode));case E_WALLET->!walletCode.isBlank() && bank.equalsIgnoreCase(walletCode);};
+        return switch(method){case CARD->card;case BANK_TRANSFER->!bank.isBlank() && !card && (walletCode.isBlank() || !bank.equalsIgnoreCase(walletCode));case E_WALLET->!walletCode.isBlank() && bank.equalsIgnoreCase(walletCode);case COD->false;};
     }
     private GatewayPaymentResult unknown(Attempt a){return observation(a,GatewayPaymentState.UNKNOWN,null,null,null,null);}
     private GatewayPaymentResult observation(Attempt a,GatewayPaymentState state,String ref,BigDecimal amount,String bank,String action) {

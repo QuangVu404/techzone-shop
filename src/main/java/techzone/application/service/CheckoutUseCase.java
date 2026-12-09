@@ -21,6 +21,7 @@ import techzone.domain.cart.CartStatus;
 import techzone.domain.cart.ShoppingCart;
 import techzone.domain.order.BankTransferPayment;
 import techzone.domain.order.CardPayment;
+import techzone.domain.order.CodPayment;
 import techzone.domain.order.EWalletPayment;
 import techzone.domain.order.GatewayPaymentResult;
 import techzone.domain.order.GatewayPaymentState;
@@ -477,6 +478,11 @@ public class CheckoutUseCase {
 			return wallet.canConfirmOrder() ? EvidenceDecision.VERIFIED_SUCCESS
 					: EvidenceDecision.INCONCLUSIVE;
 		}
+		if (attempt instanceof CodPayment cod) {
+			cod.recordCollection(result.getProviderReference(), result.getObservedAt());
+			return cod.canConfirmOrder() ? EvidenceDecision.VERIFIED_SUCCESS
+					: EvidenceDecision.INCONCLUSIVE;
+		}
 		markUnknownIfMutable(attempt);
 		return EvidenceDecision.INCONCLUSIVE;
 	}
@@ -644,6 +650,8 @@ public class CheckoutUseCase {
 					providerKey, null, null, null, order);
 			case E_WALLET -> new EWalletPayment(0, null, amount, PaymentStatus.PENDING,
 					providerKey, null, null, order);
+			case COD -> new CodPayment(0, null, amount, PaymentStatus.PENDING,
+					providerKey, null, order);
 		};
 	}
 

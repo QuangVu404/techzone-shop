@@ -18,6 +18,7 @@ import techzone.domain.customer.Customer;
 import techzone.domain.customer.FullName;
 import techzone.domain.order.BankTransferPayment;
 import techzone.domain.order.CardPayment;
+import techzone.domain.order.CodPayment;
 import techzone.domain.order.EWalletPayment;
 import techzone.domain.order.GatewayPaymentResult;
 import techzone.domain.order.OrderItem;
@@ -155,7 +156,8 @@ public class OrderRepository {
 		java.math.BigDecimal receivedAmount = aPayment instanceof BankTransferPayment transfer ? transfer.getReceivedAmount() : null;
 		Instant matchedAt = aPayment instanceof BankTransferPayment transfer ? transfer.getMatchedAt() : null;
 		String walletProvider = aPayment instanceof EWalletPayment wallet ? wallet.getWalletProvider() : null;
-		Instant confirmedAt = aPayment instanceof EWalletPayment wallet ? wallet.getConfirmedAt() : null;
+		Instant confirmedAt = aPayment instanceof EWalletPayment wallet ? wallet.getConfirmedAt()
+				: (aPayment instanceof CodPayment cod ? cod.getCollectedAt() : null);
 		jdbc.update("""
 				insert into payment(payment_id, order_id, payment_method, amount, payment_status,
 				    provider_reference, provider_key, authorized_at, captured_at, transfer_reference,
@@ -182,7 +184,8 @@ public class OrderRepository {
 		java.math.BigDecimal receivedAmount = aPayment instanceof BankTransferPayment transfer ? transfer.getReceivedAmount() : null;
 		Instant matchedAt = aPayment instanceof BankTransferPayment transfer ? transfer.getMatchedAt() : null;
 		String walletProvider = aPayment instanceof EWalletPayment wallet ? wallet.getWalletProvider() : null;
-		Instant confirmedAt = aPayment instanceof EWalletPayment wallet ? wallet.getConfirmedAt() : null;
+		Instant confirmedAt = aPayment instanceof EWalletPayment wallet ? wallet.getConfirmedAt()
+				: (aPayment instanceof CodPayment cod ? cod.getCollectedAt() : null);
 		int paymentUpdated = jdbc.update("""
 				update payment
 				set payment_status = ?, provider_reference = ?, authorized_at = ?, captured_at = ?,
@@ -412,6 +415,8 @@ public class OrderRepository {
 					instant(resultSet, "matched_at"), order);
 			case E_WALLET -> new EWalletPayment(id, reference, amount, status, key,
 					resultSet.getString("wallet_provider"), instant(resultSet, "confirmed_at"), order);
+			case COD -> new CodPayment(id, reference, amount, status, key,
+					instant(resultSet, "confirmed_at"), order);
 		};
 	}
 

@@ -6,5 +6,6 @@ package techzone.domain.order;
 public enum PaymentMethod {
 	CARD, 
 	BANK_TRANSFER, 
-	E_WALLET;
+	E_WALLET,
+	COD;
 }

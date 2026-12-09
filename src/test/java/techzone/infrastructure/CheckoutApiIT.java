@@ -934,6 +934,8 @@ class CheckoutApiIT {
 							paymentMethod, reference, amount, at, "transfer-" + orderId, null, null);
 					case E_WALLET -> new GatewayPaymentResult(0, GatewayPaymentState.CONFIRMED,
 							paymentMethod, reference, amount, at, null, "TEST_WALLET", null);
+					case COD -> new GatewayPaymentResult(0, GatewayPaymentState.CONFIRMED,
+							paymentMethod, reference, amount, at, null, null, null);
 				};
 			};
 		}

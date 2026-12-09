@@ -88,6 +88,8 @@ public class TestPaymentGatewayConfiguration {
 						null, null);
 				case E_WALLET -> new GatewayPaymentResult(0, GatewayPaymentState.CONFIRMED,
 						paymentMethod, reference, amount, observedAt, null, "TEST_WALLET", null);
+				case COD -> new GatewayPaymentResult(0, GatewayPaymentState.CONFIRMED,
+						paymentMethod, reference, amount, observedAt, null, null, null);
 			};
 		};
 	}
